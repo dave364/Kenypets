@@ -1,17 +1,9 @@
 import React from "react";
 import { useAuth } from "../../context/AuthContext";
-import kenobi from "../../assets/Image/kenobi-hero.webp";
-import kenobiSmall from "../../assets/Image/kenobi-hero-560w.webp";
-import kenobiBanda from "../../assets/Image/kenobi-banda.webp";
-import kenobiBandaSmall from "../../assets/Image/kenobi-banda-510w.webp";
-import { Huella, Bolsa, Chat, Reloj, Pelota, Remera, Hueso, Botella } from "../Iconos/Iconos";
+import kenobi from "../../assets/Image/kenobi-banda.webp";
+import { Huella } from "../Iconos/Iconos";
 
 const WHATSAPP_NUMBER = "5491122531821";
-const BASE = import.meta.env.BASE_URL;
-
-/* Cual de las tres portadas se muestra: "vidriera" | "mosaico" | "categorias".
-   Es temporal, para elegir. Despues queda una sola y esto se borra. */
-const VARIANTE = import.meta.env.VITE_PORTADA || "escenario";
 
 const wsp = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "¡Hola Kenypets! 🐾 Quería hacerles una consulta."
@@ -23,107 +15,61 @@ const IconoWsp = () => (
   </svg>
 );
 
-/* El titular dice que se vende y para quien, y el copete trae un dato duro.
-   "El lugar favorito de tu mascota" no decia ninguna de las dos cosas:
-   podia estar en la pagina de cualquier petshop del mundo. */
-const Encabezado = () => (
-  <div className="portada__texto">
-    {/* Cada renglon va adentro de su propia ventanita para que pueda
-        subir desde abajo tapado. Los dos <span> no son decoracion: el
-        de afuera recorta, el de adentro se mueve. */}
-    <h1>
-      <span className="linea"><span>Todo para tu</span></span>
-      <span className="linea"><span><em>perro</em> y tu <em>gato</em></span></span>
-    </h1>
-    <p>
-      Más de 70 juguetes, accesorios, ropa, higiene y snacks. Te reservamos el
-      pedido 3 días y lo cerrás por WhatsApp.
-    </p>
-    <div className="portada__botones">
-      <a href="#products" className="btn btn--primary">Ver los productos</a>
-      <a href={wsp} className="btn btn--wsp" target="_blank" rel="noopener noreferrer">
-        <IconoWsp /> Escribinos por WhatsApp
-      </a>
-    </div>
-    <ul className="portada__datos">
-      <li><Bolsa tam={17} /> Más de 70 productos</li>
-      <li><Chat tam={17} /> Atención por WhatsApp</li>
-      <li><Reloj tam={17} /> Te reservamos el pedido 3 días</li>
-    </ul>
-  </div>
-);
+/* LA CASA
+   =======
+   Es el logo a tamaño de pagina, con Keny de verdad adentro en lugar de
+   la silueta. Las medidas salen de ampliar el logo y superponerle este
+   dibujo hasta que calzo: el aro, el techo a dos aguas con su chimenea,
+   las dos paredes que no cierran, y el corazon descentrado.
 
-const foto = (archivo) => `${BASE}products/${archivo}`;
+   pathLength="1" hace que cada trazo "mida" 1 sin importar su largo
+   real. Asi el dibujado se controla con un solo numero y no hay que
+   medir cada curva a mano. */
+const Casa = () => (
+  <div className="casa">
+    {/* El marco cuadrado no es decorativo: un <svg> con height:100% y
+        width:auto resuelve el ancho contra el 100% por defecto, asi que
+        sale cuadrado del ancho del contenedor y no del alto. Con un
+        marco de proporcion fija no hay ambiguedad. */}
+    <div className="casa__marco">
+      <svg
+        className="casa__dibujo"
+        viewBox="0 0 1000 1000"
+        role="img"
+        aria-label="La casa del logo de Kenypets, con Kenobi adentro"
+      >
+        <defs>
+          <clipPath id="adentro-de-la-casa">
+            <path d="M175 452 L490 182 L822 452 L822 806 L175 806 Z" />
+          </clipPath>
+        </defs>
 
-/* --- A. Vidriera: la mercaderia al lado del titular --- */
-const Vidriera = () => (
-  <div className="portada portada--vidriera">
-    <Encabezado />
-    <div className="vidriera">
-      <a className="vidriera__pieza" href="#products">
-        <img src={foto("tunel-de-exploracion.jpg")} alt="Túnel de exploración con un gato adentro" loading="eager" width="900" height="898" />
-      </a>
-      <a className="vidriera__pieza" href="#products">
-        <img src={foto("pelota-interactiva.jpg")} alt="Pelotas interactivas para perro" loading="eager" width="900" height="898" />
-      </a>
-      <a className="vidriera__pieza" href="#products">
-        <img src={foto("cama-suave-xl.jpg")} alt="Manta suave con estampa de huellitas" loading="eager" width="900" height="898" />
-      </a>
-      <a className="vidriera__pieza" href="#products">
-        <img src={foto("collar-ajustable-premium.jpg")} alt="Collares ajustables de cuero" loading="eager" width="900" height="896" />
-      </a>
-      <figure className="vidriera__jefe">
-        <img
-          src={kenobi}
-          srcSet={`${kenobiSmall} 560w, ${kenobi} 1000w`}
-          sizes="150px"
-          width="1000" height="1000"
-          alt="Kenobi, el gato por el que la marca se llama Kenypets"
+        <g clipPath="url(#adentro-de-la-casa)">
+          <image
+            className="casa__keny"
+            href={kenobi}
+            x="150"
+            y="170"
+            width="700"
+            height="700"
+            preserveAspectRatio="xMidYMid slice"
+          />
+        </g>
+
+        <circle className="casa__aro" cx="500" cy="500" r="480" pathLength="1" />
+        <path
+          className="casa__pared casa__pared--izq"
+          pathLength="1"
+          d="M207 468 V 778 Q 207 806 235 806 H 372"
         />
-        <figcaption><Huella tam={13} /> Kenobi</figcaption>
-      </figure>
-    </div>
-  </div>
-);
-
-/* --- B. Mosaico: una franja de mercaderia de punta a punta --- */
-const Mosaico = () => (
-  <div className="portada portada--mosaico">
-    <Encabezado />
-    <div className="mosaico">
-      {[
-        ["pelota-interactiva.jpg", "Pelotas interactivas para perro"],
-        ["bebedero-automatico.jpg", "Bebedero con forma de gato"],
-        ["tunel-de-exploracion.jpg", "Túnel de exploración con un gato adentro"],
-        ["cama-suave-xl.jpg", "Manta suave con estampa de huellitas"],
-        ["collar-ajustable-premium.jpg", "Collares ajustables de cuero"],
-      ].map(([f, alt]) => (
-        <a className="mosaico__pieza" href="#products" key={f}>
-          <img src={foto(f)} alt={alt} loading="eager" width="900" height="898" />
-        </a>
-      ))}
-    </div>
-  </div>
-);
-
-/* --- C. Categorias: cuatro puertas de entrada --- */
-const PUERTAS = [
-  { nombre: "Juguetes", archivo: "pelota-interactiva.jpg", Icono: Pelota, alt: "Pelotas interactivas para perro" },
-  { nombre: "Ropa", archivo: "cama-suave-xl.jpg", Icono: Remera, alt: "Manta suave con estampa de huellitas" },
-  { nombre: "Accesorios", archivo: "collar-ajustable-premium.jpg", Icono: Hueso, alt: "Collares ajustables de cuero" },
-  { nombre: "Higiene", archivo: "bebedero-automatico.jpg", Icono: Botella, alt: "Bebedero con forma de gato" },
-];
-
-const Categorias = () => (
-  <div className="portada portada--categorias">
-    <Encabezado />
-    <div className="puertas">
-      {PUERTAS.map(({ nombre, archivo, Icono, alt }) => (
-        <a className="puerta" href="#products" key={nombre}>
-          <img src={foto(archivo)} alt={alt} loading="eager" width="900" height="898" />
-          <span className="puerta__nombre"><Icono tam={18} /> {nombre}</span>
-        </a>
-      ))}
+        <path className="casa__pared casa__pared--der" pathLength="1" d="M779 468 V 652" />
+        <rect className="casa__chimenea" x="648" y="153" width="112" height="170" rx="18" />
+        <path className="casa__techo" pathLength="1" d="M128 444 L490 133 L872 444" />
+        <path
+          className="casa__corazon"
+          d="M222 205 c-26-26-62 2-40 30 l40 50 40-50 c22-28-14-56-40-30z"
+        />
+      </svg>
     </div>
   </div>
 );
@@ -134,62 +80,6 @@ const Categorias = () => (
    molesta en lugar de gustar. Se reinicia al recargar la pagina. */
 let yaEntro = false;
 
-/* --- D. Escenario: la composicion "product" del skill de diseño ---
-   Fila de encabezado (titular a la izquierda en columnas 1-7, copete y
-   botones a la derecha en 9-12 con el pie alineado al del titular) y
-   despues la mercaderia de borde a borde hasta el corte de pantalla.
-   Esquinas vivas, sin recuadros, sin tarjetas flotando, sin sellos
-   encima: la regla es que arriba de la foto no va nada.
-
-   El skill manda UNA foto grande. Van tres porque las de producto son
-   de 900px: una sola estirada a 1440 sale blanda, tres a 480 quedan
-   nitidas. Pegadas sin separacion leen como una sola banda. */
-const Escenario = () => (
-  <div className="portada portada--escenario">
-    <div className="escenario__cabeza">
-      <h1>
-        <span className="linea"><span>Juguetes, ropa y snacks</span></span>
-        <span className="linea"><span>para tu <em>perro</em> y tu <em>gato</em></span></span>
-      </h1>
-      <div className="escenario__accion">
-        {/* El copete lleva el unico dato que ningun competidor puede
-            copiar: las fotos son propias. Se ve en los archivos, las
-            ocho comparten la misma mesa, el mismo pedrerio violeta y
-            las mismas flores secas. Un petshop que usa el catalogo del
-            proveedor no puede escribir esta frase. */}
-        <p>
-          Las fotos de cada producto las sacamos nosotros, sobre la misma
-          mesa: lo que ves es lo que te llega. Te lo reservamos 3 días y
-          lo cerrás por WhatsApp.
-        </p>
-        <div className="portada__botones">
-          <a href="#products" className="btn btn--primary">Ver los productos</a>
-          <a href={wsp} className="btn btn--wsp" target="_blank" rel="noopener noreferrer">
-            <IconoWsp /> Escribinos por WhatsApp
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div className="escenario__tira">
-      <a className="escenario__pieza" href="#products">
-        <img src={foto("tunel-de-exploracion.jpg")} alt="Túnel de exploración con un gato adentro" loading="eager" width="900" height="846" />
-      </a>
-      {/* La casa del medio sale del logo. El logo es un gato adentro de
-          una casa; esto es eso mismo a tamaño de pagina, con el gato de
-          verdad. El techo con la chimenea es lo que hace que se lea como
-          ESTE techo y no como un triangulo cualquiera. */}
-      <a className="escenario__pieza escenario__pieza--casa" href="#about">
-        <img src={kenobiBanda} srcSet={`${kenobiBandaSmall} 510w, ${kenobiBanda} 1020w`} sizes="34vw"
-             alt="Kenobi, el gato por el que la marca se llama Kenypets" loading="eager" width="1020" height="1320" />
-      </a>
-      <a className="escenario__pieza" href="#products">
-        <img src={foto("pelota-interactiva.jpg")} alt="Pelotas interactivas para perro" loading="eager" width="900" height="899" />
-      </a>
-    </div>
-  </div>
-);
-
 const Hero = () => {
   const { logueado, abrirModal } = useAuth();
   const [entra] = React.useState(() => {
@@ -197,17 +87,40 @@ const Hero = () => {
     yaEntro = true;
     return true;
   });
-  const Portada =
-    VARIANTE === "mosaico" ? Mosaico
-    : VARIANTE === "categorias" ? Categorias
-    : VARIANTE === "vidriera" ? Vidriera
-    : Escenario;
 
   return (
     <section className="hero" id="home" data-entra={entra ? "" : undefined}>
-      <Portada />
+      <div className="portada">
+        <div className="portada__texto">
+          {/* Cada renglon va adentro de su propia ventanita para que
+              pueda subir desde abajo tapado. Los dos <span> no son
+              decoracion: el de afuera recorta, el de adentro se mueve. */}
+          <h1>
+            <span className="linea"><span>Juguetes, ropa y snacks</span></span>
+            <span className="linea"><span>para tu <em>perro</em> y tu <em>gato</em></span></span>
+          </h1>
 
-      {/* PROMO BANNER */}
+          {/* El copete lleva el unico dato que ningun competidor puede
+              copiar: las fotos son propias. Se ve en los archivos — las
+              ocho comparten la misma mesa, el mismo pedrerio violeta y
+              las mismas flores secas. */}
+          <p>
+            Las fotos de cada producto las sacamos nosotros, sobre la misma
+            mesa: lo que ves es lo que te llega. Te lo reservamos 3 días y
+            lo cerrás por WhatsApp.
+          </p>
+
+          <div className="portada__botones">
+            <a href="#products" className="btn btn--primary">Ver los productos</a>
+            <a href={wsp} className="btn btn--wsp" target="_blank" rel="noopener noreferrer">
+              <IconoWsp /> Escribinos por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <Casa />
+      </div>
+
       <div className="promo">
         <div className="promo__text">
           <span className="paw"><Huella tam={30} /></span>

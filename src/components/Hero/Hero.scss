@@ -1,23 +1,25 @@
 @use "../../styles/abstracts/mixins" as *;
 
 /* ============================================================
-   PORTADA
+   LA PORTADA
    ============================================================
 
-   Antes esto era un degrade violeta a rosa con una foto flotando.
-   El degrade decorativo es lo que hace que una pagina se vea hecha
-   con plantilla: no dice nada y esta en todos lados. Lo que no estaba
-   era justamente lo unico que esta tienda tiene y nadie mas: la
-   mercaderia fotografiada por ellos, con su marca de agua y sus
-   florcitas moradas.
+   Dos piezas y nada mas: el texto a la izquierda y la casa del logo a
+   la derecha.
 
-   Ahora el fondo es un color plano de la marca y las fotos ponen el
-   color. La primera pantalla muestra lo que se vende.
+   Lo que NO lleva, y es lo que antes la hacia verse comun: degrade
+   decorativo de fondo, recuadros redondeados, tarjetas flotando,
+   sombras y sellos pegados arriba de las fotos.
    ============================================================ */
 
 .hero {
   position: relative;
   overflow: hidden;
+  /* El navbar es fijo: sin este espacio el titular queda abajo de el.
+     Toma la misma variable que usa el navbar, asi no hay dos numeros
+     que mantener en sincronia. */
+  padding-top: var(--navbar-height, 110px);
+  background: var(--color-purple);
 
   /* Huellas grandes y casi invisibles sobre el violeta. No es adorno
      por adorno: un color plano enorme se lee como un fondo sin
@@ -32,38 +34,36 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23FBE4D8'%3E%3Cg transform='translate(40 54) rotate(-18 48 48)'%3E%3Cellipse cx='20' cy='34' rx='11' ry='14'/%3E%3Cellipse cx='45' cy='22' rx='11' ry='14.5'/%3E%3Cellipse cx='70' cy='34' rx='11' ry='14'/%3E%3Cpath d='M45 50c15.5 0 27 12 27 26.5S60.5 97 45 97 18 91 18 76.5 29.5 50 45 50z'/%3E%3C/g%3E%3Cg transform='translate(196 196) rotate(24 48 48)'%3E%3Cellipse cx='20' cy='34' rx='11' ry='14'/%3E%3Cellipse cx='45' cy='22' rx='11' ry='14.5'/%3E%3Cellipse cx='70' cy='34' rx='11' ry='14'/%3E%3Cpath d='M45 50c15.5 0 27 12 27 26.5S60.5 97 45 97 18 91 18 76.5 29.5 50 45 50z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     background-size: 320px 320px;
   }
-  /* El navbar es fijo: sin este espacio el titular queda abajo de el.
-     Toma la misma variable que usa el navbar, asi no hay dos numeros
-     que mantener en sincronia. */
-  padding-top: var(--navbar-height, 110px);
-  background: var(--color-purple);
 }
 
 .portada {
   position: relative;
-  min-height: min(calc(100vh - 110px), 860px);
-  min-height: min(calc(100svh - 110px), 860px);
-  padding-block: 3.5rem 6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3.5rem;
+  padding-block: 2.5rem 3rem;
   padding-inline: max(4rem, calc((100% - var(--ancho-max)) / 2));
   color: var(--color-light);
-  display: grid;
-  align-content: center;
+  /* Altura definida y no min-height: la casa se mide contra el alto de
+     la portada, y con min-height no tiene contra que medirse. */
+  height: min(calc(100vh - var(--navbar-height, 110px)), 980px);
+  height: min(calc(100svh - var(--navbar-height, 110px)), 980px);
 }
 
 /* --- Texto --- */
 .portada__texto h1 {
-  /* Mas grande que antes (4.3rem de tope) porque un titular chico sobre
-     un fondo plano es lo que hace que una portada se vea sosa: no hay
-     contraste de tamano entre nada. */
-  font-size: clamp(2.9rem, 6vw, 5.6rem);
-  line-height: 0.98;
+  /* Entra en dos renglones en la columna de texto. Con 4rem se partia
+     en tres y el segundo quedaba de una sola palabra. */
+  font-size: clamp(2.1rem, 3.9vw, 3.5rem);
+  line-height: 1.02;
   letter-spacing: -0.015em;
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.3rem;
 
   /* Cada renglon es una ventanita que recorta. El padding de abajo le
-     deja lugar a las colas de la "p" y la "g" de "perro y tu gato": sin
-     eso el recorte se las come. El margen negativo devuelve ese espacio
-     para que los renglones no se separen. */
+     deja lugar a las colas de la "p" y la "g": sin eso el recorte se
+     las come. El margen negativo devuelve ese espacio para que los
+     renglones no se separen. */
   .linea {
     display: block;
     overflow: hidden;
@@ -73,43 +73,23 @@
 
   .linea > span { display: block; }
 
-  /* "perro" y "gato" en el beige de la marca: el ojo cae en las dos
-     palabras que dicen de quien es la tienda. */
-  em {
-    font-style: normal;
-    color: var(--color-beige);
-  }
+  /* "perro" y "gato" en el beige: el ojo cae en las dos palabras que
+     dicen de quien es la tienda. */
+  em { font-style: normal; color: var(--color-beige); }
 }
 
 .portada__texto p {
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   line-height: 1.55;
   margin: 0 0 1.9rem;
   max-width: 46ch;
-  opacity: 0.93;
+  opacity: 0.92;
 }
 
 .portada__botones {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
-}
-
-.portada__datos {
-  list-style: none;
-  padding: 0;
-  margin: 2rem 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.4rem;
-  font-size: 0.9rem;
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    opacity: 0.9;
-  }
 }
 
 /* --- Botones --- */
@@ -152,208 +132,155 @@
   }
 }
 
-/* --- Marco comun de las fotos de producto --- */
-%marco {
-  position: relative;
+/* ============================================================
+   LA CASA
+   ============================================================ */
+.casa {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  height: 100%;
+}
+
+.casa__marco {
+  height: 100%;
+  aspect-ratio: 1;
+  max-width: 100%;
+}
+
+.casa__dibujo {
   display: block;
-  overflow: hidden;
-  border-radius: 20px;
-  background: var(--color-light);
-  box-shadow: 0 14px 34px rgba(25, 0, 25, 0.3);
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* El zoom al pasar el mouse pasa adentro del marco: la foto se
-       acerca, el recuadro no se mueve. */
-    transition: scale 420ms var(--salida);
-  }
-
-  @include puntero-fino {
-    &:hover img { scale: 1.035; }
-  }
-}
-
-/* ============================================================
-   A. VIDRIERA — la mercaderia al lado del titular
-   ============================================================ */
-.portada--vidriera {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
-  gap: 3.5rem;
-  align-items: center;
-}
-
-/* Cuatro cuadrados iguales no son una composicion, son una grilla. La
-   foto del tunel con el gato adentro es la mas viva de las cuatro, asi
-   que manda: ocupa el doble y las otras dos la acompanan. El contraste
-   de tamanos es lo que hace que un bloque de fotos se vea armado y no
-   volcado. */
-.vidriera {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  max-width: 580px;
-  justify-self: end;
   width: 100%;
+  height: 100%;
 }
 
-.vidriera__pieza {
-  @extend %marco;
-  aspect-ratio: 1;
-
-  /* La primera es la grande, a lo alto de las dos filas. */
-  &:first-child {
-    grid-row: span 2;
-    aspect-ratio: auto;
-  }
-
-  /* La cuarta no entra en esta composicion. */
-  &:nth-child(4) { display: none; }
+.casa__aro {
+  fill: none;
+  stroke: var(--color-light);
+  stroke-width: 10;
+  opacity: 0.45;
 }
 
-/* Kenobi queda como sello, no como protagonista: la primera pantalla
-   la tiene que ganar la mercaderia. */
-.vidriera__jefe {
-  /* Abajo a la izquierda y no en el centro: en el centro caia justo
-     sobre la cara del gato del tunel, y un gato tapando a otro gato
-     es lo peor que podia pasar ahi. */
-  position: absolute;
-  left: -14px;
-  bottom: -14px;
-  width: 132px;
-  margin: 0;
-  z-index: 2;
-
-  img {
-    width: 100%;
-    /* height:auto es obligatorio: el <img> trae height="1000" en el html
-       y ese atributo le gana al aspect-ratio. Sin esto la foto sale de
-       142 de ancho por 1000 de alto. */
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 7px solid var(--color-purple);
-    box-shadow: 0 10px 26px rgba(25, 0, 25, 0.45);
-  }
-
-  figcaption {
-    position: absolute;
-    left: 50%;
-    bottom: -12px;
-    translate: -50% 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    white-space: nowrap;
-    background: var(--color-light);
-    color: var(--color-purple);
-    font-family: var(--brand-font);
-    font-size: 0.78rem;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-  }
+.casa__techo,
+.casa__pared {
+  fill: none;
+  stroke: var(--color-light);
+  stroke-width: 46;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+
+.casa__chimenea { fill: var(--color-light); }
+.casa__corazon { fill: var(--color-beige); }
 
 /* ============================================================
-   B. MOSAICO — una franja de mercaderia de punta a punta
+   LA ENTRADA
+   ============================================================
+
+   El texto entra con los numeros del skill de diseño: el titular sube
+   renglon por renglon tapado por su ventanita (700ms cada uno, 80ms de
+   diferencia), y cuando el ultimo va por la mitad arrancan el copete y
+   los botones (520ms, 60ms de diferencia).
+
+   La casa se construye sola al lado: primero el aro, despues el techo
+   de alero a alero, la chimenea que crece desde su base, las dos
+   paredes, Keny que aparece adentro y al final el corazon, que pega un
+   saltito. Es el unico rebote de toda la pagina y es el ultimo golpe.
+
+   Dura 1,5s, un poco mas que los 1,1s que recomienda el skill, porque
+   el pedido era justo ese: que se vea construir. Lo que no se negocia:
+   el texto no espera a nada y se puede leer desde el principio, y con
+   "reducir movimiento" la casa esta entera y quieta desde el primer
+   instante. Una sola vez por visita.
    ============================================================ */
-.portada--mosaico {
-  align-content: start;
-  padding-bottom: 0;
+@media (prefers-reduced-motion: no-preference) {
+  $suave: cubic-bezier(0.22, 1, 0.36, 1);
 
-  .portada__texto { max-width: 820px; }
-}
+  .hero[data-entra] {
+    .portada__texto h1 .linea > span {
+      animation: sube-renglon 700ms $suave both;
+    }
+    .portada__texto h1 .linea:nth-child(2) > span { animation-delay: 80ms; }
 
-.mosaico {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.9rem;
-  margin-top: 3rem;
-  /* Sale del margen del texto y llega a los dos bordes de la pantalla. */
-  margin-inline: calc(-1 * max(4rem, (100% - var(--ancho-max)) / 2));
-  padding-inline: 0.9rem;
-}
+    .portada__texto > p,
+    .portada__texto > .portada__botones {
+      animation: aparece-subiendo 520ms $suave both;
+    }
+    .portada__texto > p { animation-delay: 430ms; }
+    .portada__texto > .portada__botones { animation-delay: 490ms; }
 
-.mosaico__pieza {
-  @extend %marco;
-  aspect-ratio: 3 / 4;
-  border-radius: 18px 18px 0 0;
-  box-shadow: 0 -4px 30px rgba(25, 0, 25, 0.25);
+    .casa__aro,
+    .casa__techo,
+    .casa__pared {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: se-dibuja 1s $suave both;
+    }
 
-  /* Cada pieza un poco mas alta que la anterior y vuelta a bajar:
-     la franja tiene ritmo sin que nada quede torcido. */
-  &:nth-child(2) { margin-top: -1.4rem; }
-  &:nth-child(3) { margin-top: -2.6rem; }
-  &:nth-child(4) { margin-top: -1.4rem; }
-}
+    /* El aro arranca arriba, como lo dibujaria una mano. */
+    .casa__aro {
+      transform-box: fill-box;
+      transform-origin: center;
+      rotate: -90deg;
+      animation-duration: 820ms;
+    }
 
-/* ============================================================
-   C. CATEGORIAS — cuatro puertas de entrada
-   ============================================================ */
-.portada--categorias {
-  align-content: center;
+    .casa__techo { animation-delay: 260ms; animation-duration: 640ms; }
+    .casa__pared--izq { animation-delay: 620ms; animation-duration: 520ms; }
+    .casa__pared--der { animation-delay: 700ms; animation-duration: 440ms; }
 
-  .portada__texto { max-width: 760px; }
-}
+    .casa__chimenea {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: brota 340ms $suave 760ms both;
+    }
 
-.puertas {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.1rem;
-  margin-top: 2.4rem;
-}
+    .casa__keny {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: entra-keny 580ms $suave 840ms both;
+    }
 
-.puerta {
-  @extend %marco;
-  /* Cuadradas y no verticales: con 4/5 la tarjeta se pasaba del alto de
-     la pantalla y el nombre de la categoria, que es lo unico que invita
-     a entrar, quedaba abajo del corte. */
-  aspect-ratio: 1;
-  text-decoration: none;
-
-  /* Un velo abajo para que el nombre se lea sobre cualquier foto. */
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 46%;
-    background: linear-gradient(transparent, rgba(25, 0, 25, 0.78));
-    pointer-events: none;
+    .casa__corazon {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: late 460ms cubic-bezier(0.34, 1.56, 0.64, 1) 1160ms both;
+    }
   }
 }
 
-.puerta__nombre {
-  position: absolute;
-  left: 1rem;
-  bottom: 0.9rem;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: #fff;
-  font-family: var(--brand-font);
-  font-weight: 800;
-  font-size: 1.12rem;
+@keyframes sube-renglon {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes aparece-subiendo {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes se-dibuja {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes brota {
+  from { scale: 1 0; }
+  to   { scale: 1 1; }
+}
+
+@keyframes entra-keny {
+  from { opacity: 0; scale: 0.9; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@keyframes late {
+  from { scale: 0; }
+  to   { scale: 1; }
 }
 
 /* ============================================================
    PROMO
    ============================================================ */
-/* La franja de la variante B llega hasta el borde de abajo a proposito:
-   que la mercaderia se corte es lo que dice "hay mas". Pero entonces la
-   barra no puede subirse encima. */
-.portada--mosaico + .promo,
-/* La banda del escenario termina justo en el corte de pantalla a
-   proposito. Si la barra se le trepa encima, se come el remate. */
-.portada--escenario + .promo {
-  margin-top: 1.6rem;
-}
-
 .promo {
   position: relative;
   max-width: min(85%, var(--ancho-max));
@@ -375,10 +302,7 @@
   gap: 1rem;
 }
 
-.promo__text .paw {
-  display: grid;
-  place-items: center;
-}
+.promo__text .paw { display: grid; place-items: center; }
 
 .promo__btn {
   background: var(--cta-text);
@@ -389,6 +313,8 @@
   transition: transform 0.2s;
   text-decoration: none;
   white-space: nowrap;
+  /* Sin sesion el elemento es un <button>, que no hereda la tipografia
+     de la pagina: sin esto saldria con la fuente del navegador. */
   font-family: var(--brand-font);
   font-size: inherit;
   line-height: inherit;
@@ -405,41 +331,32 @@
    ============================================================ */
 @media (max-width: 1000px) {
   .portada {
-    padding-inline: 1.5rem;
-  }
-
-  .portada--vidriera {
     grid-template-columns: 1fr;
-    gap: 2.4rem;
+    gap: 2rem;
+    height: auto;
+    padding-inline: 1.5rem;
+    padding-block: 2.5rem 4rem;
+    text-align: center;
   }
 
-  /* En una sola columna la vidriera arranca y termina donde el texto:
-     con un ancho maximo menor quedaba 24px de margen a la izquierda del
-     titular y 144px a la derecha de las fotos. */
-  .vidriera { justify-self: stretch; max-width: none; }
+  .portada__texto p { margin-inline: auto; }
 
-  .puertas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portada__botones { justify-content: center; }
 
-  .mosaico {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-inline: -1.5rem;
-    padding-inline: 0.6rem;
-    gap: 0.6rem;
-
-    .mosaico__pieza:nth-child(n + 4) { display: none; }
-  }
+  /* La casa pasa abajo del texto y se limita por el ancho, no por el
+     alto: en una columna no hay alto contra que medirse. */
+  .casa { height: auto; }
+  .casa__marco { height: auto; width: min(420px, 82vw); }
 }
 
 @media (max-width: 680px) {
   .portada {
-    min-height: auto;
-    padding-block: 2.2rem 4.5rem;
     padding-inline: 1.25rem;
-    text-align: center;
+    padding-block: 2rem 3.5rem;
   }
 
-  .portada__texto h1 { font-size: clamp(2.1rem, 9.4vw, 3rem); }
-  .portada__texto p { font-size: 1rem; margin-inline: auto; }
+  .portada__texto h1 { font-size: clamp(2rem, 8.6vw, 2.9rem); }
+  .portada__texto p { font-size: 1rem; }
 
   .portada__botones {
     flex-direction: column;
@@ -448,41 +365,7 @@
     .btn { width: 100%; }
   }
 
-  .portada__datos {
-    justify-content: center;
-    gap: 0.4rem 1rem;
-    font-size: 0.82rem;
-    margin-top: 1.5rem;
-  }
-
-  .vidriera {
-    gap: 0.7rem;
-    max-width: none;
-    margin-top: 0.4rem;
-  }
-
-  .vidriera__jefe { width: 108px; }
-
-  .puertas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
-    margin-top: 2rem;
-  }
-
-  .puerta__nombre { left: 0.7rem; bottom: 0.65rem; font-size: 0.95rem; }
-
-  .mosaico {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 2rem;
-
-    .mosaico__pieza {
-      margin-top: 0 !important;
-      aspect-ratio: 1;
-      border-radius: 16px;
-    }
-
-    .mosaico__pieza:nth-child(n + 5) { display: none; }
-  }
+  .casa__marco { width: min(340px, 86vw); }
 
   .promo {
     flex-direction: column;
@@ -490,265 +373,4 @@
     text-align: center;
     max-width: calc(100% - 2.5rem);
   }
-}
-
-/* ============================================================
-   LA ENTRADA
-   ============================================================
-
-   Numeros del skill de diseño, no inventados:
-   el titular sube renglon por renglon tapado por su ventanita (700ms
-   cada uno, 80ms de diferencia entre los dos), y cuando el ultimo va
-   por la mitad arranca lo que sigue en la columna: copete, botones y
-   datos suben 12px apareciendo, 520ms cada uno, 60ms de diferencia.
-   Las fotos nunca se esconden ni aparecen: se asientan de 1.05 a 1,
-   todas juntas como un bloque. Todo termina a los 1.1s y no vuelve a
-   pasar.
-
-   Tres reglas que se respetan:
-   - Nada de pantalla de carga ni de esperar para poder leer.
-   - La animacion solo existe adentro de `prefers-reduced-motion:
-     no-preference`. Para quien pidio menos movimiento, y si falla el
-     javascript, la portada esta quieta y entera desde el primer
-     instante: nunca hay texto escondido esperando que algo lo muestre.
-   - Una sola vez por visita.
-   ============================================================ */
-
-@media (prefers-reduced-motion: no-preference) {
-  $ventana: cubic-bezier(0.22, 1, 0.36, 1);
-
-  .hero[data-entra] {
-    .portada__texto h1 .linea > span {
-      animation: sube-renglon 700ms $ventana both;
-    }
-    .portada__texto h1 .linea:nth-child(2) > span { animation-delay: 80ms; }
-
-    /* El copete, los botones y los datos, en ese orden. */
-    .portada__texto > :not(h1) {
-      animation: aparece-subiendo 520ms $ventana both;
-    }
-    .portada__texto > p { animation-delay: 430ms; }
-    .portada__texto > .portada__botones { animation-delay: 490ms; }
-    .portada__texto > .portada__datos { animation-delay: 550ms; }
-
-    /* Las fotos: un bloque que se asienta, sin aparecer. */
-    .vidriera,
-    .mosaico,
-    .puertas {
-      animation: se-asienta 1100ms $ventana both;
-    }
-
-    /* Lo mismo para el escenario, que tiene su propia estructura.
-       Aca el que se asienta es cada foto adentro de su marco y no la
-       banda entera: la banda llega a los bordes de la pantalla, y
-       agrandarla un 5% la empujaria afuera. */
-    .escenario__cabeza h1 .linea > span {
-      animation: sube-renglon 700ms $ventana both;
-    }
-    .escenario__cabeza h1 .linea:nth-child(2) > span { animation-delay: 80ms; }
-
-    .escenario__accion > p,
-    .escenario__accion > .portada__botones {
-      animation: aparece-subiendo 520ms $ventana both;
-    }
-    .escenario__accion > p { animation-delay: 430ms; }
-    .escenario__accion > .portada__botones { animation-delay: 490ms; }
-
-    .escenario__pieza img {
-      animation: se-asienta 1100ms $ventana both;
-    }
-  }
-}
-
-@keyframes sube-renglon {
-  from { transform: translateY(100%); }
-  to   { transform: translateY(0); }
-}
-
-@keyframes aparece-subiendo {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes se-asienta {
-  from { transform: scale(1.05); }
-  to   { transform: scale(1); }
-}
-
-/* ============================================================
-   D. ESCENARIO — la composicion "product" del skill
-   ============================================================
-
-   Dos piezas y nada mas: una fila de encabezado arriba y la mercaderia
-   de borde a borde abajo, hasta 24px antes del corte de pantalla.
-
-   Lo que NO lleva, y es lo que la hacia verse comun antes: recuadros
-   redondeados, tarjetas flotando, sellos encima de las fotos, sombras,
-   degrades. Arriba de la foto no va nada.
-   ============================================================ */
-.portada--escenario {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  align-content: stretch;
-  gap: 2.4rem;
-  padding-block: 3.2rem 24px;
-  /* Altura definida y no min-height. Con min-height la fila de la banda
-     ("1fr") no tiene contra que medirse y toma el alto natural de las
-     fotos, asi que la portada crecia 120px por debajo del corte de
-     pantalla y la banda terminaba fuera de vista. Con height, el 1fr
-     reparte lo que sobra despues del encabezado. */
-  height: min(calc(100vh - var(--navbar-height, 110px)), 980px);
-  height: min(calc(100svh - var(--navbar-height, 110px)), 980px);
-}
-
-/* El titular toma las columnas 1 a 7 y el bloque de accion las 9 a 12.
-   El `end` es el detalle que hace la composicion: el pie del copete y
-   los botones queda a la misma altura que el pie del titular, no
-   centrado ni arriba. */
-.escenario__cabeza {
-  display: grid;
-  /* El titular pide mas ancho que las columnas 1-7 del skill porque el
-     castellano es mas largo que el ingles: "Juguetes, ropa y snacks"
-     no entra en un renglon donde entraria "Three roasts". */
-  grid-template-columns: 8fr 0.4fr 3.6fr;
-  align-items: end;
-  gap: 0 1.5rem;
-}
-
-.escenario__cabeza h1 {
-  grid-column: 1;
-  /* Tiene que entrar en DOS renglones: con cuatro, la banda de fotos
-     se baja y el gato del tunel queda cortado. */
-  font-size: clamp(2.2rem, 4.5vw, 4.1rem);
-  line-height: 1.0;
-  letter-spacing: -0.015em;
-  margin: 0;
-
-  .linea {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
-  }
-
-  .linea > span { display: block; }
-
-  em { font-style: normal; color: var(--color-beige); }
-}
-
-.escenario__accion {
-  grid-column: 3;
-
-  p {
-    font-size: 1.05rem;
-    line-height: 1.5;
-    margin: 0 0 1.3rem;
-    opacity: 0.92;
-  }
-}
-
-/* La banda llega a los dos bordes de la pantalla y baja hasta el final
-   de la primera pantalla. Esquinas vivas: una esquina redondeada acá
-   convierte la banda en "tarjetas", que es justo lo que no queremos. */
-.escenario__tira {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* Las fotos de los costados apoyan abajo; la casa del medio es la
-     unica que sube. */
-  align-items: end;
-  margin-inline: calc(-1 * max(4rem, (100% - var(--ancho-max)) / 2));
-  /* Piso, por si el encabezado se estira en alguna pantalla rara: que
-     la banda se achique, pero nunca desaparezca. */
-  min-height: 220px;
-}
-
-.escenario__pieza {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  background: var(--color-light);
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: scale 460ms var(--salida);
-  }
-
-  @include puntero-fino {
-    &:hover img { scale: 1.035; }
-  }
-}
-
-/* La casa: el techo del logo, medido sobre el logo ampliado.
-   Pico a 48.6% del ancho, chimenea entre 68.5% y 84.5%, y una altura de
-   techo que es 0.42 del ancho de la pieza — esa proporcion es la del
-   logo y es lo que hay que conservar si algun dia cambia el tamaño.
-   --techo guarda ese alto como porcentaje de la pieza, porque clip-path
-   no puede mezclar el ancho con el alto. */
-.escenario__pieza--casa {
-  --techo: 36%;
-  height: 100%;
-  clip-path: polygon(
-    0 100%,
-    0 var(--techo),
-    48.6% 0,
-    68.5% calc(var(--techo) * 0.40),
-    68.5% calc(var(--techo) * 0.08),
-    84.5% calc(var(--techo) * 0.08),
-    84.5% calc(var(--techo) * 0.63),
-    100% var(--techo),
-    100% 100%
-  );
-}
-
-/* Las de los costados apoyan abajo y dejan que la casa sobresalga. */
-.escenario__tira > .escenario__pieza:not(.escenario__pieza--casa) {
-  height: 76%;
-}
-
-@media (max-width: 1000px) {
-  .escenario__pieza--casa { --techo: 30%; }
-
-  .escenario__cabeza {
-    grid-template-columns: 1fr;
-    gap: 1.6rem;
-  }
-
-  .escenario__cabeza h1,
-  .escenario__accion { grid-column: 1; }
-}
-
-@media (max-width: 680px) {
-  .portada--escenario {
-    gap: 1.8rem;
-    padding-block: 2rem 16px;
-    /* En el telefono manda el contenido: la foto va abajo del texto y
-       la primera pantalla puede terminar en el medio de la foto, que
-       es justo lo que dice "segui bajando". */
-    height: auto;
-  }
-
-  .escenario__cabeza { text-align: center; }
-
-  .escenario__accion p { margin-inline: auto; }
-
-  /* En el telefono la banda es una sola foto del ancho de la pantalla,
-     como dice el skill. Las otras dos no entran sin achicarse a nada. */
-  /* En el telefono entra una sola foto, asi que va la casa: es el unico
-     recurso que sale del logo y es el que mas trabajo hace. Las otras
-     dos quedan para el catalogo, que esta a un scroll. */
-  .escenario__tira {
-    grid-template-columns: 1fr;
-    margin-inline: -1.25rem;
-    aspect-ratio: 4 / 5;
-
-    .escenario__pieza:not(.escenario__pieza--casa) { display: none; }
-  }
-
-  /* Mas chato en el telefono: con el techo del desktop los aleros le
-     cortaban las orejas. La proporcion del logo se mantiene en las
-     pantallas donde la pieza es ancha; aca manda que se vea el gato. */
-  .escenario__pieza--casa { --techo: 21%; }
 }
