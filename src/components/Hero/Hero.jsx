@@ -128,14 +128,18 @@ const Hero = () => {
             <span className="linea"><span>para tu <em>perro</em> y tu <em>gato</em></span></span>
           </h1>
 
-          {/* El copete lleva el unico dato que ningun competidor puede
-              copiar: las fotos son propias. Se ve en los archivos — las
-              ocho comparten la misma mesa, el mismo pedrerio violeta y
-              las mismas flores secas. */}
+          {/* Dos hechos, los dos confirmados por David: las fotos las
+              saca Yose (yo lo habia deducido de los archivos, el lo
+              confirmo) y las flores secas son de ella.
+
+              Afuera queda "te lo reservamos 3 dias": es una funcion que
+              existe en el codigo, pero todavia no la uso ningun cliente,
+              y una promesa de servicio no se publica antes de poder
+              cumplirla. Los envios y el cambio si son politicas. */}
           <p>
-            Las fotos de cada producto las sacamos nosotros, sobre la misma
-            mesa: lo que ves es lo que te llega. Te lo reservamos 3 días y
-            lo cerrás por WhatsApp.
+            Las fotos de cada producto las saca Yose, sobre la misma mesa
+            y con sus flores secas: lo que ves es lo que te llega. Envíos
+            a toda la Argentina.
           </p>
 
           <div className="portada__botones">

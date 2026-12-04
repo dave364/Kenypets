@@ -17,15 +17,15 @@ import "./About.scss";
 const values = [
   {
     title: "Elegís lo que querés",
-    desc: "Cada producto está fotografiado acá, sobre la misma mesa. No usamos las imágenes del catálogo del proveedor: lo que ves es lo que te llega.",
+    desc: "Cada producto lo fotografía Yose acá, sobre la misma mesa y con sus flores secas. No usamos las imágenes del catálogo del proveedor: lo que ves es lo que te llega.",
   },
   {
-    title: "Te lo reservamos 3 días",
-    desc: "Cuando hacés el pedido apartamos la mercadería tres días. Tenés ese tiempo para consultarnos, pensarlo o cobrar.",
+    title: "Te lo mandamos",
+    desc: "Hacemos envíos a toda la Argentina. Llega en un par de días; cuánto tarda depende de la distancia.",
   },
   {
-    title: "Lo cerrás por WhatsApp",
-    desc: "Lo atendemos nosotros. No hay bot ni respuestas automáticas, así que a veces tardamos, pero contestamos siempre.",
+    title: "Si no era, lo cambiás",
+    desc: "El producto es original y se puede cambiar. Tenés 10 días corridos desde que lo recibís, sin dar explicaciones.",
   },
 ];
 
@@ -38,14 +38,17 @@ const About = () => (
     <Historia />
 
     <div className="about__numeros">
+          {/* Los tres son politicas, no actividad. "70+ productos" salia
+              de un numero que nadie verifico, y "te reservamos 3 dias"
+              describe un servicio que todavia no uso nadie. */}
           <div className="about__stat-row">
             <div className="about__stat">
-              <span className="about__stat-num">70+</span>
-              <span className="about__stat-label">Productos en la tienda</span>
+              <span className="about__stat-num">Todo el país</span>
+              <span className="about__stat-label">Hacemos envíos</span>
             </div>
             <div className="about__stat">
-              <span className="about__stat-num">3 días</span>
-              <span className="about__stat-label">Te reservamos el pedido</span>
+              <span className="about__stat-num">10 días</span>
+              <span className="about__stat-label">Para cambiar lo que no era</span>
             </div>
             <div className="about__stat">
               <span className="about__stat-num">20%</span>

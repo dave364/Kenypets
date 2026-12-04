@@ -41,8 +41,8 @@ const CAPITULOS = [
     alt: "Keny alzado en brazos en la cocina de la casa",
     titulo: "Yose",
     lineas: [
-      "Del otro lado del WhatsApp está ella.",
-      "No hay bot: a veces tarda, pero contesta.",
+      "Las fotos de los productos las saca ella.",
+      "Una por una, sobre la misma mesa.",
     ],
   },
   {
@@ -50,8 +50,8 @@ const CAPITULOS = [
     alt: "Dos collares sobre la mesa donde se fotografían los productos",
     titulo: "La mesa",
     lineas: [
-      "Todo pasa por acá antes de entrar a la tienda.",
-      "Es la misma mesa en las fotos de los 70 productos.",
+      "La misma mesa en todas las fotos del catálogo.",
+      "Las flores secas también son de ella.",
     ],
   },
 ];
