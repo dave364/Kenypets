@@ -93,6 +93,34 @@ a[class*="btn"]:active,
   }
 }
 
+/* Dónde estoy parado al moverme con el teclado.
+
+   Quien navega con Tab (porque no usa mouse, o porque está completando el
+   formulario del carrito) tiene que ver en qué elemento está. Antes solo
+   siete reglas sueltas en toda la página marcaban el foco: en el resto el
+   recorrido era invisible.
+
+   `:focus-visible` y no `:focus`: el navegador lo prende cuando se llegó con
+   el teclado, no al hacer click. Para quien usa mouse no cambia nada.
+
+   El color va por variable porque el anillo tiene que contrastar con lo que
+   tenga atrás: oscuro sobre los fondos claros, claro sobre el violeta de la
+   portada y el pie. */
+:root {
+  --anillo-foco: var(--color-darkest);
+}
+
+.hero,
+.footer,
+.promo {
+  --anillo-foco: var(--color-light);
+}
+
+:is(a, button, [role="button"], input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--anillo-foco);
+  outline-offset: 2px;
+}
+
 /* En pantallas táctiles, iOS hace zoom al tocar un campo con letra menor a
    16px y después no vuelve. Solo en táctiles: en la compu el panel de
    administración mantiene sus campos compactos. */
