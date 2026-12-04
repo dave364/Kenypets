@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# El panel y el restablecimiento de clave no son contenido publico.
+Disallow: /#admin
+Disallow: /#reset=
+
+Sitemap: https://kenypets.castrodavid9872.workers.dev/sitemap.xml

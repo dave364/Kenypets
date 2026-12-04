@@ -5,11 +5,19 @@ import { urlImagen, fotosDe } from "../../utils/imagen";
 import { urlProducto, urlProductoAbsoluta, alClickLink } from "../../utils/rutas";
 import "./ProductoDetalle.scss";
 import { Corazon, Huella } from "../Iconos/Iconos";
+import {
+  ponerCanonica,
+  ponerDescripcion,
+  ponerFichaProducto,
+  sacarFichaProducto,
+} from "../../utils/seo";
 
 const WHATSAPP_NUMBER = "5491122531821";
 const API_URL = import.meta.env.VITE_API_URL || "https://kenypets-api.onrender.com";
 const BASE = import.meta.env.BASE_URL;
 const TITULO_TIENDA = "KenyPets";
+const DESCRIPCION_TIENDA =
+  "Productos para tu mascota. 20% OFF en tu primera compra registrandote en la tienda.";
 
 const plata = (n) => `$${Number(n).toLocaleString("es-AR")}`;
 
@@ -111,7 +119,9 @@ const ProductoDetalle = ({ id }) => {
   }, [id]);
 
   // Titulo de la pestana con el nombre del producto, y si el link quedo
-  // con un nombre viejo, lo corrige sin recargar.
+  // con un nombre viejo, lo corrige sin recargar. De paso deja la pagina
+  // en condiciones para Google: direccion canonica, descripcion y la ficha
+  // con precio y stock.
   useEffect(() => {
     if (!producto) return;
     document.title = `${producto.nombre} | ${TITULO_TIENDA}`;
@@ -119,8 +129,17 @@ const ProductoDetalle = ({ id }) => {
     if (window.location.pathname !== correcta) {
       window.history.replaceState({}, "", correcta + window.location.search);
     }
+    ponerCanonica(correcta);
+    ponerDescripcion(
+      producto.descripcion ||
+        `${producto.nombre} en KenyPets. ${producto.categoria || "Productos"} para tu mascota, con envio y atencion por WhatsApp.`
+    );
+    ponerFichaProducto(producto, urlImagen(fotosDe(producto)[0], 1000));
     return () => {
       document.title = TITULO_TIENDA;
+      ponerCanonica("/");
+      ponerDescripcion(DESCRIPCION_TIENDA);
+      sacarFichaProducto();
     };
   }, [producto]);
 
