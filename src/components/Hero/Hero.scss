@@ -592,8 +592,13 @@
   align-content: stretch;
   gap: 2.4rem;
   padding-block: 3.2rem 24px;
-  min-height: min(calc(100vh - var(--navbar-height, 110px)), 980px);
-  min-height: min(calc(100svh - var(--navbar-height, 110px)), 980px);
+  /* Altura definida y no min-height. Con min-height la fila de la banda
+     ("1fr") no tiene contra que medirse y toma el alto natural de las
+     fotos, asi que la portada crecia 120px por debajo del corte de
+     pantalla y la banda terminaba fuera de vista. Con height, el 1fr
+     reparte lo que sobra despues del encabezado. */
+  height: min(calc(100vh - var(--navbar-height, 110px)), 980px);
+  height: min(calc(100svh - var(--navbar-height, 110px)), 980px);
 }
 
 /* El titular toma las columnas 1 a 7 y el bloque de accion las 9 a 12.
@@ -602,15 +607,20 @@
    centrado ni arriba. */
 .escenario__cabeza {
   display: grid;
-  grid-template-columns: 7fr 1fr 4fr;
+  /* El titular pide mas ancho que las columnas 1-7 del skill porque el
+     castellano es mas largo que el ingles: "Juguetes, ropa y snacks"
+     no entra en un renglon donde entraria "Three roasts". */
+  grid-template-columns: 8fr 0.4fr 3.6fr;
   align-items: end;
   gap: 0 1.5rem;
 }
 
 .escenario__cabeza h1 {
   grid-column: 1;
-  font-size: clamp(2.9rem, 5.6vw, 5.2rem);
-  line-height: 0.98;
+  /* Tiene que entrar en DOS renglones: con cuatro, la banda de fotos
+     se baja y el gato del tunel queda cortado. */
+  font-size: clamp(2.2rem, 4.5vw, 4.1rem);
+  line-height: 1.0;
   letter-spacing: -0.015em;
   margin: 0;
 
@@ -644,7 +654,9 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-inline: calc(-1 * max(4rem, (100% - var(--ancho-max)) / 2));
-  min-height: 0;
+  /* Piso, por si el encabezado se estira en alguna pantalla rara: que
+     la banda se achique, pero nunca desaparezca. */
+  min-height: 220px;
 }
 
 .escenario__pieza {
@@ -680,7 +692,10 @@
   .portada--escenario {
     gap: 1.8rem;
     padding-block: 2rem 16px;
-    min-height: auto;
+    /* En el telefono manda el contenido: la foto va abajo del texto y
+       la primera pantalla puede terminar en el medio de la foto, que
+       es justo lo que dice "segui bajando". */
+    height: auto;
   }
 
   .escenario__cabeza { text-align: center; }

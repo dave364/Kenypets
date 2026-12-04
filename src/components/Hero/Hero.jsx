@@ -148,13 +148,19 @@ const Escenario = () => (
   <div className="portada portada--escenario">
     <div className="escenario__cabeza">
       <h1>
-        <span className="linea"><span>Todo para tu</span></span>
-        <span className="linea"><span><em>perro</em> y tu <em>gato</em></span></span>
+        <span className="linea"><span>Juguetes, ropa y snacks</span></span>
+        <span className="linea"><span>para tu <em>perro</em> y tu <em>gato</em></span></span>
       </h1>
       <div className="escenario__accion">
+        {/* El copete lleva el unico dato que ningun competidor puede
+            copiar: las fotos son propias. Se ve en los archivos, las
+            ocho comparten la misma mesa, el mismo pedrerio violeta y
+            las mismas flores secas. Un petshop que usa el catalogo del
+            proveedor no puede escribir esta frase. */}
         <p>
-          Más de 70 juguetes, accesorios, ropa, higiene y snacks. Te
-          reservamos el pedido 3 días y lo cerrás por WhatsApp.
+          Las fotos de cada producto las sacamos nosotros, sobre la misma
+          mesa: lo que ves es lo que te llega. Te lo reservamos 3 días y
+          lo cerrás por WhatsApp.
         </p>
         <div className="portada__botones">
           <a href="#products" className="btn btn--primary">Ver los productos</a>
@@ -204,8 +210,8 @@ const Hero = () => {
         <div className="promo__text">
           <span className="paw"><Huella tam={30} /></span>
           <div>
-            <h3>¡Registrate en Kenypets y obtené un 20% de DESCUENTO en tu primer pedido!</h3>
-            <p>Calidad, cuidado y felicidad para tu mascota.</p>
+            <h3>Registrate y tu primera compra sale 20% menos.</h3>
+            <p>Se aplica una sola vez, al confirmar el pedido.</p>
           </div>
         </div>
         {!logueado ? (

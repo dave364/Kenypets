@@ -1,27 +1,39 @@
 import React from "react";
-import { Corazon, Mono, Pin, Chat, Gato, Huella } from "../Iconos/Iconos";
+import { Corazon, Chat, Gato, Reloj } from "../Iconos/Iconos";
 import "./About.scss";
 
+/* Las cuatro cosas que esta tienda hace y se pueden comprobar.
+ *
+ * Antes aca decia "Creada con amor", "Kits personalizados", "Punto de
+ * encuentro" y "Atencion por WhatsApp", con textos como "somos ese
+ * lugar donde los amantes de las mascotas se encuentran y conectan".
+ * Eso no es una diferencia: lo puede firmar cualquier petshop del
+ * pais, y por eso la seccion se titulaba "Lo que nos hace diferentes"
+ * sin nombrar una sola diferencia.
+ *
+ * Cada tarjeta de ahora dice algo que o se ve en la pagina o esta en
+ * como funciona la tienda. Si una deja de ser cierta, hay que
+ * cambiarla, no suavizarla. */
 const values = [
   {
+    icono: Gato,
+    title: "Las fotos son nuestras",
+    desc: "Cada producto está fotografiado acá, sobre la misma mesa. No usamos las imágenes del catálogo del proveedor: lo que ves es lo que te llega.",
+  },
+  {
+    icono: Reloj,
+    title: "Te lo reservamos 3 días",
+    desc: "Cuando hacés el pedido apartamos la mercadería tres días. Tenés ese tiempo para consultarnos, pensarlo o cobrar.",
+  },
+  {
     icono: Corazon,
-    title: "Creada con amor",
-    desc: "Cada producto lo elegimos pensando en mimar a tu mascota como se merece.",
-  },
-  {
-    icono: Mono,
-    title: "Kits personalizados",
-    desc: "Armamos kits únicos pensados especialmente para tu compañero peludo.",
-  },
-  {
-    icono: Pin,
-    title: "Punto de encuentro",
-    desc: "Somos ese lugar donde los amantes de las mascotas se encuentran y conectan.",
+    title: "20% en la primera compra",
+    desc: "Te registrás en la tienda y la primera compra sale 20% menos. Se aplica una sola vez, cuando confirmamos el pedido.",
   },
   {
     icono: Chat,
-    title: "Atención por WhatsApp",
-    desc: "Te asesoramos en cada compra. Estamos siempre disponibles para ayudarte.",
+    title: "Del otro lado hay alguien",
+    desc: "El WhatsApp lo atendemos nosotros. No hay bot ni respuestas automáticas, así que a veces tardamos, pero contestamos siempre.",
   },
 ];
 
@@ -80,16 +92,16 @@ const About = () => (
 
         <div className="about__stat-row">
           <div className="about__stat">
-            <span className="about__stat-num">35+</span>
-            <span className="about__stat-label">Publicaciones</span>
+            <span className="about__stat-num">70+</span>
+            <span className="about__stat-label">Productos en la tienda</span>
           </div>
           <div className="about__stat">
-            <span className="about__stat-num">100%</span>
-            <span className="about__stat-label">Con amor</span>
+            <span className="about__stat-num">3 días</span>
+            <span className="about__stat-label">Te reservamos el pedido</span>
           </div>
           <div className="about__stat">
-            <span className="about__stat-num about__stat-num--iconos"><Gato tam={26} /><Huella tam={26} /></span>
-            <span className="about__stat-label">Para todos</span>
+            <span className="about__stat-num">20%</span>
+            <span className="about__stat-label">En tu primera compra</span>
           </div>
         </div>
       </div>
@@ -98,7 +110,7 @@ const About = () => (
     {/* POR QUÉ ELEGIRNOS */}
     <div className="about__values">
       <div className="about__values-header">
-        <h2>Lo que nos hace diferentes</h2>
+        <h2>Cómo trabajamos</h2>
       </div>
       <div className="about__values-grid">
         {values.map((v) => (
