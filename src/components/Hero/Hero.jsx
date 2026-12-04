@@ -43,34 +43,55 @@ const Casa = () => (
             como un marco con una foto adentro: en el logo el gato esta
             dibujado adentro de la casa, no pegado.
 
-            El recorte lo hizo un modelo de segmentacion con matting de
-            bordes, que es lo unico que le salva los bigotes; el basico
-            se los corta en seco. Despues le saque las huellitas de la
-            manta que habian quedado flotando, quedandome solo con la
-            mancha mas grande.
+            Va cortado al pecho y apoyado en la linea del piso. La foto
+            esta tomada desde arriba, asi que las patas traseras quedan
+            escorzadas y no forman una base: entero, flotaba.
 
-            Proporcion del archivo: 0.6593, o sea 390 de ancho por 592
-            de alto. No va centrado por su caja sino por su cabeza, que
-            esta al 59% de su propio ancho: centrado por la caja quedaba
-            corrido a la derecha y el alero le pasaba por encima de la
-            oreja. Apoyado en la linea del piso de la casa. */}
-        <image
-          className="casa__keny"
-          href={keny}
-          x="260"
-          y="215"
-          width="390"
-          height="592"
-        />
+            Proporcion 1.0636: 440 de ancho son 414 de alto. Apoyado en
+            el piso (806), arranca en 392.
+
+            La x sale de centrarlo por los OJOS. Probe centrarlo por la
+            caja y por la cabeza entera, y las dos lo dejaban corrido a
+            la derecha, porque sus orejas son asimetricas y le mueven el
+            centro geometrico. Midiendo los pixeles celestes (los ojos
+            son lo unico celeste del gato) dan al 66.6% de su ancho, o
+            sea 293. Para que caigan bajo el pico del techo (490), la
+            caja arranca en 490 - 293 = 197. */}
+        <defs>
+          <clipPath id="piso-de-la-casa">
+            {/* Todo lo que esta por debajo de la linea del piso no se
+                ve. Es lo que deja que Keny suba desde abajo como si se
+                asomara, en vez de aparecer de la nada. */}
+            <rect x="0" y="0" width="1000" height="806" />
+          </clipPath>
+        </defs>
+
+        <g clipPath="url(#piso-de-la-casa)">
+          <image
+            className="casa__keny"
+            href={keny}
+            x="197"
+            y="392"
+            width="440"
+            height="414"
+          />
+        </g>
 
         <circle className="casa__aro" cx="500" cy="500" r="480" pathLength="1" />
         <path
           className="casa__pared casa__pared--izq"
           pathLength="1"
-          d="M207 468 V 778 Q 207 806 235 806 H 372"
+          d="M207 468 V 778 Q 207 806 235 806 H 668"
         />
         <path className="casa__pared casa__pared--der" pathLength="1" d="M779 468 V 652" />
-        <rect className="casa__chimenea" x="648" y="153" width="112" height="170" rx="18" />
+        {/* La base sigue la pendiente del techo (0.814). Antes era un
+            <rect>, y como el techo es diagonal no hay borde recto que
+            calce: quedaba un bloque redondeado colgando por debajo del
+            alero. */}
+        <path
+          className="casa__chimenea"
+          d="M648 291 L648 171 A18 18 0 0 1 666 153 L742 153 A18 18 0 0 1 760 171 L760 382 Z"
+        />
         <path className="casa__techo" pathLength="1" d="M128 444 L490 133 L872 444" />
         <path
           className="casa__corazon"
