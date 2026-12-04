@@ -254,8 +254,10 @@
 
 .about__values-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.5rem 2rem;
+  /* Tres, porque son los tres pasos de una compra. El 20% de la
+     primera no es un paso: vive en la barra de arriba. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 2.5rem;
   max-width: var(--ancho-max);
   margin: 0 auto;
 }
@@ -497,4 +499,11 @@
     height: auto;
     aspect-ratio: 1 / 1.1;
   }
+}
+
+/* Los tres numeros, ahora que la historia se fue a su propia seccion. */
+.about__numeros {
+  max-width: var(--ancho-max);
+  margin: 0 auto 4.5rem;
+  padding-inline: max(0rem, calc((100% - var(--ancho-max)) / 2));
 }

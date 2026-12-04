@@ -1,0 +1,215 @@
+@use "../../styles/abstracts/mixins" as *;
+
+/* ============================================================
+   LA HISTORIA EN TRES FOTOS
+   ============================================================
+
+   Con movimiento (data-vivo): la seccion mide varias pantallas de alto
+   y adentro hay un bloque fijo. Mientras se scrollea, el bloque se
+   queda quieto y las fotos se van descubriendo una sobre otra.
+
+   Sin movimiento: la seccion mide lo que mide su contenido, los tres
+   capitulos se leen de corrido y las tres fotos estan enteras. Nada
+   queda escondido esperando un scroll que quiza no pase.
+   ============================================================ */
+
+.historia {
+  position: relative;
+  background: var(--color-light);
+}
+
+.historia[data-vivo] {
+  /* Un poco mas de media pantalla de scroll por capitulo, mas una
+     pantalla para que el ultimo se pueda mirar quieto. */
+  height: calc((var(--capitulos, 3) * 0.75 + 1) * 100vh);
+  height: calc((var(--capitulos, 3) * 0.75 + 1) * 100svh);
+}
+
+.historia[data-vivo] .historia__fijo {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.historia__caja {
+  display: grid;
+  /* El marco pesa mas que el panel: la seccion es de fotos. */
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 4rem max(2rem, calc((100% - var(--ancho-max)) / 2));
+}
+
+.historia__texto h2 {
+  font-family: var(--brand-font);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  color: var(--color-purple);
+  margin: 0 0 2.5rem;
+}
+
+.historia__panel {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.6rem;
+}
+
+.historia__capitulo {
+  /* Los capitulos que no estan activos no desaparecen: se apagan. Asi
+     siempre se puede leer la historia entera de un vistazo, aunque el
+     scroll este en el medio. */
+  opacity: 0.32;
+  transition: opacity 320ms var(--salida);
+
+  h3 {
+    font-family: var(--brand-font);
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--color-purple);
+    margin: 0.15rem 0 0.35rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--color-dark);
+  }
+
+  &[data-activo] { opacity: 1; }
+}
+
+.historia__numero {
+  font-family: var(--brand-font);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: var(--brand-secondary);
+}
+
+/* --- El marco de las fotos --- */
+.historia__marco {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: calc(100svh - 8rem);
+  margin-inline: auto;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--color-beige);
+  box-shadow: 0 24px 50px rgba(25, 0, 25, 0.22);
+}
+
+.historia__foto {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Se asienta desde un zoom chico mientras se descubre. */
+    scale: var(--asienta, 1);
+    transform-origin: center;
+  }
+}
+
+/* ============================================================
+   SIN MOVIMIENTO (o pantalla baja)
+   ============================================================ */
+.historia:not([data-vivo]) {
+  .historia__caja {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .historia__capitulo { opacity: 1; }
+
+  /* Las tres fotos una abajo de la otra, enteras. Con tope de ancho:
+     el original mide 810px y a todo lo ancho de la pagina se estira y
+     se ve blando. */
+  .historia__marco {
+    max-width: 480px;
+    max-height: none;
+    aspect-ratio: auto;
+    display: grid;
+    gap: 1rem;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .historia__foto {
+    position: static;
+    border-radius: 18px;
+    overflow: hidden;
+
+    img { height: auto; }
+  }
+}
+
+/* ============================================================
+   PANTALLAS CHICAS
+   ============================================================ */
+@media (max-width: 900px) {
+  .historia__caja {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-inline: 1.25rem;
+    padding-block: 2.5rem;
+  }
+
+  .historia__texto h2 { margin-bottom: 1.5rem; }
+
+  .historia__panel { gap: 1.1rem; }
+
+  .historia__marco { max-width: 440px; margin-inline: auto; }
+
+  /* En el telefono el panel y la foto no entran juntos en una pantalla,
+     asi que el bloque fijo deja de estar fijo y se lee de corrido. */
+  .historia[data-vivo] {
+    height: auto;
+
+    .historia__fijo {
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+
+    .historia__capitulo { opacity: 1; }
+
+    .historia__marco {
+      max-width: 440px;
+      max-height: none;
+      aspect-ratio: auto;
+      display: grid;
+      gap: 0.9rem;
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    .historia__foto {
+      position: static;
+      clip-path: none !important;
+      border-radius: 18px;
+      overflow: hidden;
+
+      img { height: auto; scale: 1 !important; }
+    }
+  }
+}
