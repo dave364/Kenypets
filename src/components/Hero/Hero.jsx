@@ -1,6 +1,6 @@
 import React from "react";
 import { useAuth } from "../../context/AuthContext";
-import kenobi from "../../assets/Image/kenobi-banda.webp";
+import keny from "../../assets/Image/keny-recortado.webp";
 import { Huella } from "../Iconos/Iconos";
 
 const WHATSAPP_NUMBER = "5491122531821";
@@ -38,23 +38,30 @@ const Casa = () => (
         role="img"
         aria-label="La casa del logo de Kenypets, con Kenobi adentro"
       >
-        <defs>
-          <clipPath id="adentro-de-la-casa">
-            <path d="M175 452 L490 182 L822 452 L822 806 L175 806 Z" />
-          </clipPath>
-        </defs>
+        {/* Keny va recortado contra el violeta, sin recuadro de foto
+            atras. Es lo que hace que la casa se lea como el logo y no
+            como un marco con una foto adentro: en el logo el gato esta
+            dibujado adentro de la casa, no pegado.
 
-        <g clipPath="url(#adentro-de-la-casa)">
-          <image
-            className="casa__keny"
-            href={kenobi}
-            x="150"
-            y="170"
-            width="700"
-            height="700"
-            preserveAspectRatio="xMidYMid slice"
-          />
-        </g>
+            El recorte lo hizo un modelo de segmentacion con matting de
+            bordes, que es lo unico que le salva los bigotes; el basico
+            se los corta en seco. Despues le saque las huellitas de la
+            manta que habian quedado flotando, quedandome solo con la
+            mancha mas grande.
+
+            Proporcion del archivo: 0.6593, o sea 390 de ancho por 592
+            de alto. No va centrado por su caja sino por su cabeza, que
+            esta al 59% de su propio ancho: centrado por la caja quedaba
+            corrido a la derecha y el alero le pasaba por encima de la
+            oreja. Apoyado en la linea del piso de la casa. */}
+        <image
+          className="casa__keny"
+          href={keny}
+          x="260"
+          y="215"
+          width="390"
+          height="592"
+        />
 
         <circle className="casa__aro" cx="500" cy="500" r="480" pathLength="1" />
         <path

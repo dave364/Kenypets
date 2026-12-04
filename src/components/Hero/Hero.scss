@@ -39,7 +39,7 @@
 .portada {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
   align-items: center;
   gap: 3.5rem;
   padding-block: 2.5rem 3rem;
@@ -55,7 +55,7 @@
 .portada__texto h1 {
   /* Entra en dos renglones en la columna de texto. Con 4rem se partia
      en tres y el segundo quedaba de una sola palabra. */
-  font-size: clamp(2.1rem, 3.9vw, 3.5rem);
+  font-size: clamp(2.1rem, 3.7vw, 3.35rem);
   line-height: 1.02;
   letter-spacing: -0.015em;
   margin: 0 0 1.3rem;
