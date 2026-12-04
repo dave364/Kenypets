@@ -1,0 +1,229 @@
+@use "../../styles/abstracts/mixins" as *;
+
+/* ============================================================
+   CÓMO ESTÁ HECHA ESTA TIENDA
+   ============================================================
+   Mismo sistema que el resto del sitio: titulos a la izquierda, bandas
+   que alternan claro y oscuro, nada centrado y sin tarjetas flotando.
+   ============================================================ */
+
+.hecha {
+  background: var(--color-light);
+  color: var(--color-dark);
+}
+
+.hecha__cabeza,
+.hecha__bloque,
+.hecha__cierre {
+  padding-block: 4rem;
+  padding-inline: max(1.5rem, calc((100% - var(--ancho-max)) / 2));
+}
+
+.hecha__cabeza {
+  background: var(--color-purple);
+  color: var(--color-light);
+  padding-top: calc(var(--navbar-height, 110px) * 0.4 + 3rem);
+
+  h1 {
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 1.2rem 0 1.4rem;
+    max-width: 18ch;
+  }
+}
+
+.hecha__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--color-beige);
+  text-decoration: none;
+  font-size: 0.95rem;
+
+  @include puntero-fino {
+    &:hover { text-decoration: underline; }
+  }
+}
+
+/* El aviso es lo mas importante de la pagina: dice que la tienda no
+   vende. Va con una barra al costado para que no se lea como un
+   parrafo mas. */
+.hecha__aviso {
+  max-width: 62ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 1.1rem;
+  border-left: 4px solid var(--color-beige);
+  opacity: 0.95;
+
+  strong { color: var(--color-beige); }
+}
+
+.hecha__bloque h2,
+.hecha__cierre h2 {
+  font-family: var(--brand-font);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--color-purple);
+  margin: 0 0 2rem;
+}
+
+/* --- Lo que hace --- */
+.hecha__grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem 2.5rem;
+
+  h3 {
+    font-family: var(--brand-font);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--color-purple);
+    margin: 0 0 0.4rem;
+    padding-top: 1rem;
+    border-top: 2px solid rgba(82, 43, 91, 0.22);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-dark);
+  }
+}
+
+/* --- Con qué está hecha --- */
+.hecha__bloque--oscuro {
+  background: var(--color-purple);
+  color: var(--color-light);
+
+  h2 { color: var(--color-light); }
+}
+
+.hecha__stack {
+  margin: 0;
+  display: grid;
+  gap: 1.4rem;
+
+  > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 2px solid rgba(251, 228, 216, 0.28);
+  }
+
+  dt {
+    font-family: var(--brand-font);
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--color-beige);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.6;
+    color: rgba(251, 228, 216, 0.88);
+  }
+}
+
+/* --- El detalle --- */
+.hecha__detalle {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  max-width: 76ch;
+
+  li {
+    position: relative;
+    padding-left: 1.6rem;
+    font-size: 0.97rem;
+    line-height: 1.65;
+
+    /* Una huellita en vez de un punto: es el motivo del logo. */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.42em;
+      width: 13px;
+      height: 13px;
+      background: var(--brand-secondary);
+      border-radius: 50% 50% 46% 46%;
+      opacity: 0.55;
+    }
+  }
+}
+
+/* --- Cierre --- */
+.hecha__cierre {
+  background: var(--color-beige);
+
+  p {
+    max-width: 58ch;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 2rem;
+    color: var(--color-dark);
+  }
+}
+
+.hecha__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.hecha__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  font-family: var(--brand-font);
+  font-size: 1.02rem;
+  text-decoration: none;
+  color: var(--color-purple);
+  border: 2px solid var(--color-purple);
+  transition: transform 180ms var(--salida), background 200ms, color 200ms;
+
+  @include puntero-fino {
+    &:hover { transform: translateY(-2px); }
+  }
+}
+
+.hecha__btn--primario {
+  background: var(--color-purple);
+  color: var(--color-light);
+  font-weight: 800;
+
+  @include puntero-fino {
+    &:hover { background: var(--color-dark); border-color: var(--color-dark); }
+  }
+}
+
+@media (max-width: 760px) {
+  .hecha__cabeza,
+  .hecha__bloque,
+  .hecha__cierre {
+    padding-block: 2.8rem;
+    padding-inline: 1.25rem;
+  }
+
+  .hecha__stack > div {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .hecha__acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

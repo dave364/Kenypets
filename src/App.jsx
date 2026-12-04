@@ -21,6 +21,7 @@ import { idProductoDeRuta } from './utils/rutas';
 // se descargaban el panel sin abrirlo nunca.
 const Admin = lazy(() => import('./components/Admin/Admin'));
 const Reset = lazy(() => import('./components/Reset/Reset'));
+const HechaPor = lazy(() => import('./components/HechaPor/HechaPor'));
 
 // Lo que se ve el segundo que tarda en llegar ese pedazo.
 const Cargando = () => (
@@ -43,9 +44,15 @@ const Cargando = () => (
 //   #reset=TOKEN  -> pantalla para elegir contrasena nueva
 //   /p/9-nombre   -> pagina de un producto (es una ruta de verdad, no un
 //                    hash, para que el link compartido tenga su vista previa)
+//   /hecha-por    -> quien hizo esta tienda y con que
 function leerRuta() {
   const hash = window.location.hash;
   if (hash === '#admin') return { vista: 'admin' };
+  // Sin barra final y sin depender del base, para que ande igual en
+  // local, en GitHub Pages y en Cloudflare.
+  if (window.location.pathname.replace(/\/+$/, '').endsWith('/hecha-por')) {
+    return { vista: 'hechaPor' };
+  }
   if (hash.startsWith('#reset=')) {
     return { vista: 'reset', token: hash.slice('#reset='.length) };
   }
@@ -106,6 +113,14 @@ function App() {
       <Suspense fallback={<Cargando />}>
         <Reset token={ruta.token} />
         <Mantenimiento />
+      </Suspense>
+    );
+  // No lleva navbar ni carrito: no es parte de la tienda, es la ficha
+  // tecnica de la tienda. Vuelve con su propio enlace.
+  if (ruta.vista === 'hechaPor')
+    return (
+      <Suspense fallback={<Cargando />}>
+        <HechaPor />
       </Suspense>
     );
 
