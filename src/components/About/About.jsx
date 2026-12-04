@@ -113,9 +113,9 @@ const About = () => (
         <h2>Cómo trabajamos</h2>
       </div>
       <div className="about__values-grid">
-        {values.map((v) => (
+        {values.map((v, i) => (
           <div className="about__value-card" key={v.title}>
-            <span className="about__value-icono"><v.icono tam={26} /></span>
+            <span className="about__value-numero">{String(i + 1).padStart(2, "0")}</span>
             <h3>{v.title}</h3>
             <p>{v.desc}</p>
           </div>

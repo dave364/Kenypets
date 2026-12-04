@@ -212,28 +212,41 @@
 }
 
 /* --- POR QUÉ ELEGIRNOS --- */
+/* =============================================
+   COMO TRABAJAMOS — banda oscura
+   =============================================
+
+   Antes esto eran cuatro cajas crema redondeadas con un circulito, un
+   titulo y un parrafo. Mas abajo, "Politicas de devolucion" eran otras
+   cuatro cajas identicas. La misma estructura dos veces seguidas, sobre
+   el mismo fondo claro, con todo centrado: por eso la pagina se leia
+   plana de la portada para abajo, por mas que cada pieza estuviera
+   bien hecha.
+
+   Ahora esta seccion es una banda oscura de punta a punta, con numeros
+   grandes y sin cajas. Hace tres cosas: corta el crema que venia desde
+   el catalogo, deja de repetir la estructura de las politicas, y pone
+   el violeta de la marca en el medio de la pagina y no solo arriba. */
 .about__values {
-  max-width: 1100px;
-  margin: 0 auto;
+  /* De punta a punta, saliendose del padding de .about */
+  margin: 0 -2rem;
+  padding: 5.5rem max(2rem, calc((100% - var(--ancho-max)) / 2)) 5rem;
+  background: var(--color-purple);
+  color: var(--color-light);
 }
 
 .about__values-header {
-  text-align: center;
-  margin-bottom: 2.5rem;
-
-  small {
-    font-size: 0.75rem;
-    letter-spacing: 3px;
-    color: var(--brand-secondary);
-    font-family: sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
+  /* Alineado a la izquierda. Siete secciones centradas una abajo de la
+     otra no tienen ritmo: el ojo no tiene de donde agarrarse. */
+  text-align: left;
+  max-width: var(--ancho-max);
+  margin: 0 auto 3rem;
 
   h2 {
-    font-size: 1.9rem;
-    color: var(--color-dark);
-    margin: 0.4rem 0 0;
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.05;
+    color: var(--color-light);
+    margin: 0;
     font-family: var(--brand-font);
     font-weight: 800;
   }
@@ -241,55 +254,59 @@
 
 .about__values-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
 }
 
+/* Sin caja, sin borde y sin sombra: solo una linea arriba, como una
+   tabla. El numero hace el trabajo que hacia el circulito. */
 .about__value-card {
-  background: var(--color-light);
-  border-radius: 20px;
-  padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 1.5px solid transparent;
-
-  @include puntero-fino {
-    &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 28px rgba(82, 43, 91, 0.12);
-    border-color: var(--color-beige);
-    }
-  }
+  gap: 0.55rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid rgba(251, 228, 216, 0.3);
+  background: none;
+  border-radius: 0;
 }
 
-/* Los iconos van en un circulo, asi las cuatro tarjetas arrancan
-   con la misma forma aunque el dibujo cambie. */
-.about__value-icono {
-  display: inline-grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--color-purple);
+.about__value-numero {
+  font-family: var(--brand-font);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--color-beige);
+  opacity: 0.85;
 }
 
 .about__value-card h3 {
-  font-size: 1rem;
+  font-size: 1.12rem;
   font-family: var(--brand-font);
   font-weight: 800;
-  color: var(--color-dark);
+  color: var(--color-light);
   margin: 0;
 }
 
 .about__value-card p {
-  font-size: 0.85rem;
-  font-family: sans-serif;
-  color: var(--color-purple);
+  font-size: 0.92rem;
+  color: rgba(251, 228, 216, 0.82);
   line-height: 1.6;
   margin: 0;
+}
+
+@media (max-width: 900px) {
+  .about__values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .about__values {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
+  .about__values-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+  .about__value-numero { font-size: 2.1rem; }
 }
 
 /* --- RESPONSIVE --- */
@@ -318,14 +335,18 @@
 /* --- CONTACTO --- */
 /* El navbar es fijo: sin este margen el titulo queda tapado
    cuando se llega desde el enlace del menu. */
+/* Era un recuadro rosa redondeado flotando solo entre dos bandas: ni
+   formaba parte de lo de arriba ni de lo de abajo, y encima repetia la
+   forma de todas las demas cajas. Ahora cierra la banda oscura, que es
+   adonde pertenece: terminas de leer como trabajan y ahi mismo esta el
+   boton para escribirles. */
 .about__contacto {
   scroll-margin-top: 130px;
-  max-width: 1100px;
-  margin: 4rem auto 0;
-  padding: 2.5rem 1.5rem;
-  background: var(--color-beige);
-  border-radius: 22px;
-  text-align: center;
+  margin: 0 -2rem;
+  padding: 0 max(2rem, calc((100% - var(--ancho-max)) / 2)) 5.5rem;
+  background: var(--color-purple);
+  border-radius: 0;
+  text-align: left;
 
   small {
     display: block;
@@ -340,25 +361,36 @@
   h2 {
     font-family: var(--brand-font);
     font-weight: 800;
-    font-size: 2rem;
-    color: var(--color-purple);
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    color: var(--color-light);
     margin: 0 0 0.75rem;
+    max-width: var(--ancho-max);
+    margin-inline: auto;
   }
 
   p {
-    font-family: sans-serif;
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.6;
-    color: var(--color-dark);
-    max-width: 520px;
-    margin: 0 auto 1.75rem;
+    color: rgba(251, 228, 216, 0.85);
+    max-width: 52ch;
+    /* margin:auto lo centraba y quedaba desalineado del titulo. */
+    margin: 0 0 1.75rem;
   }
 }
+
+/* El contenido del contacto se alinea con el de la banda de arriba. */
+.about__contacto > * { max-width: var(--ancho-max); margin-inline: auto; }
+/* El parrafo es mas angosto que el ancho maximo, asi que el margin
+   automatico lo centraba y quedaba corrido del titulo. */
+.about__contacto > p { margin-left: 0; margin-right: auto; }
+/* La banda de "Como trabajamos" ya no cierra abajo: sigue el contacto. */
+.about__values { padding-bottom: 3.5rem; }
 
 .about__contacto-botones {
   display: flex;
   gap: 0.85rem;
-  justify-content: center;
+  /* A la izquierda, alineados con el titulo de la seccion. */
+  justify-content: flex-start;
   flex-wrap: wrap;
 }
 
@@ -384,13 +416,15 @@
 .about__contacto-btn--wsp { background: #0f7a3f; }
 
 .about__contacto-btn--ig {
-  background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+  background: none;
+  border: 2px solid rgba(251, 228, 216, 0.55);
+  color: var(--color-light);
 }
 
 @media (max-width: 600px) {
   .about__contacto {
-    padding: 2rem 1.25rem;
-    margin-top: 3rem;
+    margin-inline: -1.25rem;
+    padding: 0 1.25rem 3.5rem;
   }
 
   .about__contacto h2 { font-size: 1.6rem; }

@@ -99,7 +99,7 @@ const Footer = () => (
     {/* El nombre cierra el sitio como una firma; sigue llevando al inicio. */}
     <div className="footer__cierre">
       <p className="footer__lema">
-        El lugar favorito de tu mascota. Juguetes, accesorios, ropa y snacks elegidos con amor.
+        Juguetes, ropa, higiene y snacks para perros y gatos. Fotografiados por nosotros, reservados 3 días, cerrados por WhatsApp.
       </p>
       <a className="footer__firma" href={`${BASE}#home`} aria-label="Kenypets, volver al inicio">
         Kenypets
