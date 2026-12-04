@@ -653,6 +653,9 @@
 .escenario__tira {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Las fotos de los costados apoyan abajo; la casa del medio es la
+     unica que sube. */
+  align-items: end;
   margin-inline: calc(-1 * max(4rem, (100% - var(--ancho-max)) / 2));
   /* Piso, por si el encabezado se estira en alguna pantalla rara: que
      la banda se achique, pero nunca desaparezca. */
@@ -678,7 +681,36 @@
   }
 }
 
+/* La casa: el techo del logo, medido sobre el logo ampliado.
+   Pico a 48.6% del ancho, chimenea entre 68.5% y 84.5%, y una altura de
+   techo que es 0.42 del ancho de la pieza — esa proporcion es la del
+   logo y es lo que hay que conservar si algun dia cambia el tamaño.
+   --techo guarda ese alto como porcentaje de la pieza, porque clip-path
+   no puede mezclar el ancho con el alto. */
+.escenario__pieza--casa {
+  --techo: 36%;
+  height: 100%;
+  clip-path: polygon(
+    0 100%,
+    0 var(--techo),
+    48.6% 0,
+    68.5% calc(var(--techo) * 0.40),
+    68.5% calc(var(--techo) * 0.08),
+    84.5% calc(var(--techo) * 0.08),
+    84.5% calc(var(--techo) * 0.63),
+    100% var(--techo),
+    100% 100%
+  );
+}
+
+/* Las de los costados apoyan abajo y dejan que la casa sobresalga. */
+.escenario__tira > .escenario__pieza:not(.escenario__pieza--casa) {
+  height: 76%;
+}
+
 @media (max-width: 1000px) {
+  .escenario__pieza--casa { --techo: 30%; }
+
   .escenario__cabeza {
     grid-template-columns: 1fr;
     gap: 1.6rem;
@@ -704,11 +736,19 @@
 
   /* En el telefono la banda es una sola foto del ancho de la pantalla,
      como dice el skill. Las otras dos no entran sin achicarse a nada. */
+  /* En el telefono entra una sola foto, asi que va la casa: es el unico
+     recurso que sale del logo y es el que mas trabajo hace. Las otras
+     dos quedan para el catalogo, que esta a un scroll. */
   .escenario__tira {
     grid-template-columns: 1fr;
     margin-inline: -1.25rem;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 4 / 5;
 
-    .escenario__pieza:nth-child(n + 2) { display: none; }
+    .escenario__pieza:not(.escenario__pieza--casa) { display: none; }
   }
+
+  /* Mas chato en el telefono: con el techo del desktop los aleros le
+     cortaban las orejas. La proporcion del logo se mantiene en las
+     pantallas donde la pieza es ancha; aca manda que se vea el gato. */
+  .escenario__pieza--casa { --techo: 21%; }
 }

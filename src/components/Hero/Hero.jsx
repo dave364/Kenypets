@@ -175,14 +175,16 @@ const Escenario = () => (
       <a className="escenario__pieza" href="#products">
         <img src={foto("tunel-de-exploracion.jpg")} alt="Túnel de exploración con un gato adentro" loading="eager" width="900" height="846" />
       </a>
+      {/* La casa del medio sale del logo. El logo es un gato adentro de
+          una casa; esto es eso mismo a tamaño de pagina, con el gato de
+          verdad. El techo con la chimenea es lo que hace que se lea como
+          ESTE techo y no como un triangulo cualquiera. */}
+      <a className="escenario__pieza escenario__pieza--casa" href="#about">
+        <img src={kenobiBanda} srcSet={`${kenobiBandaSmall} 510w, ${kenobiBanda} 1020w`} sizes="34vw"
+             alt="Kenobi, el gato por el que la marca se llama Kenypets" loading="eager" width="1020" height="1320" />
+      </a>
       <a className="escenario__pieza" href="#products">
         <img src={foto("pelota-interactiva.jpg")} alt="Pelotas interactivas para perro" loading="eager" width="900" height="899" />
-      </a>
-      {/* Kenobi sigue estando, pero adentro de la banda y sobre una manta
-          que se vende, no como sello pegado arriba de otra foto. */}
-      <a className="escenario__pieza" href="#products">
-        <img src={kenobiBanda} srcSet={`${kenobiBandaSmall} 510w, ${kenobiBanda} 1020w`} sizes="34vw"
-             alt="Kenobi sobre una manta de huellitas" loading="eager" width="1020" height="1240" />
       </a>
     </div>
   </div>
