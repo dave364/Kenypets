@@ -157,8 +157,10 @@
 .casa__aro {
   fill: none;
   stroke: var(--color-light);
-  stroke-width: 10;
-  opacity: 0.45;
+  /* Antes iba en 10 y 0.45 y practicamente no se veia. El aro es parte
+     del logo: tiene que estar, sin competirle a la casa. */
+  stroke-width: 13;
+  opacity: 0.62;
 }
 
 .casa__techo,
@@ -355,22 +357,35 @@
 }
 
 @media (max-width: 680px) {
+  /* En un telefono de 360 de ancho por 740 de alto solo se veia el 55%
+     de la casa: habia que scrollear para encontrarla. El texto se
+     achica para que entre entera arriba del corte. */
   .portada {
     padding-inline: 1.25rem;
-    padding-block: 2rem 3.5rem;
+    padding-block: 1.5rem 2.5rem;
+    gap: 1.4rem;
   }
 
-  .portada__texto h1 { font-size: clamp(2rem, 8.6vw, 2.9rem); }
-  .portada__texto p { font-size: 1rem; }
+  .portada__texto h1 {
+    font-size: clamp(1.8rem, 7.6vw, 2.5rem);
+    margin-bottom: 0.9rem;
+  }
+
+  .portada__texto p {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin-bottom: 1.3rem;
+  }
 
   .portada__botones {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.6rem;
 
-    .btn { width: 100%; }
+    .btn { width: 100%; padding-block: 0.75rem; }
   }
 
-  .casa__marco { width: min(340px, 86vw); }
+  .casa__marco { width: min(300px, 78vw); }
 
   .promo {
     flex-direction: column;
@@ -378,4 +393,12 @@
     text-align: center;
     max-width: calc(100% - 2.5rem);
   }
+}
+
+/* Telefonos cortos (360x740 y parecidos): la casa se achica lo justo
+   para no quedar cortada abajo del corte de pantalla. */
+@media (max-width: 400px), (max-height: 760px) and (max-width: 680px) {
+  .portada__texto h1 { font-size: clamp(1.7rem, 7.2vw, 2.2rem); }
+  .portada__texto p { font-size: 0.9rem; margin-bottom: 1.1rem; }
+  .casa__marco { width: min(262px, 72vw); }
 }
