@@ -347,7 +347,10 @@
 /* La franja de la variante B llega hasta el borde de abajo a proposito:
    que la mercaderia se corte es lo que dice "hay mas". Pero entonces la
    barra no puede subirse encima. */
-.portada--mosaico + .promo {
+.portada--mosaico + .promo,
+/* La banda del escenario termina justo en el corte de pantalla a
+   proposito. Si la barra se le trepa encima, se come el remate. */
+.portada--escenario + .promo {
   margin-top: 1.6rem;
 }
 
@@ -534,6 +537,26 @@
     .puertas {
       animation: se-asienta 1100ms $ventana both;
     }
+
+    /* Lo mismo para el escenario, que tiene su propia estructura.
+       Aca el que se asienta es cada foto adentro de su marco y no la
+       banda entera: la banda llega a los bordes de la pantalla, y
+       agrandarla un 5% la empujaria afuera. */
+    .escenario__cabeza h1 .linea > span {
+      animation: sube-renglon 700ms $ventana both;
+    }
+    .escenario__cabeza h1 .linea:nth-child(2) > span { animation-delay: 80ms; }
+
+    .escenario__accion > p,
+    .escenario__accion > .portada__botones {
+      animation: aparece-subiendo 520ms $ventana both;
+    }
+    .escenario__accion > p { animation-delay: 430ms; }
+    .escenario__accion > .portada__botones { animation-delay: 490ms; }
+
+    .escenario__pieza img {
+      animation: se-asienta 1100ms $ventana both;
+    }
   }
 }
 
@@ -550,4 +573,127 @@
 @keyframes se-asienta {
   from { transform: scale(1.05); }
   to   { transform: scale(1); }
+}
+
+/* ============================================================
+   D. ESCENARIO — la composicion "product" del skill
+   ============================================================
+
+   Dos piezas y nada mas: una fila de encabezado arriba y la mercaderia
+   de borde a borde abajo, hasta 24px antes del corte de pantalla.
+
+   Lo que NO lleva, y es lo que la hacia verse comun antes: recuadros
+   redondeados, tarjetas flotando, sellos encima de las fotos, sombras,
+   degrades. Arriba de la foto no va nada.
+   ============================================================ */
+.portada--escenario {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  gap: 2.4rem;
+  padding-block: 3.2rem 24px;
+  min-height: min(calc(100vh - var(--navbar-height, 110px)), 980px);
+  min-height: min(calc(100svh - var(--navbar-height, 110px)), 980px);
+}
+
+/* El titular toma las columnas 1 a 7 y el bloque de accion las 9 a 12.
+   El `end` es el detalle que hace la composicion: el pie del copete y
+   los botones queda a la misma altura que el pie del titular, no
+   centrado ni arriba. */
+.escenario__cabeza {
+  display: grid;
+  grid-template-columns: 7fr 1fr 4fr;
+  align-items: end;
+  gap: 0 1.5rem;
+}
+
+.escenario__cabeza h1 {
+  grid-column: 1;
+  font-size: clamp(2.9rem, 5.6vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  margin: 0;
+
+  .linea {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  .linea > span { display: block; }
+
+  em { font-style: normal; color: var(--color-beige); }
+}
+
+.escenario__accion {
+  grid-column: 3;
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin: 0 0 1.3rem;
+    opacity: 0.92;
+  }
+}
+
+/* La banda llega a los dos bordes de la pantalla y baja hasta el final
+   de la primera pantalla. Esquinas vivas: una esquina redondeada acá
+   convierte la banda en "tarjetas", que es justo lo que no queremos. */
+.escenario__tira {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-inline: calc(-1 * max(4rem, (100% - var(--ancho-max)) / 2));
+  min-height: 0;
+}
+
+.escenario__pieza {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-light);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 460ms var(--salida);
+  }
+
+  @include puntero-fino {
+    &:hover img { scale: 1.035; }
+  }
+}
+
+@media (max-width: 1000px) {
+  .escenario__cabeza {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .escenario__cabeza h1,
+  .escenario__accion { grid-column: 1; }
+}
+
+@media (max-width: 680px) {
+  .portada--escenario {
+    gap: 1.8rem;
+    padding-block: 2rem 16px;
+    min-height: auto;
+  }
+
+  .escenario__cabeza { text-align: center; }
+
+  .escenario__accion p { margin-inline: auto; }
+
+  /* En el telefono la banda es una sola foto del ancho de la pantalla,
+     como dice el skill. Las otras dos no entran sin achicarse a nada. */
+  .escenario__tira {
+    grid-template-columns: 1fr;
+    margin-inline: -1.25rem;
+    aspect-ratio: 5 / 4;
+
+    .escenario__pieza:nth-child(n + 2) { display: none; }
+  }
 }

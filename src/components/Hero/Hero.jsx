@@ -2,6 +2,8 @@ import React from "react";
 import { useAuth } from "../../context/AuthContext";
 import kenobi from "../../assets/Image/kenobi-hero.webp";
 import kenobiSmall from "../../assets/Image/kenobi-hero-560w.webp";
+import kenobiBanda from "../../assets/Image/kenobi-banda.webp";
+import kenobiBandaSmall from "../../assets/Image/kenobi-banda-510w.webp";
 import { Huella, Bolsa, Chat, Reloj, Pelota, Remera, Hueso, Botella } from "../Iconos/Iconos";
 
 const WHATSAPP_NUMBER = "5491122531821";
@@ -9,7 +11,7 @@ const BASE = import.meta.env.BASE_URL;
 
 /* Cual de las tres portadas se muestra: "vidriera" | "mosaico" | "categorias".
    Es temporal, para elegir. Despues queda una sola y esto se borra. */
-const VARIANTE = import.meta.env.VITE_PORTADA || "vidriera";
+const VARIANTE = import.meta.env.VITE_PORTADA || "escenario";
 
 const wsp = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "¡Hola Kenypets! 🐾 Quería hacerles una consulta."
@@ -132,6 +134,54 @@ const Categorias = () => (
    molesta en lugar de gustar. Se reinicia al recargar la pagina. */
 let yaEntro = false;
 
+/* --- D. Escenario: la composicion "product" del skill de diseño ---
+   Fila de encabezado (titular a la izquierda en columnas 1-7, copete y
+   botones a la derecha en 9-12 con el pie alineado al del titular) y
+   despues la mercaderia de borde a borde hasta el corte de pantalla.
+   Esquinas vivas, sin recuadros, sin tarjetas flotando, sin sellos
+   encima: la regla es que arriba de la foto no va nada.
+
+   El skill manda UNA foto grande. Van tres porque las de producto son
+   de 900px: una sola estirada a 1440 sale blanda, tres a 480 quedan
+   nitidas. Pegadas sin separacion leen como una sola banda. */
+const Escenario = () => (
+  <div className="portada portada--escenario">
+    <div className="escenario__cabeza">
+      <h1>
+        <span className="linea"><span>Todo para tu</span></span>
+        <span className="linea"><span><em>perro</em> y tu <em>gato</em></span></span>
+      </h1>
+      <div className="escenario__accion">
+        <p>
+          Más de 70 juguetes, accesorios, ropa, higiene y snacks. Te
+          reservamos el pedido 3 días y lo cerrás por WhatsApp.
+        </p>
+        <div className="portada__botones">
+          <a href="#products" className="btn btn--primary">Ver los productos</a>
+          <a href={wsp} className="btn btn--wsp" target="_blank" rel="noopener noreferrer">
+            <IconoWsp /> Escribinos por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div className="escenario__tira">
+      <a className="escenario__pieza" href="#products">
+        <img src={foto("tunel-de-exploracion.jpg")} alt="Túnel de exploración con un gato adentro" loading="eager" width="900" height="846" />
+      </a>
+      <a className="escenario__pieza" href="#products">
+        <img src={foto("pelota-interactiva.jpg")} alt="Pelotas interactivas para perro" loading="eager" width="900" height="899" />
+      </a>
+      {/* Kenobi sigue estando, pero adentro de la banda y sobre una manta
+          que se vende, no como sello pegado arriba de otra foto. */}
+      <a className="escenario__pieza" href="#products">
+        <img src={kenobiBanda} srcSet={`${kenobiBandaSmall} 510w, ${kenobiBanda} 1020w`} sizes="34vw"
+             alt="Kenobi sobre una manta de huellitas" loading="eager" width="1020" height="1240" />
+      </a>
+    </div>
+  </div>
+);
+
 const Hero = () => {
   const { logueado, abrirModal } = useAuth();
   const [entra] = React.useState(() => {
@@ -140,7 +190,10 @@ const Hero = () => {
     return true;
   });
   const Portada =
-    VARIANTE === "mosaico" ? Mosaico : VARIANTE === "categorias" ? Categorias : Vidriera;
+    VARIANTE === "mosaico" ? Mosaico
+    : VARIANTE === "categorias" ? Categorias
+    : VARIANTE === "vidriera" ? Vidriera
+    : Escenario;
 
   return (
     <section className="hero" id="home" data-entra={entra ? "" : undefined}>
