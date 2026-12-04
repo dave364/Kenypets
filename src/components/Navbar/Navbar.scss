@@ -140,7 +140,10 @@
   /* ============================= */
   /* BOTÓN CERRAR */
   /* ============================= */
+  /* La cruz para cerrar el menu medía 31px: muy chica para el dedo. */
   .navbar__close {
+    min-width: 44px;
+    min-height: 44px;
     position: fixed;
     top: 18px;
     right: 18px;

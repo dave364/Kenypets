@@ -110,6 +110,12 @@
   flex-wrap: wrap;
 }
 
+/* En pantalla tactil el chip tiene que medir al menos 44px de alto:
+   es la medida de un dedo. Estaba en 39 y se erraba el filtro. */
+@media (pointer: coarse) {
+  .products__filter-btn { min-height: 44px; }
+}
+
 .products__filter-btn {
   /* El icono y el texto, en linea y separados. */
   display: inline-flex;
