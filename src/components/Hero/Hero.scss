@@ -18,6 +18,20 @@
 .hero {
   position: relative;
   overflow: hidden;
+
+  /* Huellas grandes y casi invisibles sobre el violeta. No es adorno
+     por adorno: un color plano enorme se lee como un fondo sin
+     terminar, y esto le da profundidad sin meter ruido. Es el mismo
+     motivo que ya usan el logo y los iconos. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23FBE4D8'%3E%3Cg transform='translate(40 54) rotate(-18 48 48)'%3E%3Cellipse cx='20' cy='34' rx='11' ry='14'/%3E%3Cellipse cx='45' cy='22' rx='11' ry='14.5'/%3E%3Cellipse cx='70' cy='34' rx='11' ry='14'/%3E%3Cpath d='M45 50c15.5 0 27 12 27 26.5S60.5 97 45 97 18 91 18 76.5 29.5 50 45 50z'/%3E%3C/g%3E%3Cg transform='translate(196 196) rotate(24 48 48)'%3E%3Cellipse cx='20' cy='34' rx='11' ry='14'/%3E%3Cellipse cx='45' cy='22' rx='11' ry='14.5'/%3E%3Cellipse cx='70' cy='34' rx='11' ry='14'/%3E%3Cpath d='M45 50c15.5 0 27 12 27 26.5S60.5 97 45 97 18 91 18 76.5 29.5 50 45 50z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: 320px 320px;
+  }
   /* El navbar es fijo: sin este espacio el titular queda abajo de el.
      Toma la misma variable que usa el navbar, asi no hay dos numeros
      que mantener en sincronia. */
@@ -38,10 +52,26 @@
 
 /* --- Texto --- */
 .portada__texto h1 {
-  font-size: clamp(2.6rem, 4.4vw, 4.3rem);
-  line-height: 1.04;
-  margin: 0 0 1.1rem;
-  text-wrap: balance;
+  /* Mas grande que antes (4.3rem de tope) porque un titular chico sobre
+     un fondo plano es lo que hace que una portada se vea sosa: no hay
+     contraste de tamano entre nada. */
+  font-size: clamp(2.9rem, 6vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.2rem;
+
+  /* Cada renglon es una ventanita que recorta. El padding de abajo le
+     deja lugar a las colas de la "p" y la "g" de "perro y tu gato": sin
+     eso el recorte se las come. El margen negativo devuelve ese espacio
+     para que los renglones no se separen. */
+  .linea {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  .linea > span { display: block; }
 
   /* "perro" y "gato" en el beige de la marca: el ojo cae en las dos
      palabras que dicen de quien es la tienda. */
@@ -155,12 +185,18 @@
   align-items: center;
 }
 
+/* Cuatro cuadrados iguales no son una composicion, son una grilla. La
+   foto del tunel con el gato adentro es la mas viva de las cuatro, asi
+   que manda: ocupa el doble y las otras dos la acompanan. El contraste
+   de tamanos es lo que hace que un bloque de fotos se vea armado y no
+   volcado. */
 .vidriera {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
-  max-width: 560px;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 580px;
   justify-self: end;
   width: 100%;
 }
@@ -168,16 +204,27 @@
 .vidriera__pieza {
   @extend %marco;
   aspect-ratio: 1;
+
+  /* La primera es la grande, a lo alto de las dos filas. */
+  &:first-child {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  /* La cuarta no entra en esta composicion. */
+  &:nth-child(4) { display: none; }
 }
 
 /* Kenobi queda como sello, no como protagonista: la primera pantalla
    la tiene que ganar la mercaderia. */
 .vidriera__jefe {
+  /* Abajo a la izquierda y no en el centro: en el centro caia justo
+     sobre la cara del gato del tunel, y un gato tapando a otro gato
+     es lo peor que podia pasar ahi. */
   position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: 142px;
+  left: -14px;
+  bottom: -14px;
+  width: 132px;
   margin: 0;
   z-index: 2;
 
@@ -440,4 +487,67 @@
     text-align: center;
     max-width: calc(100% - 2.5rem);
   }
+}
+
+/* ============================================================
+   LA ENTRADA
+   ============================================================
+
+   Numeros del skill de diseño, no inventados:
+   el titular sube renglon por renglon tapado por su ventanita (700ms
+   cada uno, 80ms de diferencia entre los dos), y cuando el ultimo va
+   por la mitad arranca lo que sigue en la columna: copete, botones y
+   datos suben 12px apareciendo, 520ms cada uno, 60ms de diferencia.
+   Las fotos nunca se esconden ni aparecen: se asientan de 1.05 a 1,
+   todas juntas como un bloque. Todo termina a los 1.1s y no vuelve a
+   pasar.
+
+   Tres reglas que se respetan:
+   - Nada de pantalla de carga ni de esperar para poder leer.
+   - La animacion solo existe adentro de `prefers-reduced-motion:
+     no-preference`. Para quien pidio menos movimiento, y si falla el
+     javascript, la portada esta quieta y entera desde el primer
+     instante: nunca hay texto escondido esperando que algo lo muestre.
+   - Una sola vez por visita.
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  $ventana: cubic-bezier(0.22, 1, 0.36, 1);
+
+  .hero[data-entra] {
+    .portada__texto h1 .linea > span {
+      animation: sube-renglon 700ms $ventana both;
+    }
+    .portada__texto h1 .linea:nth-child(2) > span { animation-delay: 80ms; }
+
+    /* El copete, los botones y los datos, en ese orden. */
+    .portada__texto > :not(h1) {
+      animation: aparece-subiendo 520ms $ventana both;
+    }
+    .portada__texto > p { animation-delay: 430ms; }
+    .portada__texto > .portada__botones { animation-delay: 490ms; }
+    .portada__texto > .portada__datos { animation-delay: 550ms; }
+
+    /* Las fotos: un bloque que se asienta, sin aparecer. */
+    .vidriera,
+    .mosaico,
+    .puertas {
+      animation: se-asienta 1100ms $ventana both;
+    }
+  }
+}
+
+@keyframes sube-renglon {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes aparece-subiendo {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes se-asienta {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1); }
 }

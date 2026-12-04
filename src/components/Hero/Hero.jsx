@@ -26,8 +26,12 @@ const IconoWsp = () => (
    podia estar en la pagina de cualquier petshop del mundo. */
 const Encabezado = () => (
   <div className="portada__texto">
+    {/* Cada renglon va adentro de su propia ventanita para que pueda
+        subir desde abajo tapado. Los dos <span> no son decoracion: el
+        de afuera recorta, el de adentro se mueve. */}
     <h1>
-      Todo para tu <em>perro</em> y tu <em>gato</em>
+      <span className="linea"><span>Todo para tu</span></span>
+      <span className="linea"><span><em>perro</em> y tu <em>gato</em></span></span>
     </h1>
     <p>
       Más de 70 juguetes, accesorios, ropa, higiene y snacks. Te reservamos el
@@ -55,13 +59,13 @@ const Vidriera = () => (
     <Encabezado />
     <div className="vidriera">
       <a className="vidriera__pieza" href="#products">
+        <img src={foto("tunel-de-exploracion.jpg")} alt="Túnel de exploración con un gato adentro" loading="eager" width="900" height="898" />
+      </a>
+      <a className="vidriera__pieza" href="#products">
         <img src={foto("pelota-interactiva.jpg")} alt="Pelotas interactivas para perro" loading="eager" width="900" height="898" />
       </a>
       <a className="vidriera__pieza" href="#products">
         <img src={foto("cama-suave-xl.jpg")} alt="Manta suave con estampa de huellitas" loading="eager" width="900" height="898" />
-      </a>
-      <a className="vidriera__pieza" href="#products">
-        <img src={foto("tunel-de-exploracion.jpg")} alt="Túnel de exploración con un gato adentro" loading="eager" width="900" height="898" />
       </a>
       <a className="vidriera__pieza" href="#products">
         <img src={foto("collar-ajustable-premium.jpg")} alt="Collares ajustables de cuero" loading="eager" width="900" height="896" />
@@ -122,13 +126,24 @@ const Categorias = () => (
   </div>
 );
 
+/* La entrada corre una sola vez por visita. Este dato vive afuera del
+   componente a proposito: si alguien entra a un producto y vuelve, el
+   Hero se monta de nuevo, y ver la misma animacion por segunda vez
+   molesta en lugar de gustar. Se reinicia al recargar la pagina. */
+let yaEntro = false;
+
 const Hero = () => {
   const { logueado, abrirModal } = useAuth();
+  const [entra] = React.useState(() => {
+    if (yaEntro) return false;
+    yaEntro = true;
+    return true;
+  });
   const Portada =
     VARIANTE === "mosaico" ? Mosaico : VARIANTE === "categorias" ? Categorias : Vidriera;
 
   return (
-    <section className="hero" id="home">
+    <section className="hero" id="home" data-entra={entra ? "" : undefined}>
       <Portada />
 
       {/* PROMO BANNER */}
