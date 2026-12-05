@@ -216,7 +216,15 @@ const Products = () => {
     <section className="products" id="products">
       <div className="products__header">
         <h2>Todo lo que tu mascota necesita</h2>
-        <p>Seleccionamos los mejores productos con amor y cuidado</p>
+        {/* Antes decia "Seleccionamos los mejores productos con amor y
+            cuidado", que es una frase que podria estar en cualquier
+            tienda del mundo y no dice nada. Esto dice como se usa la
+            seccion y una cosa que se puede comprobar mirando la grilla:
+            lo agotado sigue en la lista, con su cartel. */}
+        <p>
+          Buscá por nombre o filtrá por categoría. Lo que está agotado
+          sigue en la lista: preferimos que lo veas y no que desaparezca.
+        </p>
       </div>
 
       {cargando && (

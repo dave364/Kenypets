@@ -12,9 +12,14 @@
 }
 
 /* --- HEADER --- */
+/* A la izquierda, como "Quienes somos", "Como trabajamos" y "Politicas
+   de devolucion". Esta era la unica seccion centrada de toda la pagina
+   —titulo, buscador y filtros, todo en una columna al medio— y por eso
+   se leia como si fuera de otro sitio. Y es la tienda. */
 .products__header {
-  text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
 
   small {
     font-size: 0.75rem;
@@ -26,7 +31,10 @@
   }
 
   h2 {
-    font-size: 2.2rem;
+    /* La misma escala que los demas titulos de seccion: antes estaba
+       clavado en 2.2rem y quedaba mas chico que todos. */
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    line-height: 1.05;
     color: var(--color-dark);
     margin: 0.4rem 0 0.8rem;
     font-family: var(--brand-font);
@@ -35,9 +43,11 @@
 
   p {
     font-size: 1rem;
+    line-height: 1.55;
     color: var(--color-purple);
     font-family: sans-serif;
     margin: 0;
+    max-width: 56ch;
   }
 }
 
@@ -46,7 +56,10 @@
 .products__buscador {
   position: relative;
   max-width: 520px;
-  margin: 0 auto 1.25rem;
+  /* Pegado al margen izquierdo, debajo del titulo. Centrado flotaba solo
+     en el medio de la seccion, sin nada que lo sostuviera. */
+  margin: 0 0 1.25rem;
+  width: 100%;
 
   input {
     width: 100%;
@@ -104,9 +117,10 @@
 
 .products__filters {
   display: flex;
-  justify-content: center;
+  /* Izquierda, como el titulo y el buscador. */
+  justify-content: flex-start;
   gap: 0.75rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
   flex-wrap: wrap;
 }
 
@@ -157,7 +171,11 @@
   /* Al cambiar de página el catálogo sube hasta acá, sin quedar debajo del menú */
   scroll-margin-top: 110px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  /* 290 y no 250: a 1440 entraban cinco columnas y cada foto quedaba de
+     252px. Las fotos de Yose son lo mejor que tiene esta tienda —"lo que
+     ves es lo que te llega"— y asi no se veia nada. Con 290 entran
+     cuatro y la foto gana casi la mitad de superficie. */
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 1.75rem;
   max-width: var(--ancho-max);
   margin: 0 auto;
