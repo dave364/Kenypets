@@ -19,20 +19,24 @@
     <title>KenyPets | Juguetes, accesorios, ropa y snacks para mascotas</title>
     <link rel="canonical" href="https://kenypets.castrodavid9872.workers.dev/" />
 
-    <!-- NO INDEXAR.
-         Kenypets todavia no vende: los productos son muestras y no hay
-         quien despache un pedido. Si alguien la encuentra en Google y
-         compra, se crea un pedido real en la base y le llega un mail a
-         Yose por algo que nadie va a enviar.
+    <!-- Kenypets SI se indexa, aunque no despache pedidos.
+         Antes estaba bloqueada con noindex para que nadie comprara algo
+         que no iba a llegarle. El bloqueo resolvia eso escondiendo la
+         tienda, y de paso la dejaba sin servir para nada.
 
-         Es "follow", no "nofollow", a proposito: noindex saca a Kenypets
-         de Google, que es lo que queremos, pero nofollow ademas le diria
-         que ignore todos los enlaces de la pagina, incluido el que va a
-         pixelmate.com.ar desde el pie y desde /hecha-por. Ese enlace es
-         justo lo que esta tienda tiene que aportar.
+         Ahora lo resuelve la cinta de components/Demo: fija abajo, en
+         todas las pantallas de la tienda, dice que es una demostracion
+         antes de que nadie cargue el carrito. Con eso dicho, que la
+         encuentren es lo que queremos: cada visita se entera de quien la
+         hizo, y el pedido de prueba que alguien deje es justamente la
+         prueba de que el carrito funciona.
 
-         Sacar el noindex el dia que la tienda abra de verdad. -->
-    <meta name="robots" content="noindex, follow" />
+         Si algun dia hay que volver a esconderla, va una etiqueta meta
+         robots con el valor "noindex, follow" (escrita aca afuera, no
+         dentro de este comentario). Con follow, nunca con nofollow:
+         nofollow ademas le diria a Google que ignore el enlace a
+         pixelmate.com.ar, que es lo unico que esta tienda aporta
+         hacia afuera. -->
 
     <!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook) -->
     <meta name="description" content="Tienda online de productos para mascotas: juguetes, accesorios, ropa, higiene y snacks. Envíos a toda la Argentina. 20% OFF en tu primera compra registrándote." />

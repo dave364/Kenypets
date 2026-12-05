@@ -46,6 +46,10 @@ const hoy = new Date().toISOString().slice(0, 10);
 
 const urls = [
   { loc: `${SITIO}/`, prioridad: "1.0", frecuencia: "daily" },
+  // La pagina que cuenta quien hizo la tienda. Es la unica de todo el
+  // sitio que puede traerle trabajo a alguien, asi que va en el sitemap
+  // aunque no se llegue a ella desde el menu.
+  { loc: `${SITIO}/hecha-por`, prioridad: "0.9", frecuencia: "monthly" },
   ...productos.map((p) => ({
     loc: `${SITIO}/p/${p.id}-${slug(p.nombre)}`,
     prioridad: "0.8",

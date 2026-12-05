@@ -1,19 +1,16 @@
-# Kenypets todavia no vende: los productos son muestras y no hay quien
-# despache un pedido. Por eso la pagina NO tiene que aparecer en Google.
+# Kenypets es una tienda de demostracion: funciona entera, pero los
+# productos son muestras y no hay quien despache un pedido.
 #
-# El bloqueo de verdad esta en el <meta name="robots" content="noindex">
-# del index.html, no aca. Y por eso este archivo sigue dejando pasar a
-# los robots: si les prohibiera entrar, no podrian leer ese meta, y
-# Google igual puede listar una direccion que no pudo visitar —
-# aparecida por un enlace, sin descripcion. Dejandolos entrar, leen
-# "noindex" y la sacan.
+# Aun asi se indexa, a proposito. Quien llega se entera de que es una
+# demostracion por la cinta fija del pie antes de cargar el carrito, y
+# desde ahi puede ver quien la hizo en /hecha-por.
 #
-# Cuando Kenypets abra de verdad: sacar el meta del index.html y
-# descomentar la linea del Sitemap.
+# El panel y la pantalla de contrasena nueva no tienen nada que hacer en
+# un buscador.
 User-agent: *
 Allow: /
 
 Disallow: /#admin
 Disallow: /#reset=
 
-# Sitemap: https://kenypets.castrodavid9872.workers.dev/sitemap.xml
+Sitemap: https://kenypets.castrodavid9872.workers.dev/sitemap.xml

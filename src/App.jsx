@@ -10,6 +10,7 @@ import FavoritosModal from './components/Favoritos/FavoritosModal';
 import ProductoDetalle from './components/ProductoDetalle/ProductoDetalle';
 import Footer from './components/Footer/Footer';
 import Mantenimiento from './components/Mantenimiento/Mantenimiento';
+import Demo from './components/Demo/Demo';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
 import { FavoritosProvider } from './context/FavoritosContext';
@@ -144,6 +145,11 @@ function App() {
           <AuthModal />
           <FavoritosModal />
           <Mantenimiento />
+          {/* La cinta no va en /hecha-por: esa pagina entera es la
+              explicacion, no necesita el aviso encima. Tampoco en el
+              panel ni en la pantalla de contrasena, que no son la
+              tienda y vuelven antes de llegar aca. */}
+          <Demo />
         </CartProvider>
       </FavoritosProvider>
     </AuthProvider>

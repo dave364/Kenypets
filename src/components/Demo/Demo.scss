@@ -1,0 +1,110 @@
+@use "../../styles/abstracts/mixins" as *;
+
+/* ============================================================
+   CINTA DE DEMOSTRACION
+   ============================================================
+   Fija abajo, sobre todo lo demas. El alto vive en --cinta-alto
+   porque el body se reserva ese espacio (styles globales) para que
+   la cinta no tape el ultimo renglon del pie.
+   ============================================================ */
+
+.cinta {
+  --cinta-alto: 46px;
+
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+
+  min-height: var(--cinta-alto);
+  /* El padding de abajo suma la muesca del telefono: sin esto, en un
+     iPhone la cinta queda debajo de la barra del sistema. */
+  padding: 0.5rem max(1rem, env(safe-area-inset-left, 0px))
+    calc(0.5rem + env(safe-area-inset-bottom, 0px))
+    max(1rem, env(safe-area-inset-right, 0px));
+
+  /* El malva de marca, y no el violeta ni el oscuro. La cinta pasa por
+     encima de tres fondos distintos mientras scrolleas — el crema de la
+     tienda, el violeta del hero y el oscuro del pie — y es el unico
+     color de la paleta que se despega de los tres. Con el violeta
+     desaparecia sobre el hero; con el oscuro, sobre el pie. */
+  background: var(--brand-secondary, #854f6c);
+  border-top: 2px solid var(--color-beige);
+  color: var(--color-light);
+  text-decoration: none;
+  font-family: var(--text-font);
+  font-size: 0.86rem;
+  line-height: 1.3;
+  box-shadow: 0 -6px 20px rgba(25, 0, 25, 0.28);
+
+  @include puntero-fino {
+    &:hover .cinta__link {
+      text-decoration: underline;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-beige);
+    outline-offset: -3px;
+  }
+}
+
+/* Un punto que late, para que la cinta se lea como un estado y no
+   como un cartel pegado. Se queda quieto si pidieron menos movimiento. */
+.cinta__punto {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  /* Crema, no malva: la cinta es malva y un punto malva sobre malva no
+     existe. */
+  background: var(--color-beige);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cinta-late 2.6s ease-out infinite;
+  }
+}
+
+@keyframes cinta-late {
+  0% { box-shadow: 0 0 0 0 rgba(251, 228, 216, 0.75); }
+  70% { box-shadow: 0 0 0 9px rgba(251, 228, 216, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(251, 228, 216, 0); }
+}
+
+.cinta__texto {
+  strong {
+    color: var(--color-beige);
+    font-weight: 700;
+  }
+}
+
+.cinta__link {
+  flex: none;
+  font-weight: 700;
+  color: var(--color-beige);
+}
+
+/* En telefono entra todo en un renglon sacando la segunda frase: lo que
+   no puede faltar es "demostracion" y la puerta a /hecha-por. */
+@media (max-width: 560px) {
+  .cinta {
+    --cinta-alto: 44px;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    justify-content: space-between;
+  }
+
+  .cinta__texto {
+    min-width: 0;
+  }
+
+  .cinta__extra {
+    display: none;
+  }
+}
