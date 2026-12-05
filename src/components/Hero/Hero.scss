@@ -412,12 +412,60 @@
   }
 }
 
-/* Telefonos cortos (360x740 y parecidos): la casa se achica lo justo
-   para no quedar cortada abajo del corte de pantalla. */
-@media (max-width: 400px), (max-height: 760px) and (max-width: 680px) {
+/* Telefonos cortos (iPhone SE 375x667, 360x640 y parecidos).
+   =========================================================
+   La casa se cortaba justo en el borde de abajo de la pantalla: 28px
+   en un SE, 52px en un 360x640. En un iPhone 16, en cambio, le
+   sobraban 168px. Esos 28px son el peor corte posible, porque la
+   casa es el logo armandose --el momento de la pagina-- y aparecia
+   descabezada por abajo en la primera pantalla.
+
+   Lo que hay que ganar no es toda la pantalla: la cinta de
+   demostracion esta fija abajo y se come 44px todo el tiempo. En un
+   SE lo util son 623px, no 667, y en un 360x640 son 596.
+
+   Dos cosas lo arreglan:
+
+   1. La casa deja de medirse solo contra el ancho y pasa a mirar
+      tambien el alto. `svh` y no `vh`: svh es la pantalla con la
+      barra del navegador a la vista, que es como esta cuando la
+      pagina carga. Con vh, el calculo da de mas justo al principio,
+      que es cuando importa. La linea de arriba, con `vw` sola, es
+      para el navegador que no entienda svh: ahi no pasa nada y la
+      casa queda como estaba.
+
+   2. Se recorta el aire de arriba --el padding, el espacio entre
+      columnas y el renglon de abajo del parrafo-- para darselo a la
+      casa. */
+/* --- Pantalla ANGOSTA (un telefono comun, sea alto o bajo) --- */
+@media (max-width: 400px) {
   .portada__texto h1 { font-size: clamp(1.7rem, 7.2vw, 2.2rem); }
   .portada__texto p { font-size: 0.9rem; margin-bottom: 1.1rem; }
   .casa__marco { width: min(262px, 72vw); }
+}
+
+/* --- Pantalla BAJA (SE, 360x640) ---
+   Separada de la de arriba a proposito. Cuando las dos condiciones
+   iban en la misma regla, el tope por alto se le aplicaba tambien a
+   un iPhone 16 --390 de ancho pero 844 de alto-- y le achicaba la
+   casa de 262 a 236 sin que hiciera falta: ahi sobran 168px. Angosto
+   y bajo son dos problemas distintos y se arreglan por separado. */
+@media (max-height: 760px) and (max-width: 680px) {
+  .portada {
+    padding-block: 1rem 2.5rem;
+    gap: 1rem;
+  }
+
+  .portada__texto p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .casa__marco {
+    width: min(262px, 72vw);
+    width: min(262px, 72vw, 28svh);
+  }
 }
 
 /* La promo sigue el margen de la pagina tambien en el celular, donde

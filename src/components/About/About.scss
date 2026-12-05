@@ -245,17 +245,32 @@
    grandes y sin cajas. Hace tres cosas: corta el crema que venia desde
    el catalogo, deja de repetir la estructura de las politicas, y pone
    el violeta de la marca en el medio de la pagina y no solo arriba. */
-.about__values {
-  /* De punta a punta, saliendose del padding de .about */
+/* LA BANDA VIOLETA ENTERA
+   =======================
+   Envuelve "Como trabajamos" y "Estamos a un mensaje". El violeta y
+   las huellitas viven aca y no en cada bloque: son dos elementos
+   distintos pero a la vista son una sola banda, y con un motivo por
+   bloque el mosaico arrancaba de nuevo en la costura. Se notaba: las
+   huellas se cortaban justo donde empieza "Estamos a un mensaje".
+
+   Un punto de opacidad por debajo del hero, porque aca el texto va
+   directo sobre el fondo y alla queda dentro de la portada. */
+.about__banda {
+  /* El margen negativo tiene que valer SIEMPRE lo que vale el padding
+     lateral de .about, o la banda no llega al borde de la pantalla.
+     Antes el margen lo ponian los hijos y cambiaba a 560px mientras
+     el padding del padre cambia a 480: entre esos dos anchos quedaba
+     una franja de crema de 12px al costado del violeta. */
   margin: 0 -2rem;
-  padding: 5.5rem max(2rem, calc((100% - var(--ancho-max)) / 2)) 5rem;
   background: var(--color-purple);
   color: var(--color-light);
-  /* Las mismas huellitas del hero: es la otra banda violeta grande de
-     la pagina y antes era un rectangulo de color plano. Un punto por
-     debajo del hero, porque aca el texto va directo sobre el fondo y
-     alla queda dentro de la portada. */
   @include huellitas("FBE4D8", 0.04);
+}
+
+.about__values {
+  /* Ya no sale del padding de .about ni pinta el fondo: las dos cosas
+     las hace .about__banda, que lo envuelve. */
+  padding: 5.5rem max(2rem, calc((100% - var(--ancho-max)) / 2)) 5rem;
 }
 
 .about__values-header {
@@ -326,10 +341,6 @@
 }
 
 @media (max-width: 560px) {
-  .about__values {
-    margin-inline: -1.25rem;
-    padding-inline: 1.25rem;
-  }
   .about__values-grid { grid-template-columns: 1fr; gap: 1.8rem; }
   .about__value-numero { font-size: 2.1rem; }
 }
@@ -344,11 +355,6 @@
      definicion, mas abajo en este archivo: esta media query esta
      escrita ANTES que ella, asi que lo que pusiera aca lo pisaba la
      regla base. */
-
-  .about__values {
-    margin-inline: -1.25rem;
-    padding-inline: 1.25rem;
-  }
 
   /* Tres numeros repartidos no entran en 390px: van uno abajo del
      otro, pegados a la izquierda. */
@@ -384,9 +390,8 @@
    boton para escribirles. */
 .about__contacto {
   scroll-margin-top: 130px;
-  margin: 0 -2rem;
+  /* Sin margen negativo ni fondo propios: los pone .about__banda. */
   padding: 0 max(2rem, calc((100% - var(--ancho-max)) / 2)) 5.5rem;
-  background: var(--color-purple);
   border-radius: 0;
   text-align: left;
 
@@ -465,8 +470,7 @@
 
 @media (max-width: 600px) {
   .about__contacto {
-    margin-inline: -1.25rem;
-    padding: 0 1.25rem 3.5rem;
+    padding-bottom: 3.5rem;
   }
 
   .about__contacto h2 { font-size: 1.6rem; }
@@ -571,6 +575,21 @@
      en el archivo y esta regla las pisaba. */
   @media (max-width: 480px) {
     margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
+}
+
+/* El margen de la banda y el padding de sus dos bloques cambian en el
+   mismo ancho que el padding de .about --480px-- y no cada uno por su
+   lado. Asi la banda llega siempre al borde y sus titulos arrancan en
+   la misma linea que los de las demas secciones. */
+@media (max-width: 480px) {
+  .about__banda {
+    margin-inline: -1.25rem;
+  }
+
+  .about__values,
+  .about__contacto {
     padding-inline: 1.25rem;
   }
 }

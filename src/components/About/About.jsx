@@ -59,6 +59,16 @@ const About = () => (
             </div>
           </div>
     </div>
+    {/* LA BANDA VIOLETA
+        "Como trabajamos" y "Estamos a un mensaje" son dos bloques
+        distintos, pero los dos son violetas y estan pegados: a la
+        vista son una sola banda. Por eso el fondo y las huellitas van
+        aca, en el envoltorio, y no en cada uno.
+
+        Si cada bloque pone su propio motivo, el mosaico arranca de
+        nuevo en la costura y el salto se ve: las huellas se cortaban
+        justo donde empieza "Estamos a un mensaje". */}
+    <div className="about__banda">
     {/* POR QUÉ ELEGIRNOS */}
     <div className="about__values">
       <div className="about__values-header">
@@ -109,6 +119,7 @@ const About = () => (
           Seguinos en Instagram
         </a>
       </div>
+    </div>
     </div>
   </section>
 );
