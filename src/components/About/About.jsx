@@ -17,7 +17,10 @@ import "./About.scss";
 const values = [
   {
     title: "Elegís lo que querés",
-    desc: "Cada producto lo fotografía Yose acá, sobre la misma mesa y con sus flores secas. No usamos las imágenes del catálogo del proveedor: lo que ves es lo que te llega.",
+    // Antes decia "sobre la misma mesa y con sus flores secas". No es
+    // cierto: cada foto es distinta y no todas tienen la mesa. Lo que
+    // queda es el hecho de verdad, que ademas es el que diferencia.
+    desc: "Cada producto lo fotografía Yose, uno por uno, acá en la casa. No usamos las imágenes del catálogo del proveedor: lo que ves es lo que te llega.",
   },
   {
     title: "Te lo mandamos",

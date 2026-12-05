@@ -1,215 +1,177 @@
 @use "../../styles/abstracts/mixins" as *;
 
 /* ============================================================
-   LA HISTORIA EN TRES FOTOS
+   QUIÉNES SOMOS
    ============================================================
-
-   Con movimiento (data-vivo): la seccion mide varias pantallas de alto
-   y adentro hay un bloque fijo. Mientras se scrollea, el bloque se
-   queda quieto y las fotos se van descubriendo una sobre otra.
-
-   Sin movimiento: la seccion mide lo que mide su contenido, los tres
-   capitulos se leen de corrido y las tres fotos estan enteras. Nada
-   queda escondido esperando un scroll que quiza no pase.
+   Dos filas que alternan el lado. La columna de la foto no pasa de
+   460px --el ancho real de yoselin.jpg-- y la del texto es la que
+   crece, asi la seccion llena la pantalla sin estirar ninguna foto.
    ============================================================ */
 
-.historia {
-  position: relative;
-  background: var(--color-light);
+/* Sin fondo ni padding lateral propios: esta seccion vive adentro de
+   .about, que ya pone los dos. Cuando los ponia tambien aca quedaba una
+   caja crema flotando sobre el blanco de .about, con el margen
+   izquierdo al doble que el de las demas secciones. Justo la caja que
+   veniamos sacando de toda la pagina. */
+.somos {
+  padding-block: 0 4rem;
 }
 
-.historia[data-vivo] {
-  /* Un poco mas de media pantalla de scroll por capitulo, mas una
-     pantalla para que el ultimo se pueda mirar quieto. */
-  height: calc((var(--capitulos, 3) * 0.75 + 1) * 100vh);
-  height: calc((var(--capitulos, 3) * 0.75 + 1) * 100svh);
-}
-
-.historia[data-vivo] .historia__fijo {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  display: grid;
-  align-items: center;
-  overflow: hidden;
-}
-
-.historia__caja {
-  display: grid;
-  /* El marco pesa mas que el panel: la seccion es de fotos. */
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 4rem;
-  width: 100%;
+.somos__titulo,
+.somos__filas {
   max-width: var(--ancho-max);
-  margin: 0 auto;
-  padding: 4rem max(2rem, calc((100% - var(--ancho-max)) / 2));
+  margin-inline: auto;
 }
 
-.historia__texto h2 {
+.somos__titulo {
+  /* La misma escala y el mismo margen izquierdo que los demas titulos
+     de seccion de la pagina. Ojo con el margen: tiene que seguir
+     siendo "auto" a los costados —es lo que centra la columna de
+     1500px en un monitor ancho— asi que el margen de abajo va solo en
+     margin-block-end y no en un atajo que pise los costados. */
   font-family: var(--brand-font);
   font-weight: 800;
   font-size: clamp(1.9rem, 3.4vw, 3rem);
   line-height: 1.05;
-  color: var(--color-purple);
-  margin: 0 0 2.5rem;
+  color: var(--color-dark);
+  margin-block: 0 3rem;
 }
 
-.historia__panel {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.somos__filas {
   display: grid;
-  gap: 1.6rem;
+  gap: 4.5rem;
 }
 
-.historia__capitulo {
-  /* Los capitulos que no estan activos no desaparecen: se apagan. Asi
-     siempre se puede leer la historia entera de un vistazo, aunque el
-     scroll este en el medio. */
-  opacity: 0.32;
-  transition: opacity 320ms var(--salida);
+.somos__fila {
+  display: grid;
+  /* --foto lo pone cada fila desde el JSX: es lo que aguanta ese
+     archivo sin verse blando. minmax(0, …) en las dos columnas porque
+     sin eso una palabra larga del texto ensancha la suya y empuja la
+     pagina a lo ancho. */
+  grid-template-columns: minmax(0, var(--foto, 420px)) minmax(0, auto);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+
+  /* La fila no se estira a todo el ancho: se queda compacta y se apoya
+     en un borde. La impar a la izquierda, la par a la derecha. Asi el
+     ojo cruza la pantalla entera entre una y otra, en vez de quedarse
+     un bloque en el medio con aire suelto alrededor. */
+  max-width: 960px;
+  margin-right: auto;
+
+  /* La segunda fila da vuelta el orden. Se hace con el orden visual de
+     la grilla y no cambiando el HTML, asi un lector de pantalla sigue
+     leyendo foto y texto en el mismo orden en las dos. */
+  &:nth-child(even) {
+    grid-template-columns: minmax(0, auto) minmax(0, var(--foto, 420px));
+    margin-right: 0;
+    margin-left: auto;
+
+    .somos__marco { order: 2; }
+    .somos__texto { order: 1; text-align: right; }
+  }
+}
+
+.somos__marco {
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--color-beige);
+  /* La sombra en el morado de la marca, no en negro: sobre el crema un
+     gris puro se ve sucio. */
+  box-shadow: 0 18px 40px rgba(82, 43, 91, 0.18);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* Las dos fotos tienen proporciones distintas (0.93 y 0.75). El
+       mismo recorte para las dos las deja parejas sin deformarlas. */
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: scale 600ms var(--salida, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  @include puntero-fino {
+    &:hover img { scale: 1.03; }
+  }
+}
+
+.somos__texto {
+  max-width: 38ch;
 
   h3 {
     font-family: var(--brand-font);
     font-weight: 800;
-    font-size: 1.3rem;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
     color: var(--color-purple);
-    margin: 0.15rem 0 0.35rem;
+    margin: 0 0 1rem;
   }
 
   p {
-    margin: 0;
-    font-size: 0.98rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
     line-height: 1.55;
     color: var(--color-dark);
-  }
-
-  &[data-activo] { opacity: 1; }
-}
-
-.historia__numero {
-  font-family: var(--brand-font);
-  font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: 1px;
-  color: var(--brand-secondary);
-}
-
-/* --- El marco de las fotos --- */
-.historia__marco {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  max-height: calc(100svh - 8rem);
-  margin-inline: auto;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--color-beige);
-  box-shadow: 0 24px 50px rgba(25, 0, 25, 0.22);
-}
-
-.historia__foto {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    /* Se asienta desde un zoom chico mientras se descubre. */
-    scale: var(--asienta, 1);
-    transform-origin: center;
+    margin: 0;
   }
 }
 
-/* ============================================================
-   SIN MOVIMIENTO (o pantalla baja)
-   ============================================================ */
-.historia:not([data-vivo]) {
-  .historia__caja {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .historia__capitulo { opacity: 1; }
-
-  /* Las tres fotos una abajo de la otra, enteras. Con tope de ancho:
-     el original mide 810px y a todo lo ancho de la pagina se estira y
-     se ve blando. */
-  .historia__marco {
-    max-width: 480px;
-    max-height: none;
-    aspect-ratio: auto;
-    display: grid;
-    gap: 1rem;
-    background: none;
-    box-shadow: none;
-    border-radius: 0;
-    overflow: visible;
-  }
-
-  .historia__foto {
-    position: static;
-    border-radius: 18px;
-    overflow: hidden;
-
-    img { height: auto; }
-  }
-}
-
-/* ============================================================
-   PANTALLAS CHICAS
-   ============================================================ */
-@media (max-width: 900px) {
-  .historia__caja {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding-inline: 1.25rem;
-    padding-block: 2.5rem;
-  }
-
-  .historia__texto h2 { margin-bottom: 1.5rem; }
-
-  .historia__panel { gap: 1.1rem; }
-
-  .historia__marco { max-width: 440px; margin-inline: auto; }
-
-  /* En el telefono el panel y la foto no entran juntos en una pantalla,
-     asi que el bloque fijo deja de estar fijo y se lee de corrido. */
-  .historia[data-vivo] {
-    height: auto;
-
-    .historia__fijo {
-      position: static;
-      height: auto;
-      overflow: visible;
-    }
-
-    .historia__capitulo { opacity: 1; }
-
-    .historia__marco {
-      max-width: 440px;
-      max-height: none;
-      aspect-ratio: auto;
-      display: grid;
-      gap: 0.9rem;
-      background: none;
-      box-shadow: none;
-      border-radius: 0;
-      overflow: visible;
-    }
-
-    .historia__foto {
-      position: static;
-      clip-path: none !important;
-      border-radius: 18px;
-      overflow: hidden;
-
-      img { height: auto; scale: 1 !important; }
+/* --- Entrada ---
+   Cada fila sube un poco al entrar en pantalla. Es animation-timeline,
+   que no necesita JavaScript ni un observer; donde el navegador no lo
+   soporta sencillamente no pasa nada y la fila ya esta visible. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .somos__fila {
+      animation: somos-entra linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 60%;
     }
   }
+}
+
+@keyframes somos-entra {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Celular y tablet angosta ---
+   Una columna: la foto arriba y el texto abajo, en las dos filas. */
+@media (max-width: 860px) {
+  .somos {
+    padding-block: 0 2.5rem;
+  }
+
+  .somos__titulo { margin-block-end: 2rem; }
+
+  .somos__filas { gap: 3rem; }
+
+  .somos__fila,
+  .somos__fila:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    /* En una columna no hay a que apoyarse: las dos filas arrancan en
+       el margen izquierdo, como el titulo. */
+    max-width: none;
+    margin-inline: 0;
+
+    .somos__marco { order: 1; }
+    .somos__texto { order: 2; text-align: left; }
+  }
+
+  .somos__marco {
+    /* Sin esto la foto ocupa todo el ancho del telefono y cada fila se
+       come una pantalla entera. */
+    max-width: min(320px, var(--foto, 320px));
+  }
+
+  .somos__texto { max-width: none; }
 }

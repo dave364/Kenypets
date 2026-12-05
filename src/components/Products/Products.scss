@@ -396,7 +396,11 @@ a.product-card__image-wrap {
 /* --- RESPONSIVE --- */
 @media (max-width: 768px) {
   .products {
-    padding: 3rem 1.25rem;
+    /* Solo el alto: los costados los decide la regla de arriba (2rem),
+       que es lo que usa el resto de las secciones. Antes aca bajaba a
+       1.25rem y en una tablet el titulo de productos arrancaba 12px
+       antes que el de "Quienes somos". */
+    padding-block: 3rem;
     margin-top: 1rem;
   }
 
@@ -413,12 +417,21 @@ a.product-card__image-wrap {
 /* En el celular: de a 2 productos por fila, con la tarjeta compacta,
    así se ven varios sin tener que bajar uno por uno. */
 @media (max-width: 480px) {
+  /* La seccion se queda en 1.25rem, igual que "Quienes somos" y el
+     resto: antes bajaba a 0.85 y el titulo de productos arrancaba 6px
+     mas a la izquierda que todos los demas de la pagina. Lo que gana
+     ese espacio es solo la grilla, que es la que necesita el ancho
+     para las dos tarjetas por fila. */
+  /* 1.25rem es el mismo margen que usa .about en el celular, asi los
+     titulos de todas las secciones arrancan en la misma linea. */
   .products {
-    padding-left: 0.85rem;
-    padding-right: 0.85rem;
+    padding-inline: 1.25rem;
   }
 
   .products__grid {
+    /* La grilla es la unica que se sale del margen: necesita el ancho
+       para las dos tarjetas por fila. */
+    margin-inline: -0.4rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
   }

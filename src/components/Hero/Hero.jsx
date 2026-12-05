@@ -128,17 +128,22 @@ const Hero = () => {
             <span className="linea"><span>para tu <em>perro</em> y tu <em>gato</em></span></span>
           </h1>
 
-          {/* Dos hechos, los dos confirmados por David: las fotos las
-              saca Yose (yo lo habia deducido de los archivos, el lo
-              confirmo) y las flores secas son de ella.
+          {/* Aca decia "sobre la misma mesa y con sus flores secas".
+              Era falso: David aviso que cada foto es distinta y que no
+              todas tienen la mesa ni las flores. Yo lo habia deducido
+              mirando un par de fotos del catalogo y lo di por regla.
+
+              Lo que si es cierto, y es el hecho que importa: las fotos
+              las saca Yose, y son de los productos que estan en la
+              casa, no las del catalogo del proveedor.
 
               Afuera queda "te lo reservamos 3 dias": es una funcion que
               existe en el codigo, pero todavia no la uso ningun cliente,
               y una promesa de servicio no se publica antes de poder
               cumplirla. Los envios y el cambio si son politicas. */}
           <p>
-            Las fotos de cada producto las saca Yose, sobre la misma mesa
-            y con sus flores secas: lo que ves es lo que te llega. Envíos
+            Las fotos las saca Yose, producto por producto: lo que ves es
+            lo que te llega, no la foto del catálogo del proveedor. Envíos
             a toda la Argentina.
           </p>
 

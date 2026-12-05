@@ -1,186 +1,90 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import "./Historia.scss";
 
-/* LA HISTORIA, EN TRES FOTOS
-   ==========================
+/* QUIÉNES SOMOS
+   =============
 
-   Es el "momento" que el skill de diseño reparte para esta pagina:
-   la seccion se queda quieta en pantalla y, mientras scrolleas, cada
-   foto va descubriendo a la anterior desde abajo hacia arriba y se
-   asienta desde un zoom chico. Al costado, un panel va cambiando al
-   capitulo que corresponde.
+   Esta seccion tuvo antes tres capitulos que se iban descubriendo con
+   el scroll. Se cayo por dos motivos, los dos reales:
 
-   Dos cosas lo diferencian de lo que dice el skill, y las dos son por
-   el material que hay:
+   1. Uno de los tres capitulos era falso. Decia "la misma mesa en todas
+      las fotos del catalogo" y "las flores secas tambien son de ella".
+      Yo habia mirado dos fotos del catalogo, vi la misma superficie con
+      flores violetas y lo di por regla. David aviso que cada foto es
+      distinta y que no todas tienen la mesa. La foto que yo llamaba "la
+      mesa" era, en realidad, una foto de producto mas.
 
-   1. El skill pide la foto del ancho de la pagina. Las fotos de
-      Kenypets son verticales, sacadas con el telefono, de 1200px de
-      ancho como mucho. A todo lo ancho habria que estirarlas al doble
-      y se verian blandas. Van en un marco vertical, que es donde estas
-      fotos dan lo mejor que tienen.
+   2. El mecanismo de scroll encerraba todo en una caja fija del alto de
+      la pantalla. En un monitor ancho quedaba un bloque chico en el
+      medio y el resto vacio.
 
-   2. El texto de cada capitulo dice solo lo que se puede comprobar.
-      Antes aca decia "nació de nuestro amor por esos compañeros
-      peluditos que nos aman sin importar nada en el mundo", que es
-      bonito y no dice nada. Estas tres lineas son flacas pero ciertas;
-      se vuelven buenas cuando Yose cuente como empezo de verdad.
-*/
+   Quedan dos hechos, y los dos se pueden comprobar: Yose saca las fotos
+   y Keny es el gato que le da el nombre a la tienda. Dos hechos, dos
+   fotos, dos filas que alternan el lado.
 
-const CAPITULOS = [
-  {
-    foto: "keny.jpg",
-    alt: "Keny sentado sobre una manta con huellitas de colores",
-    titulo: "Keny",
-    lineas: [
-      "La tienda se llama Kenypets por él.",
-      "Es el gato de la casa y el que está adentro del logo.",
-    ],
-  },
-  {
-    foto: "manos.jpg",
-    alt: "Keny alzado en brazos en la cocina de la casa",
-    titulo: "Yose",
-    lineas: [
-      "Las fotos de los productos las saca ella.",
-      "Una por una, sobre la misma mesa.",
-    ],
-  },
-  {
-    foto: "mesa.jpg",
-    alt: "Dos collares sobre la mesa donde se fotografían los productos",
-    titulo: "La mesa",
-    lineas: [
-      "La misma mesa en todas las fotos del catálogo.",
-      "Las flores secas también son de ella.",
-    ],
-  },
-];
+   Cada foto se muestra al tamano que aguanta, y por eso las dos no
+   miden lo mismo. yoselin.jpg es una captura de video: despues de
+   sacarle el marco de corazones que traia pegado quedo en 342px de
+   ancho, asi que mas de 360 se ve blanda. keny.jpg tiene 810 y banca
+   480 sin despeinarse. Estirar las dos al mismo ancho seria empatarlas
+   por la peor.
+
+   (El dia que haya una foto de Yose sacada con la camara y no de una
+   historia, se cambia el archivo y se sube "max" a 480.)
+
+   La columna que crece es la del texto, asi la seccion llena el ancho
+   sin agrandar ninguna foto de mas. */
 
 const BASE = import.meta.env.BASE_URL;
 
-const Historia = () => {
-  const cajaRef = useRef(null);
-  // `avance` es un numero entre 0 y CAPITULOS.length: la parte entera es
-  // el capitulo y la decimal es cuanto lleva descubierto el siguiente.
-  const [avance, setAvance] = useState(0);
-  const [vivo, setVivo] = useState(false);
+const GENTE = [
+  {
+    foto: "yoselin.jpg",
+    ancho: 342,
+    alto: 428,
+    max: 360,
+    alt: "Yose, que saca las fotos de los productos de Kenypets",
+    nombre: "Yose",
+    linea:
+      "Saca las fotos de los productos, uno por uno. Por eso lo que ves en el catálogo es lo que te llega y no la foto del proveedor.",
+  },
+  {
+    foto: "historia/keny.jpg",
+    ancho: 810,
+    alto: 1080,
+    max: 480,
+    alt: "Keny, el gato de la casa, sobre una manta con huellitas de colores",
+    nombre: "Keny",
+    linea:
+      "El gato de la casa. La tienda se llama Kenypets por él, y es el que está adentro del logo.",
+  },
+];
 
-  useEffect(() => {
-    // El movimiento atado al scroll solo corre donde tiene sentido: con
-    // "reducir movimiento" apagado y en una pantalla de 600px o mas.
-    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const alta = window.matchMedia("(min-height: 600px)");
-    const decidir = () => setVivo(!quieto.matches && alta.matches);
-    decidir();
-    quieto.addEventListener("change", decidir);
-    alta.addEventListener("change", decidir);
-    return () => {
-      quieto.removeEventListener("change", decidir);
-      alta.removeEventListener("change", decidir);
-    };
-  }, []);
+const Historia = () => (
+  <section className="somos" id="historia" aria-label="Quiénes somos">
+    <h2 className="somos__titulo">Quiénes somos</h2>
 
-  useEffect(() => {
-    if (!vivo) return;
-    let pedido = null;
+    <div className="somos__filas">
+      {GENTE.map(({ foto, alt, nombre, linea, ancho, alto, max }, i) => (
+        <article className="somos__fila" key={nombre} style={{ "--foto": `${max}px` }}>
+          <figure className="somos__marco">
+            <img
+              src={`${BASE}${foto}`}
+              alt={alt}
+              width={ancho}
+              height={alto}
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          </figure>
 
-    const medir = () => {
-      pedido = null;
-      const caja = cajaRef.current;
-      if (!caja) return;
-      const { top, height } = caja.getBoundingClientRect();
-      const recorrido = height - window.innerHeight;
-      if (recorrido <= 0) return;
-      const p = Math.min(Math.max(-top / recorrido, 0), 1);
-      setAvance(p * CAPITULOS.length);
-    };
-
-    const alScrollear = () => {
-      // Una sola medicion por cuadro: leer el layout en cada evento de
-      // scroll obliga al navegador a recalcular y se nota en telefonos.
-      if (pedido === null) pedido = requestAnimationFrame(medir);
-    };
-
-    medir();
-    window.addEventListener("scroll", alScrollear, { passive: true });
-    window.addEventListener("resize", alScrollear);
-    return () => {
-      if (pedido !== null) cancelAnimationFrame(pedido);
-      window.removeEventListener("scroll", alScrollear);
-      window.removeEventListener("resize", alScrollear);
-    };
-  }, [vivo]);
-
-  const actual = Math.min(Math.floor(avance), CAPITULOS.length - 1);
-
-  return (
-    <section
-      className="historia"
-      id="historia"
-      ref={cajaRef}
-      data-vivo={vivo ? "" : undefined}
-      style={vivo ? { "--capitulos": CAPITULOS.length } : undefined}
-      aria-label="Quiénes somos"
-    >
-      <div className="historia__fijo">
-        <div className="historia__caja">
-          <div className="historia__texto">
-            <h2>Quiénes somos</h2>
-
-            <ol className="historia__panel">
-              {CAPITULOS.map((c, i) => (
-                <li
-                  key={c.titulo}
-                  className="historia__capitulo"
-                  aria-current={!vivo || i === actual ? "true" : undefined}
-                  data-activo={!vivo || i === actual ? "" : undefined}
-                >
-                  <span className="historia__numero">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{c.titulo}</h3>
-                  {c.lineas.map((l) => (
-                    <p key={l}>{l}</p>
-                  ))}
-                </li>
-              ))}
-            </ol>
+          <div className="somos__texto">
+            <h3>{nombre}</h3>
+            <p>{linea}</p>
           </div>
-
-          <div className="historia__marco">
-            {CAPITULOS.map((c, i) => {
-              // Cada foto se descubre desde abajo: el recorte de arriba
-              // va de 100% (nada a la vista) a 0 (entera).
-              const local = Math.min(Math.max(avance - i, 0), 1);
-              const tapado = i === 0 ? 0 : (1 - local) * 100;
-              return (
-                <figure
-                  key={c.foto}
-                  className="historia__foto"
-                  style={
-                    vivo
-                      ? {
-                          clipPath: `inset(${tapado}% 0 0 0)`,
-                          "--asienta": 1 + 0.06 * (1 - local),
-                        }
-                      : undefined
-                  }
-                >
-                  <img
-                    src={`${BASE}historia/${c.foto}`}
-                    alt={c.alt}
-                    width="810"
-                    height="1080"
-                    loading={i === 0 ? "eager" : "lazy"}
-                  />
-                </figure>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default Historia;
