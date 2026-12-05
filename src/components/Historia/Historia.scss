@@ -15,6 +15,12 @@
    veniamos sacando de toda la pagina. */
 .somos {
   padding-block: 0 4rem;
+
+  /* Es la seccion mas aireada de la pagina: dos fotos y dos parrafos
+     cortos sobre crema. Las huellitas llenan ese aire sin agregar
+     nada que haya que leer. Mas tenues que en las bandas de color,
+     porque aca el texto va sobre el fondo. */
+  @include huellitas("522B5B", 0.035, 340px);
 }
 
 .somos__titulo,

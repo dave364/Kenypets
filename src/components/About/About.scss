@@ -4,10 +4,23 @@
    ABOUT SECTION
    ============================================= */
 
+/* El fondo era #fff. La paleta de Kenypets es crema, violeta y
+   oscuro: el blanco era una cuarta superficie, mas fria que las tres,
+   y caia justo en el medio de la pagina. Esa banda blanca era el
+   "vacio" que se sentia al bajar. Ahora es crema, como el resto. */
 .about {
-  background-color: #fff;
-  padding: 5rem 2rem;
-  overflow: visible; 
+  background-color: var(--color-light);
+  /* Arriba 2rem y no 5: .products ya cierra con 5rem abajo, asi que
+     entre la ultima fila de productos y el titulo de "Quienes somos"
+     se sumaban 160px de aire. Los dos fondos son crema, entonces ese
+     hueco no se lee como separacion entre bandas: se lee como que
+     falta algo. */
+  /* Abajo 0: el ultimo hijo de .about es la banda violeta, que va de
+     punta a punta y ya trae sus propios 5rem adentro. Los 5rem de
+     .about se sumaban despues, como una franja de crema colgando
+     debajo del violeta que no separaba nada. */
+  padding: 2rem 2rem 0;
+  overflow: visible;
 }
 
 /* --- HISTORIA --- */
@@ -183,8 +196,13 @@
 /* Stats */
 .about__stat-row {
   display: flex;
+  /* Repartidos a lo ancho de la banda, no amontonados a la izquierda:
+     son tres y tienen que leerse como tres. */
+  justify-content: space-between;
   gap: 2rem;
-  margin-top: 1.75rem;
+  margin-top: 0;
+  max-width: var(--ancho-max);
+  margin-inline: auto;
   flex-wrap: wrap;
 }
 
@@ -233,6 +251,11 @@
   padding: 5.5rem max(2rem, calc((100% - var(--ancho-max)) / 2)) 5rem;
   background: var(--color-purple);
   color: var(--color-light);
+  /* Las mismas huellitas del hero: es la otra banda violeta grande de
+     la pagina y antes era un rectangulo de color plano. Un punto por
+     debajo del hero, porque aca el texto va directo sobre el fondo y
+     alla queda dentro de la portada. */
+  @include huellitas("FBE4D8", 0.04);
 }
 
 .about__values-header {
@@ -315,6 +338,23 @@
 @media (max-width: 480px) {
   .about {
     padding: 3rem 1.25rem;
+  }
+
+  /* La banda de los numeros tiene su regla responsive al lado de su
+     definicion, mas abajo en este archivo: esta media query esta
+     escrita ANTES que ella, asi que lo que pusiera aca lo pisaba la
+     regla base. */
+
+  .about__values {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
+
+  /* Tres numeros repartidos no entran en 390px: van uno abajo del
+     otro, pegados a la izquierda. */
+  .about__stat-row {
+    justify-content: flex-start;
+    gap: 1.25rem;
   }
 
   /* Una columna en el celular: en dos, el texto quedaba en renglones de 2-3 palabras */
@@ -502,8 +542,35 @@
 }
 
 /* Los tres numeros, ahora que la historia se fue a su propia seccion. */
+/* LOS TRES NUMEROS, COMO BANDA
+   ============================
+   Antes eran tres pares de lineas sueltos en el medio del crema, sin
+   nada que los sostuviera. Ahora son una banda de punta a punta en el
+   beige de la marca, con las huellitas atras.
+
+   Hace dos cosas de una: les da el peso que les faltaba —son las tres
+   politicas de la tienda, lo mas concreto que dice la pagina— y corta
+   el tramo largo de crema que quedaba entre el catalogo y "Quienes
+   somos", que si no corren juntos sin respirar. */
 .about__numeros {
-  max-width: var(--ancho-max);
-  margin: 0 auto 4.5rem;
-  padding-inline: max(0rem, calc((100% - var(--ancho-max)) / 2));
+  /* Sin margen abajo: la banda beige entrega directo a la violeta de
+     "Como trabajamos". Con 4.5rem quedaba una franja de crema de 65px
+     colgada entre las dos, que se leia como un error. */
+  margin: 0 -2rem 0;
+  padding: 3rem max(2rem, calc((100% - var(--ancho-max)) / 2));
+  background: var(--color-beige);
+  /* 0.04 y no 0.07: sobre el beige, que ya es un tono medio, el motivo
+     a 0.07 dejaba de ser textura y se leia como un estampado. */
+  @include huellitas("522B5B", 0.04, 320px);
+
+  /* El margen negativo tiene que valer exactamente lo que vale el
+     padding lateral de .about, que en el celular baja a 1.25rem. Con
+     -2rem fijo, la banda se iba 12px para cada lado y la pagina se
+     desbordaba a lo ancho. Va aca, pegado a la regla base, y no
+     arriba con las otras media queries: aquellas estan escritas antes
+     en el archivo y esta regla las pisaba. */
+  @media (max-width: 480px) {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+  }
 }

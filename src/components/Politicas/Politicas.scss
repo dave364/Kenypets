@@ -1,10 +1,21 @@
+@use "../../styles/abstracts/mixins" as *;
+
 /* =============================================
    POLITICAS DE DEVOLUCION
    ============================================= */
 
 .politicas {
-  padding: 4rem 2rem;
+  /* Arriba 3.5rem y no 4: la banda violeta de "Como trabajamos" cierra
+     con 5rem adentro, asi que entre el final del violeta y este titulo
+     se sumaban 135px de crema vacia.
+
+     A los costados, la misma formula que .products y .somos y no un
+     2rem fijo: con el valor fijo, en un monitor de 1920 este titulo
+     arrancaba en x=32 mientras todos los demas lo hacian en x=210. */
+  padding-block: 3.5rem 4rem;
+  padding-inline: max(2rem, calc((100% - var(--ancho-max)) / 2));
   background: var(--color-light);
+  @include huellitas("522B5B", 0.035, 340px);
 }
 
 .politicas__header {
@@ -35,8 +46,11 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 1.25rem;
-  max-width: 1100px;
-  margin: 0 auto;
+  /* Al mismo ancho que el titulo. Con 1100px centrados, las tarjetas
+     arrancaban 138px mas adentro que el "Politicas de devolucion" de
+     arriba, y la seccion quedaba partida en dos alineaciones. */
+  max-width: var(--ancho-max);
+  margin-inline: auto;
 }
 
 .politicas__item {
@@ -46,10 +60,18 @@
   box-shadow: 0 4px 20px rgba(82, 43, 91, 0.08);
   font-family: sans-serif;
 
+  /* El icono adentro de un circulo beige, como los del hero. Suelto
+     sobre el blanco era un trazo fino perdido en la esquina. */
   span {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--color-beige);
+    color: var(--color-purple);
     font-size: 1.75rem;
-    display: block;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.9rem;
   }
 
   h3 {
@@ -70,9 +92,11 @@
 
 /* Aviso corto: el botón de arrepentimiento vive en el pie de la página */
 .politicas__nota {
-  max-width: 1100px;
+  /* A la izquierda, como el titulo y la grilla: era lo ultimo que
+     quedaba centrado en la pagina. */
+  max-width: var(--ancho-max);
   margin: 1.75rem auto 0;
-  text-align: center;
+  text-align: left;
   font-family: sans-serif;
   font-size: 0.9rem;
   color: var(--color-dark);
@@ -80,7 +104,11 @@
 
 @media (max-width: 600px) {
   .politicas {
-    padding: 3rem 1.25rem;
+    /* 1.25rem a los lados, el mismo margen que usan .about y
+       .products en el celular, asi los titulos de todas las secciones
+       siguen arrancando en la misma linea. */
+    padding-block: 3rem;
+    padding-inline: 1.25rem;
   }
 
   .politicas__header h2 {
