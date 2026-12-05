@@ -203,3 +203,11 @@ export const iconoDeCategoria = (categoria, props = {}) => {
   const Icono = mapa[categoria];
   return Icono ? <Icono {...props} /> : null;
 };
+
+// Flecha hacia abajo del desplegable de categorias. Gira 180 grados
+// cuando el panel esta abierto (lo hace el CSS, no el componente).
+export const Flecha = (p) => (
+  <Svg {...p}>
+    <path d="M6 9.5 12 15.5 18 9.5" />
+  </Svg>
+);

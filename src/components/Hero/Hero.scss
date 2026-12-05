@@ -282,8 +282,15 @@
    ============================================================ */
 .promo {
   position: relative;
-  max-width: min(85%, var(--ancho-max));
-  margin: -3rem auto 0;
+  /* Los mismos margenes laterales que el titulo del catalogo, el de
+     "Quienes somos" y el de "Politicas". Antes era "85% centrado":
+     arrancaba en x=108 mientras todos los titulos de la pagina
+     arrancaban en x=32, y era lo unico que no estaba en linea.
+
+     El 2.5rem de abajo es aire: la tarjeta terminaba exactamente en
+     el borde del violeta, pegada contra el corte. */
+  max-width: var(--ancho-max);
+  margin: -3rem max(2rem, calc((100% - var(--ancho-max)) / 2)) 2.5rem;
   background: var(--cta-bg);
   color: var(--cta-text);
   border-radius: 25px;
@@ -379,11 +386,29 @@
 
   .casa__marco { width: min(300px, 78vw); }
 
+  /* En una columna, pero alineada a la izquierda como todo el resto
+     de la pagina. Centrada, ademas, dejaba la huellita colgando sola
+     al costado del texto, a media altura y sin relacion con ninguna
+     de las dos lineas. Ahora la huella va arriba, el texto abajo y el
+     boton de punta a punta, que en un telefono es mas facil de dar. */
   .promo {
     flex-direction: column;
+    align-items: stretch;
     gap: 1rem;
+    text-align: left;
+  }
+
+  .promo__text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .promo__btn {
+    width: 100%;
     text-align: center;
-    max-width: calc(100% - 2.5rem);
+    /* 48px de alto: es un boton principal en una pantalla tactil. */
+    min-height: 48px;
   }
 }
 
@@ -393,4 +418,13 @@
   .portada__texto h1 { font-size: clamp(1.7rem, 7.2vw, 2.2rem); }
   .portada__texto p { font-size: 0.9rem; margin-bottom: 1.1rem; }
   .casa__marco { width: min(262px, 72vw); }
+}
+
+/* La promo sigue el margen de la pagina tambien en el celular, donde
+   el resto de las secciones baja a 1.25rem. */
+@media (max-width: 480px) {
+  .promo {
+    margin-inline: 1.25rem;
+    margin-bottom: 2rem;
+  }
 }

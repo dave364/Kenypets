@@ -104,11 +104,7 @@
 
 @media (max-width: 600px) {
   .politicas {
-    /* 1.25rem a los lados, el mismo margen que usan .about y
-       .products en el celular, asi los titulos de todas las secciones
-       siguen arrancando en la misma linea. */
     padding-block: 3rem;
-    padding-inline: 1.25rem;
   }
 
   .politicas__header h2 {
@@ -117,5 +113,15 @@
 
   .politicas__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* El margen lateral cambia a 480 y no a 600, que es donde lo cambian
+   .about y .products. Con el corte en 600, en una ventana de 600px
+   justos el titulo de esta seccion arrancaba en x=20 mientras los
+   otros cuatro de la pagina lo hacian en x=32. */
+@media (max-width: 480px) {
+  .politicas {
+    padding-inline: 1.25rem;
   }
 }

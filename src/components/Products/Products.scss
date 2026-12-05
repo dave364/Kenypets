@@ -8,7 +8,10 @@
   padding-block: 5rem;
   padding-inline: max(2rem, calc((100% - var(--ancho-max)) / 2));
   background-color: var(--color-light);
-  margin-top: 3rem;
+  /* Sin margen arriba: eran 48px por los que asomaba el fondo del
+     navegador entre el violeta del hero y el crema del catalogo. El
+     aire lo da el padding de la seccion, que si es crema. */
+  margin-top: 0;
 }
 
 /* --- HEADER --- */
@@ -115,12 +118,22 @@
   color: var(--color-dark);
 }
 
+/* --- CATEGORIAS --- */
+.products__categorias {
+  margin-bottom: 2.5rem;
+}
+
+/* El boton del desplegable solo existe en el celular: de 601px para
+   arriba los chips entran en un renglon y no hay nada que esconder. */
+.products__categorias-boton {
+  display: none;
+}
+
 .products__filters {
   display: flex;
   /* Izquierda, como el titulo y el buscador. */
   justify-content: flex-start;
   gap: 0.75rem;
-  margin-bottom: 2.5rem;
   flex-wrap: wrap;
 }
 
@@ -401,7 +414,7 @@ a.product-card__image-wrap {
        1.25rem y en una tablet el titulo de productos arrancaba 12px
        antes que el de "Quienes somos". */
     padding-block: 3rem;
-    margin-top: 1rem;
+    margin-top: 0;
   }
 
   .products__header h2 {
@@ -678,4 +691,120 @@ a.product-card__image-wrap {
   .products__pagina-texto { display: none; }
   .products__pagina--flecha { padding: 0; font-size: 1.3rem; }
   .products__paginador-botones { flex-wrap: nowrap; gap: 0.35rem; }
+}
+
+/* ============================================================
+   CATEGORIAS EN EL CELULAR
+   ============================================================
+   Siete chips —Todos, Juguetes, Accesorios, Higiene, Ropa, Gato,
+   Snacks— ocupaban tres renglones en un telefono: el catalogo
+   empezaba recien despues de media pantalla de botones. Aca se
+   guardan detras de un boton que dice en que categoria estas.
+
+   El corte es a 600px porque es donde los chips dejan de entrar en
+   dos renglones. Arriba de eso, en tablet y compu, quedan como
+   estaban: son pocos y verlos todos de una ayuda.
+   ============================================================ */
+@media (max-width: 600px) {
+  .products__categorias-boton {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    /* 48px: lo que mide un dedo, con margen. */
+    min-height: 48px;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: 2px solid var(--color-purple);
+    background: #fff;
+    color: var(--color-purple);
+    font-family: var(--brand-font);
+    font-weight: 800;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+
+    /* La flecha, ultima, empujada al otro extremo. */
+    > svg:last-child {
+      margin-left: auto;
+      transition: rotate 220ms var(--salida);
+    }
+
+    &[aria-expanded="true"] {
+      background: var(--color-purple);
+      color: var(--color-light);
+
+      > svg:last-child { rotate: 180deg; }
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--brand-secondary);
+      outline-offset: 2px;
+    }
+  }
+
+  .products__categorias-valor {
+    /* Un nombre largo no empuja la flecha fuera del boton. */
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Los chips, escondidos hasta que se toca el boton. `display: none`
+     y no una altura animada: con altura, el lector de pantalla y el
+     tabulador siguen entrando en botones que no se ven. */
+  .products__filters {
+    display: none;
+    margin-top: 0.75rem;
+  }
+
+  .products__filters[data-abierto] {
+    display: flex;
+  }
+
+  /* El chip de la categoria elegida no hace falta: ya lo dice el
+     boton de arriba. Pero se deja igual, porque es el que permite
+     volver a "Todos" sin tener que adivinar. */
+  .products__filter-btn {
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .products__categorias-boton > svg:last-child { transition: none; }
+}
+
+/* ============================================================
+   LO QUE SE TOCA, QUE MIDA UN DEDO
+   ============================================================
+   En la tarjeta de producto entran tres botones en poco espacio: el
+   corazon (34px), el de WhatsApp (36) y "Agregar" (40). Los tres por
+   debajo de los 44 que mide la yema de un dedo, asi que en el
+   telefono se erran.
+
+   Agrandarlos a 44 de verdad amontonaria la tarjeta, que en dos
+   columnas mide 172px de ancho. Lo que se agranda es el area que
+   escucha el toque, con un pseudo-elemento invisible por encima: el
+   dibujo queda igual y el dedo acierta.
+
+   Solo en pantalla tactil: con un mouse, 34px se aciertan de sobra.
+   ============================================================ */
+@media (pointer: coarse) {
+  .product-card__fav,
+  .product-card__btn-wsp {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      /* Lo que falta para llegar a 44, repartido a los cuatro lados. */
+      inset: -5px;
+      border-radius: inherit;
+    }
+  }
+
+  .product-card__btn {
+    min-height: 44px;
+  }
 }

@@ -3,7 +3,7 @@ import { useCart } from "../../context/CartContext";
 import { useFavoritos } from "../../context/FavoritosContext";
 import { urlImagen } from "../../utils/imagen";
 import { urlProducto, urlProductoAbsoluta, alClickLink } from "../../utils/rutas";
-import { iconoDeCategoria, Corazon, Lupa, Cerrar } from "../Iconos/Iconos";
+import { iconoDeCategoria, Corazon, Lupa, Cerrar, Flecha } from "../Iconos/Iconos";
 import "./Products.scss";
 
 const WHATSAPP_NUMBER = "5491122531821";
@@ -67,6 +67,10 @@ const Products = () => {
   const [error, setError] = useState(null);
   const vistaGuardada = useRef(leerVista()).current;
   const [activeFilter, setActiveFilter] = useState(vistaGuardada.filtro || "Todos");
+  // Solo manda en el celular: ahi las categorias viven adentro de un
+  // desplegable. De 601px para arriba los chips estan siempre a la
+  // vista y este estado no cambia nada.
+  const [categoriasAbiertas, setCategoriasAbiertas] = useState(false);
   const [busqueda, setBusqueda] = useState(vistaGuardada.busqueda || "");
   const [pagina, setPagina] = useState(vistaGuardada.pagina || 1);
   const gridRef = useRef(null);
@@ -189,6 +193,9 @@ const Products = () => {
   const cambiarFiltro = (cat) => {
     setActiveFilter(cat);
     setPagina(1);
+    // En el celular las categorias viven dentro de un desplegable: al
+    // elegir una se cierra solo, como cualquier menu.
+    setCategoriasAbiertas(false);
   };
 
   const cambiarBusqueda = (texto) => {
@@ -270,18 +277,48 @@ const Products = () => {
             )}
           </div>
 
-          {/* FILTROS */}
-          <div className="products__filters">
-            {categorias.map((cat) => (
-              <button
-                key={cat}
-                className={`products__filter-btn ${activeFilter === cat ? "active" : ""}`}
-                onClick={() => cambiarFiltro(cat)}
-              >
-                {iconoCategoria(cat)}
-                {cat}
-              </button>
-            ))}
+          {/* FILTROS
+              En la compu son chips, todos a la vista: son pocos y
+              entran en un renglon.
+
+              En el celular esos mismos chips ocupaban tres renglones
+              antes de que se viera un solo producto. Ahi se guardan
+              detras de este boton, que ademas dice en que categoria
+              estas parado. El boton existe siempre en el HTML y lo
+              esconde el CSS de 601px para arriba: asi no hay que
+              escuchar el ancho de la ventana desde JavaScript, que es
+              lo que hace que al rotar el telefono se vea un salto. */}
+          <div className="products__categorias">
+            <button
+              type="button"
+              className="products__categorias-boton"
+              aria-expanded={categoriasAbiertas}
+              aria-controls="lista-categorias"
+              onClick={() => setCategoriasAbiertas((v) => !v)}
+            >
+              {iconoCategoria(activeFilter)}
+              <span className="products__categorias-valor">
+                {activeFilter === "Todos" ? "Todo el catálogo" : activeFilter}
+              </span>
+              <Flecha tam={18} />
+            </button>
+
+            <div
+              className="products__filters"
+              id="lista-categorias"
+              data-abierto={categoriasAbiertas ? "" : undefined}
+            >
+              {categorias.map((cat) => (
+                <button
+                  key={cat}
+                  className={`products__filter-btn ${activeFilter === cat ? "active" : ""}`}
+                  onClick={() => cambiarFiltro(cat)}
+                >
+                  {iconoCategoria(cat)}
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
 
           {filtrados.length === 0 && (

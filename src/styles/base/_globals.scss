@@ -1,6 +1,12 @@
 body {
   margin: 0;
   font-family: var(--text-font);
+  /* Sin esto el body es transparente y se ve el blanco del navegador.
+     Asomaba en cualquier hueco entre secciones —entre el hero y el
+     catalogo habia una franja de 48px— y, en el celular, al estirar
+     la pagina mas alla del final. El crema es el fondo de la tienda:
+     si alguna vez se ve, que se vea este. */
+  background: var(--color-light);
 }
 
 /* Titulos con la letra del logo, en gruesa */
