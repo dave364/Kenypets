@@ -22,15 +22,13 @@ import "./Historia.scss";
    y Keny es el gato que le da el nombre a la tienda. Dos hechos, dos
    fotos, dos filas que alternan el lado.
 
-   Cada foto se muestra al tamano que aguanta, y por eso las dos no
-   miden lo mismo. yoselin.jpg es una captura de video: despues de
-   sacarle el marco de corazones que traia pegado quedo en 342px de
-   ancho, asi que mas de 360 se ve blanda. keny.jpg tiene 810 y banca
-   480 sin despeinarse. Estirar las dos al mismo ancho seria empatarlas
-   por la peor.
-
-   (El dia que haya una foto de Yose sacada con la camara y no de una
-   historia, se cambia el archivo y se sube "max" a 480.)
+   Las dos fotos van a 480. La de Yose venia de una captura de video y
+   despues de sacarle el marco de corazones quedaba en 342px, asi que
+   iba mas chica que la de Keny para no verse blanda. David mando una
+   sacada con la camara --603x1072-- y ahora las dos aguantan el mismo
+   tamano. Se recorta a 4:5, que es la proporcion del marco, centrada
+   un poco mas arriba del medio para que la cara no quede justo en el
+   eje.
 
    La columna que crece es la del texto, asi la seccion llena el ancho
    sin agrandar ninguna foto de mas. */
@@ -40,9 +38,9 @@ const BASE = import.meta.env.BASE_URL;
 const GENTE = [
   {
     foto: "yoselin.jpg",
-    ancho: 342,
-    alto: 428,
-    max: 360,
+    ancho: 603,
+    alto: 753,
+    max: 480,
     alt: "Yose, que saca las fotos de los productos de Kenypets",
     nombre: "Yose",
     linea:
