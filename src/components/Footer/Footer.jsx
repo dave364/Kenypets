@@ -91,14 +91,16 @@ const Footer = () => (
 
     <div className="footer__pie">
       <p>© {new Date().getFullYear()} Kenypets. Todos los derechos reservados.</p>
-      {/* Antes esto decia "Web hecha por Pixelmate" en gris de 12.8px,
-          al lado del copyright, en una pagina de 6500 de alto: nadie lo
-          leia. Si el trabajo de esta tienda es mostrar lo que hace
-          Pixelmate, ese renglon tiene que poder leerse y tiene que
-          llevar a algun lado. */}
-      <a className="footer__pixelmate" href={`${import.meta.env.BASE_URL}hecha-por`}>
-        Esta tienda la hizo <LogoPixelmate /> <strong>Pixelmate</strong>
-        <span className="footer__pixelmate-mas">Ver cómo está hecha</span>
+      {/* Esto llego a ser un bloque grande que decia "Esta tienda la
+          hizo Pixelmate" con un segundo renglon para ver como esta
+          hecha. Volvio a ser una linea: la cinta fija del pie ya dice
+          "Quien la hizo" y lleva a /hecha-por, asi que el bloque
+          repetia lo mismo dos veces en la misma pantalla.
+
+          Reparten el trabajo: la cinta lleva a la explicacion, esta
+          linea al negocio. */}
+      <a className="footer__pixelmate" href="https://pixelmate.com.ar" target="_blank" rel="noopener noreferrer">
+        Web hecha por <LogoPixelmate /> <strong>Pixelmate</strong>
       </a>
     </div>
 
