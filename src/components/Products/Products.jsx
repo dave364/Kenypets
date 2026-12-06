@@ -4,13 +4,14 @@ import { useFavoritos } from "../../context/FavoritosContext";
 import { urlImagen } from "../../utils/imagen";
 import { urlProducto, urlProductoAbsoluta, alClickLink } from "../../utils/rutas";
 import { iconoDeCategoria, Corazon, Lupa, Cerrar, Flecha } from "../Iconos/Iconos";
+import { useCatalogo } from "../../context/CatalogoContext";
+import { EVENTO_CATEGORIA } from "../Navbar/Navbar";
 import "./Products.scss";
 
 const WHATSAPP_NUMBER = "5491122531821";
 
-// La URL de la API. En desarrollo podes apuntarla a tu backend local
-// creando un archivo .env con VITE_API_URL=http://localhost:3000
-const API_URL = import.meta.env.VITE_API_URL || "https://kenypets-api.onrender.com";
+// La URL de la API vive ahora en CatalogoContext, que es quien pide
+// los productos. Aca ya no hace falta.
 
 
 // Productos por página. En vez de un número fijo pedimos filas enteras, así
@@ -62,9 +63,9 @@ const sinAcentos = (t = "") =>
 const Products = () => {
   const { agregar, setAbierto } = useCart();
   const { esFavorito, alternar, cantidad } = useFavoritos();
-  const [productos, setProductos] = useState([]);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState(null);
+  // `catalogo` son las categorias ya agrupadas, con su foto y su
+  // cuenta; el navbar usa lo mismo para su panel.
+  const { productos, categorias: catalogo, cargando, error } = useCatalogo();
   const vistaGuardada = useRef(leerVista()).current;
   const [activeFilter, setActiveFilter] = useState(vistaGuardada.filtro || "Todos");
   // Solo manda en el celular: ahi las categorias viven adentro de un
@@ -86,38 +87,31 @@ const Products = () => {
       return nuevo;
     });
 
+  // La lista ya no se pide aca: la trae CatalogoContext, que la
+  // reparte entre esta grilla y el panel de categorias del navbar.
+  // Asi la misma respuesta de la API sirve a los dos.
+
+  // Cuando alguien elige una categoria en el panel del navbar, llega
+  // por un evento del navegador. El enlace del panel apunta a
+  // #products, asi que el navegador baja hasta aca por su cuenta y
+  // esto solo se ocupa de poner el filtro.
   useEffect(() => {
-    // Si el componente se desmonta antes de que responda la API,
-    // este flag evita actualizar el estado de algo que ya no existe.
-    let vigente = true;
-
-    const traerProductos = async () => {
-      try {
-        const res = await fetch(`${API_URL}/api/productos`);
-        if (!res.ok) throw new Error(`El servidor respondio ${res.status}`);
-        const data = await res.json();
-        if (vigente) {
-          setProductos(data);
-          setError(null);
-        }
-      } catch (err) {
-        if (vigente) setError(err.message);
-      } finally {
-        if (vigente) setCargando(false);
-      }
+    const alPedir = (e) => {
+      const nombre = e.detail;
+      if (!nombre) return;
+      setActiveFilter(nombre);
+      setPagina(1);
+      setBusqueda("");
     };
-
-    traerProductos();
-    return () => {
-      vigente = false;
-    };
+    window.addEventListener(EVENTO_CATEGORIA, alPedir);
+    return () => window.removeEventListener(EVENTO_CATEGORIA, alPedir);
   }, []);
 
   // Las categorias salen de los productos que llegaron, no de una lista fija:
   // si mañana agregas "Alimentos" en la base, el filtro aparece solo.
   const categorias = [
     "Todos",
-    ...new Set(productos.map((p) => p.categoria)),
+    ...catalogo.map((c) => c.nombre),
     // El chip de favoritos solo aparece si hay alguno marcado
     ...(cantidad > 0 ? ["Favoritos"] : []),
   ];

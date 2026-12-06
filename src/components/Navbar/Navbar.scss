@@ -291,3 +291,175 @@
   font-size: 0.68rem;
   font-weight: 800;
 }
+
+/* ============================================================
+   EL PANEL DE CATEGORIAS
+   ============================================================
+   La receta nav-split del skill de diseno: en un local que la gente
+   visita, una de las palabras de la barra abre un panel con fotos de
+   lo que se ofrece. Es lo que le faltaba a esta barra: nombraba
+   secciones de la pagina --Inicio, Productos, Politicas-- en vez de
+   mostrar lo que se vende.
+
+   Las fotos salen de productos de verdad de cada categoria, no de una
+   lista elegida a mano: el dia que entre una categoria nueva en la
+   base, aparece sola y con su foto.
+   ============================================================ */
+
+.navbar__productos {
+  position: relative;
+}
+
+.navbar__con-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-dark);
+  font-family: var(--brand-font);
+  font-weight: 400;
+  font-size: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+
+  svg { transition: rotate 200ms var(--salida); }
+
+  &[aria-expanded="true"] {
+    color: var(--brand-secondary);
+    svg { rotate: 180deg; }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--brand-secondary);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  @include puntero-fino {
+    &:hover { color: var(--brand-secondary); }
+  }
+}
+
+.navbar__menu {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: -1rem;
+  z-index: 20;
+
+  padding: 1.1rem;
+  border-radius: 20px;
+  background: var(--color-light);
+  /* Un borde ademas de la sombra: el panel es crema sobre crema y sin
+     el borde se le despega mal al fondo de la pagina. */
+  border: 2px solid rgba(82, 43, 91, 0.12);
+  box-shadow: 0 22px 50px rgba(82, 43, 91, 0.22);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: menu-baja 200ms var(--salida) both;
+  }
+}
+
+@keyframes menu-baja {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.navbar__menu-grilla {
+  display: grid;
+  /* Una fila mientras entren; de cinco categorias en adelante baja a
+     dos filas sola, sin que haya que tocar nada. */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.8rem;
+  max-width: 760px;
+}
+
+.navbar__tarjeta {
+  display: grid;
+  gap: 0.15rem;
+  text-decoration: none;
+  color: var(--color-dark);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* 4:3, como pide la receta para un local. */
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 0.45rem;
+    background: var(--color-beige);
+    transition: scale 400ms var(--salida);
+  }
+
+  @include puntero-fino {
+    &:hover img { scale: 1.03; }
+    &:hover .navbar__tarjeta-nombre { color: var(--brand-secondary); }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--brand-secondary);
+    outline-offset: 3px;
+    border-radius: 14px;
+  }
+}
+
+.navbar__tarjeta-nombre {
+  font-family: var(--brand-font);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--color-purple);
+  transition: color 180ms;
+}
+
+.navbar__tarjeta-cuenta {
+  font-size: 0.8rem;
+  color: var(--brand-secondary);
+}
+
+.navbar__menu-todo {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid rgba(82, 43, 91, 0.12);
+  width: 100%;
+  font-family: var(--brand-font);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--color-purple);
+  text-decoration: none;
+
+  @include puntero-fino {
+    &:hover { color: var(--brand-secondary); }
+  }
+}
+
+/* --- Las categorias en el menu de celular --- */
+.sidebar__categorias {
+  display: grid;
+  gap: 0.1rem;
+  margin: -0.2rem 0 0.4rem;
+  padding-left: 0.9rem;
+  /* Una linea al costado: dice "esto cuelga de Productos" sin que
+     haga falta escribirlo. En violeta y no en crema: el fondo del
+     menu es crema, asi que una linea crema no existe. */
+  border-left: 2px solid rgba(82, 43, 91, 0.18);
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    /* 44px, lo que mide un dedo. */
+    min-height: 44px;
+    font-size: 0.93rem;
+    opacity: 0.9;
+
+    span {
+      margin-left: auto;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+  }
+}

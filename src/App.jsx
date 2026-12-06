@@ -14,6 +14,7 @@ import Demo from './components/Demo/Demo';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
 import { FavoritosProvider } from './context/FavoritosContext';
+import { CatalogoProvider } from './context/CatalogoContext';
 import { idProductoDeRuta } from './utils/rutas';
 
 // El panel de administracion y la pantalla de contraseña nueva se bajan
@@ -129,6 +130,9 @@ function App() {
     <AuthProvider>
       <FavoritosProvider>
         <CartProvider>
+          {/* El catalogo envuelve al navbar y a la grilla: los dos
+              necesitan las categorias y asi se piden una sola vez. */}
+          <CatalogoProvider>
           <Navbar />
           {ruta.vista === 'producto' ? (
             <ProductoDetalle id={ruta.id} />
@@ -150,6 +154,7 @@ function App() {
               panel ni en la pantalla de contrasena, que no son la
               tienda y vuelven antes de llegar aca. */}
           <Demo />
+          </CatalogoProvider>
         </CartProvider>
       </FavoritosProvider>
     </AuthProvider>
