@@ -20,12 +20,39 @@ const pedirCategoria = (nombre) => {
   window.dispatchEvent(new CustomEvent(EVENTO_CATEGORIA, { detail: nombre }));
 };
 
+/* LAS HUELLITAS DE LA BARRA
+   =========================
+   Tres huellas que aparecen una atras de otra debajo de la palabra,
+   como pasos. No es un subrayado con otra forma: van escalonadas en
+   el tiempo (0, 70 y 140ms) y alternan la inclinacion, que es lo que
+   hace que se lean como alguien caminando y no como tres dibujos que
+   se encienden juntos.
+
+   Aparecen al pasar el mouse Y se quedan en la seccion que estas
+   mirando. Esa segunda parte es la que hace que la barra sea algo
+   vivo: no espera al mouse, sigue el scroll.
+
+   aria-hidden porque no dicen nada que el texto no diga ya. */
+const Huellitas = () => (
+  <span className="navbar__huellas" aria-hidden="true">
+    <Huella tam={11} />
+    <Huella tam={11} />
+    <Huella tam={11} />
+  </span>
+);
+
+/* Las secciones que la barra sigue, en el orden en que aparecen. */
+const SECCIONES = ["products", "about", "contact"];
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuCuenta, setMenuCuenta] = useState(false);
   // El panel de categorias que cuelga de "Productos".
   const [menuProductos, setMenuProductos] = useState(false);
+  // Que seccion esta mirando la persona. Lo pone el observador de
+  // abajo y es lo que deja las huellitas encendidas.
+  const [seccion, setSeccion] = useState(null);
   const cuentaRef = useRef(null);
   const productosRef = useRef(null);
 
@@ -82,6 +109,58 @@ const Navbar = () => {
     };
   }, [menuProductos]);
 
+  /* LA BARRA SIGUE EL SCROLL
+     ========================
+     Marca la palabra de la seccion que esta a la vista. Es un
+     IntersectionObserver y no un listener de scroll: el navegador
+     avisa cuando una seccion entra o sale, en vez de que nosotros
+     midamos la pagina sesenta veces por segundo.
+
+     El rootMargin recorta la pantalla a una franja en el medio. Asi
+     "la seccion que estas mirando" es la que pasa por ahi, y no la
+     que apenas asomo por abajo.
+
+     Los dos numeros tienen que sumar MENOS de 100 o la franja queda
+     sin alto, y con alto cero el navegador informa la interseccion de
+     forma erratica: una seccion aparecia y la de adentro no. 35 + 45
+     deja una franja del 20% de la pantalla. */
+  useEffect(() => {
+    const vistas = new Set();
+
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (e.isIntersecting) vistas.add(e.target.id);
+          else vistas.delete(e.target.id);
+        }
+        /* Si hay dos en la franja gana la mas adentro, no la de mas
+           arriba. #contact vive dentro de #about: cuando llegas al
+           bloque de contacto las dos estan a la vista, y la respuesta
+           correcta es "contacto", que es la mas precisa.
+
+           Se descarta toda seccion que contenga a otra que tambien
+           este a la vista. Es una regla general y no un parche para
+           este par: si manana otra seccion queda adentro de otra,
+           sigue funcionando. */
+        const aLaVista = SECCIONES.filter((id) => vistas.has(id));
+        const elegida = aLaVista.find((id) => {
+          const el = document.getElementById(id);
+          return !aLaVista.some(
+            (otra) => otra !== id && el?.contains(document.getElementById(otra))
+          );
+        });
+        setSeccion(elegida || null);
+      },
+      { rootMargin: "-35% 0px -45% 0px" }
+    );
+
+    for (const id of SECCIONES) {
+      const el = document.getElementById(id);
+      if (el) observador.observe(el);
+    }
+    return () => observador.disconnect();
+  }, []);
+
   // Al elegir una categoria: se avisa, se cierra todo y se baja al
   // catalogo. El href del enlace hace lo ultimo por su cuenta.
   const elegirCategoria = (nombre) => {
@@ -127,15 +206,20 @@ const Navbar = () => {
               con la nada atras: un lector de pantalla anunciaria un
               panel abierto que no existe. */}
           {categorias.length === 0 ? (
-            <a href="#products">Productos</a>
+            <a href="#products" data-aca={seccion === "products" ? "" : undefined}>
+              Productos
+              <Huellitas />
+            </a>
           ) : (
             <button
               className="navbar__con-menu"
               aria-expanded={menuProductos}
               aria-controls="menu-categorias"
+              data-aca={seccion === "products" ? "" : undefined}
               onClick={() => setMenuProductos((v) => !v)}
             >
               Productos <Flecha tam={15} />
+              <Huellitas />
             </button>
           )}
 
@@ -175,14 +259,24 @@ const Navbar = () => {
           )}
         </div>
 
-        <a href="#about">Quiénes Somos</a>
-        {/* Con sesion iniciada, Contacto deja su lugar a Favoritos */}
+        <a href="#about" data-aca={seccion === "about" ? "" : undefined}>
+          Quiénes Somos
+          <Huellitas />
+        </a>
+
+        {/* Con sesion iniciada, Contacto deja su lugar a Favoritos.
+            Favoritos no lleva data-aca: abre un panel, no es una
+            seccion de la pagina por la que se pueda estar pasando. */}
         {!logueado ? (
-          <a href="#contact">Contacto</a>
+          <a href="#contact" data-aca={seccion === "contact" ? "" : undefined}>
+            Contacto
+            <Huellitas />
+          </a>
         ) : (
           <button className="navbar__link-btn" onClick={abrirPanel}>
             Favoritos
             {cantidad > 0 && <span className="navbar__fav-num">{cantidad}</span>}
+            <Huellitas />
           </button>
         )}
       </div>

@@ -463,3 +463,104 @@
     }
   }
 }
+
+/* ============================================================
+   LAS HUELLITAS DE LA BARRA
+   ============================================================
+   Tres huellas que caminan debajo de la palabra. No son un subrayado
+   con otra forma: aparecen escalonadas --0, 70 y 140ms-- y alternan
+   la inclinacion, que es lo que las hace leer como pasos y no como
+   tres dibujos encendiendose juntos.
+
+   Se ven al pasar el mouse y se quedan en la seccion que la persona
+   esta mirando (data-aca, que pone el IntersectionObserver del
+   componente). Esa segunda parte es la que hace que la barra sea algo
+   vivo: no espera al mouse, sigue el scroll.
+   ============================================================ */
+
+.navbar__links a,
+.navbar__links .navbar__link-btn,
+.navbar__con-menu {
+  /* Las huellas van debajo, en posicion absoluta, asi aparecer y
+     desaparecer no mueve ni un pixel de la barra. */
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.navbar__huellas {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  pointer-events: none;
+  color: var(--brand-secondary);
+
+  svg {
+    opacity: 0;
+    translate: 0 4px;
+    transition: opacity 220ms var(--salida), translate 220ms var(--salida);
+  }
+
+  /* Cada huella un poco inclinada para el otro lado, y la del medio
+     mas arriba: un paso no cae nunca en linea recta. */
+  svg:nth-child(1) { rotate: -16deg; }
+  svg:nth-child(2) { rotate: 8deg; margin-bottom: 3px; }
+  svg:nth-child(3) { rotate: -6deg; }
+}
+
+/* Encendidas: al pasar el mouse, al llegar con el teclado, con el
+   panel abierto, y en la seccion que se esta mirando. */
+@mixin huellas-encendidas {
+  .navbar__huellas svg {
+    opacity: 0.85;
+    translate: 0 0;
+  }
+
+  /* El escalonado es lo que hace el paso, y va adentro de la consulta
+     de movimiento y no en una regla aparte mas abajo: estos selectores
+     son mas especificos que un ".navbar__huellas svg" suelto, asi que
+     una regla posterior que quisiera anular las demoras no les
+     ganaba. Donde se pidio menos movimiento, las tres se encienden
+     juntas. */
+  @media (prefers-reduced-motion: no-preference) {
+    .navbar__huellas svg:nth-child(2) { transition-delay: 70ms; }
+    .navbar__huellas svg:nth-child(3) { transition-delay: 140ms; }
+  }
+}
+
+.navbar__links a[data-aca],
+.navbar__con-menu[data-aca],
+.navbar__con-menu[aria-expanded="true"] {
+  @include huellas-encendidas;
+  color: var(--brand-secondary);
+}
+
+.navbar__links a:focus-visible,
+.navbar__links .navbar__link-btn:focus-visible,
+.navbar__con-menu:focus-visible {
+  @include huellas-encendidas;
+}
+
+@include puntero-fino {
+  .navbar__links a:hover,
+  .navbar__links .navbar__link-btn:hover,
+  .navbar__con-menu:hover {
+    @include huellas-encendidas;
+  }
+}
+
+/* Con "reducir movimiento" las huellas siguen apareciendo --dicen en
+   que seccion estas, que es informacion-- pero sin el paso: se
+   encienden las tres juntas y sin subir. Las demoras no hace falta
+   anularlas aca porque no se escriben: viven adentro de la consulta
+   de "movimiento permitido", en el mixin de arriba. */
+@media (prefers-reduced-motion: reduce) {
+  .navbar__huellas svg {
+    transition: opacity 120ms;
+    translate: 0 0;
+  }
+}
