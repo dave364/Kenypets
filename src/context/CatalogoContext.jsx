@@ -52,11 +52,10 @@ export const CatalogoProvider = ({ children }) => {
     };
   }, []);
 
-  /* Cada categoria con su primera foto y cuantos productos tiene.
-     La foto sale de un producto de verdad de esa categoria --el
-     primero con stock, y si no hay con stock, el primero cualquiera--
-     asi el panel del navbar muestra lo que hay y no una imagen
-     elegida a mano que se desactualiza. */
+  /* Cada categoria con una foto. Sale de un producto de verdad de esa
+     categoria --el primero con stock, y si no hay con stock, el
+     primero cualquiera-- asi el panel del navbar muestra lo que hay y
+     no una imagen elegida a mano que se desactualiza. */
   const categorias = useMemo(() => {
     const porNombre = new Map();
 
@@ -64,10 +63,9 @@ export const CatalogoProvider = ({ children }) => {
       if (!p.categoria) continue;
       const actual = porNombre.get(p.categoria);
       if (!actual) {
-        porNombre.set(p.categoria, { nombre: p.categoria, cuantos: 1, foto: p });
+        porNombre.set(p.categoria, { nombre: p.categoria, foto: p });
         continue;
       }
-      actual.cuantos += 1;
       // Prefiere mostrar algo que se pueda comprar.
       if (!actual.foto.stock && p.stock) actual.foto = p;
     }

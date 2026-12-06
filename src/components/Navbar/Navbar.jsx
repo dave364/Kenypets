@@ -241,9 +241,6 @@ const Navbar = () => {
                       loading="lazy"
                     />
                     <span className="navbar__tarjeta-nombre">{c.nombre}</span>
-                    <span className="navbar__tarjeta-cuenta">
-                      {c.cuantos} {c.cuantos === 1 ? "producto" : "productos"}
-                    </span>
                   </a>
                 ))}
               </div>
@@ -378,7 +375,6 @@ const Navbar = () => {
                 >
                   {iconoDeCategoria(c.nombre, { tam: 16 })}
                   {c.nombre}
-                  <span>{c.cuantos}</span>
                 </a>
               ))}
             </div>

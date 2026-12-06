@@ -414,11 +414,6 @@
   transition: color 180ms;
 }
 
-.navbar__tarjeta-cuenta {
-  font-size: 0.8rem;
-  color: var(--brand-secondary);
-}
-
 .navbar__menu-todo {
   display: inline-block;
   margin-top: 0.9rem;
@@ -456,11 +451,6 @@
     font-size: 0.93rem;
     opacity: 0.9;
 
-    span {
-      margin-left: auto;
-      font-size: 0.8rem;
-      opacity: 0.6;
-    }
   }
 }
 
