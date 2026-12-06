@@ -48,6 +48,33 @@
   gap: 4.5rem;
 }
 
+/* EL CRUCE
+   ========
+   Las dos filas no van una abajo de la otra: la segunda sube y se
+   mete en el alto de la primera. Como la impar se apoya a la
+   izquierda y la par a la derecha, al cruzarse quedan las dos fotos
+   en diagonal --arriba a la izquierda, abajo a la derecha-- y los dos
+   textos en la columna del medio, uno sobre el otro.
+
+   Es la idea del yin-yang sin dibujar uno: dos piezas que se abrazan
+   en vez de dos bloques apilados.
+
+   El valor sube con el ancho de la pantalla, porque el cruce necesita
+   que las dos columnas existan. Abajo de 861px la seccion es de una
+   sola columna y el cruce vale 0: ahi las filas van una abajo de la
+   otra, como corresponde. */
+.somos__filas {
+  /* 17vw y no 20: con 20 las cajas de los dos textos rozaban la foto
+     de enfrente por 7 y 22px. No se veia --cae en la esquina
+     redondeada-- pero una caja transparente encima de una foto se
+     come su hover, y es mejor que no exista a que no se note. */
+  --cruce: clamp(0px, 17vw, 250px);
+}
+
+.somos__fila:nth-child(even) {
+  margin-top: calc(-1 * var(--cruce));
+}
+
 .somos__fila {
   display: grid;
   /* --foto lo pone cada fila desde el JSX: es lo que aguanta ese
@@ -74,13 +101,15 @@
     margin-left: auto;
 
     .somos__marco { order: 2; }
-    .somos__texto { order: 1; text-align: right; }
+    /* justify-self ademas del text-align: con la caja achicada a su
+       contenido hay que decirle de que lado de la columna se apoya,
+       o se queda a la izquierda con el texto alineado adentro. */
+    .somos__texto { order: 1; text-align: right; justify-self: end; }
   }
 }
 
 .somos__marco {
   margin: 0;
-  border-radius: 22px;
   overflow: hidden;
   background: var(--color-beige);
   /* La sombra en el morado de la marca, no en negro: sobre el crema un
@@ -98,13 +127,29 @@
     transition: scale 600ms var(--salida, cubic-bezier(0.22, 1, 0.36, 1));
   }
 
+  /* La esquina que mira a la otra foto se redondea mas que las
+     demas: las dos se curvan una alrededor de la otra en vez de
+     chocar de punta. Es lo que hace que el cruce se lea como una
+     forma y no como dos cuadrados que se pisan. */
+  border-radius: 22px 22px 64px 22px;
+
   @include puntero-fino {
     &:hover img { scale: 1.03; }
   }
 }
 
+.somos__fila:nth-child(even) .somos__marco {
+  border-radius: 64px 22px 22px 22px;
+}
+
 .somos__texto {
   max-width: 38ch;
+  /* La caja se achica hasta el texto en vez de ocupar toda su columna.
+     Al cruzarse las filas, la caja de Keny --alineada a la derecha--
+     se estiraba hacia la izquierda por detras de la foto de Yose. No
+     se tocaban las letras, pero esa caja transparente quedaba encima
+     y se comia el hover de la foto en esa esquina. */
+  width: fit-content;
 
   h3 {
     font-family: var(--brand-font);
@@ -150,7 +195,18 @@
 }
 
 /* --- Celular y tablet angosta ---
-   Una columna: la foto arriba y el texto abajo, en las dos filas. */
+   =================================
+   La foto al costado del texto, no arriba. Apiladas, cada fila media
+   unos 600px de alto y habia que scrollear entre la foto y lo que
+   dice de ella: para cuando terminabas de leer, ya no veias la cara.
+
+   Al costado, cada fila entra en media pantalla y la persona ve las
+   dos cosas de una. El cruce se apaga: con una columna tan angosta
+   no hay diagonal que armar.
+
+   Se mantiene el lado alternado --Yose con la foto a la izquierda,
+   Keny a la derecha-- porque es lo unico que queda del cruce y basta
+   para que las dos filas no se lean como una lista. */
 @media (max-width: 860px) {
   .somos {
     padding-block: 0 2.5rem;
@@ -158,26 +214,72 @@
 
   .somos__titulo { margin-block-end: 2rem; }
 
-  .somos__filas { gap: 3rem; }
+  .somos__filas {
+    gap: 2rem;
+    --cruce: 0px;
+  }
 
   .somos__fila,
   .somos__fila:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-    /* En una columna no hay a que apoyarse: las dos filas arrancan en
-       el margen izquierdo, como el titulo. */
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: center;
     max-width: none;
     margin-inline: 0;
+    margin-top: 0;
 
     .somos__marco { order: 1; }
     .somos__texto { order: 2; text-align: left; }
   }
 
-  .somos__marco {
-    /* Sin esto la foto ocupa todo el ancho del telefono y cada fila se
-       come una pantalla entera. */
-    max-width: min(320px, var(--foto, 320px));
+  /* La fila par da vuelta el lado, igual que en la compu. */
+  .somos__fila:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+
+    .somos__marco { order: 2; }
+    .somos__texto { order: 1; text-align: right; justify-self: end; }
   }
 
-  .somos__texto { max-width: none; }
+  /* En el celular la caja vuelve a ocupar su columna entera: aca no
+     hay cruce, y achicada al texto dejaba renglones sueltos de ancho
+     distinto que se leian como un error de alineacion. */
+  .somos__texto { width: auto; }
+
+  .somos__marco {
+    max-width: none;
+    /* La esquina grande sigue mirando al texto. */
+    border-radius: 18px 18px 44px 18px;
+  }
+
+  .somos__fila:nth-child(even) .somos__marco {
+    border-radius: 18px 18px 18px 44px;
+  }
+
+  .somos__texto {
+    max-width: none;
+
+    h3 {
+      /* Mas chico que en la compu: aca comparte renglon con la foto
+         y a 4.5rem se comia la fila entera. */
+      font-size: clamp(1.8rem, 9vw, 2.6rem);
+      margin-bottom: 0.5rem;
+    }
+
+    p { font-size: 0.95rem; }
+  }
+}
+
+/* En un telefono angosto la foto necesita algo mas de lugar o la
+   columna del texto queda de cuatro palabras por renglon. */
+@media (max-width: 430px) {
+  .somos__fila,
+  .somos__fila:nth-child(even) {
+    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  }
+
+  .somos__fila:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+  }
+
+  .somos__texto p { font-size: 0.9rem; line-height: 1.45; }
 }
