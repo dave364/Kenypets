@@ -148,8 +148,32 @@ const Casa = () => {
               muy poco recorrido --del crema a un crema apenas mas
               oscuro-- pero alcanza para que el trazo deje de leerse
               como una linea y pase a leerse como una pieza con cara
-              iluminada y cara en sombra. */}
-          <linearGradient id="luz-de-la-casa" x1="0" y1="0" x2="0.75" y2="1">
+              iluminada y cara en sombra.
+
+              gradientUnits="userSpaceOnUse" y no el valor por defecto,
+              por dos motivos.
+
+              El que obliga: por defecto las coordenadas van de 0 a 1
+              dentro de la caja de CADA forma, y la pared derecha es
+              una linea perfectamente vertical, o sea una caja de ancho
+              cero. Un degrade sobre una caja de ancho cero no esta
+              definido y el navegador no pinta nada: la pared derecha
+              desaparecia, y quedaba a la vista su canto oscuro solo,
+              sin la linea clara encima.
+
+              El que ademas mejora: con las coordenadas del dibujo, la
+              luz es una sola para toda la casa. Por caja, cada pieza
+              tenia su propio degrade y por lo tanto su propia
+              direccion de luz, que es justo lo que no pasa cuando algo
+              esta iluminado de verdad. */}
+          <linearGradient
+            id="luz-de-la-casa"
+            gradientUnits="userSpaceOnUse"
+            x1="140"
+            y1="120"
+            x2="820"
+            y2="800"
+          >
             <stop offset="0" stopColor="#FFF3EC" />
             <stop offset="0.55" stopColor="var(--color-light, #FBE4D8)" />
             <stop offset="1" stopColor="#E4C3B4" />
