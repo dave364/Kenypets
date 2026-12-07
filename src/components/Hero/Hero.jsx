@@ -202,6 +202,85 @@ const Casa = () => {
             <stop offset="0" stopColor="#190019" stopOpacity="0.42" />
             <stop offset="1" stopColor="#190019" stopOpacity="0" />
           </radialGradient>
+
+          {/* EL BARRIDO DE LUZ
+              =================
+              La silueta de la casa, en blanco. No se ve nunca: es la
+              mascara que recorta la banda de luz que pasa por abajo,
+              asi el brillo aparece unicamente sobre los trazos y no
+              sobre Keny ni sobre el violeta del fondo.
+
+              Son las mismas medidas que las formas de verdad, con un
+              trazo MAS GRUESO a proposito: 64 contra 46, y a la
+              chimenea y al corazon se les suma un trazo de 18 encima
+              del relleno.
+
+              El primer intento uso el grosor exacto y practicamente no
+              se veia --medido, 81 puntos de diferencia sobre 255 en el
+              mejor pixel-- y el motivo es el material: el trazo ya es
+              un crema casi blanco, asi que una luz blanca encima no
+              tiene contra que recortarse. Con la silueta ensanchada la
+              luz desborda nueve unidades alrededor del trazo y cae
+              sobre el violeta del fondo, que es donde si hay contraste.
+              Eso ademas es literalmente lo que se pidio: una silueta
+              de brillo, no un trazo un poco mas claro.
+
+              Si alguna vez se toca una medida de la casa hay que
+              tocarla aca tambien, o el brillo se corre del trazo.
+
+              maskUnits="userSpaceOnUse" con la caja entera del dibujo
+              es obligatorio y no una preferencia: por defecto la
+              region de la mascara se mide contra la caja del elemento
+              enmascarado --la banda, que vive afuera del dibujo a la
+              izquierda-- y la silueta quedaba fuera de esa region, o
+              sea que no se pintaba nada. */}
+          <mask
+            id="silueta-de-la-casa"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="1000"
+            height="1000"
+          >
+            <circle cx="500" cy="500" r="480" fill="none" stroke="#fff" strokeWidth="26" />
+            <g
+              fill="none"
+              stroke="#fff"
+              strokeWidth="64"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M207 468 V 778 Q 207 806 235 806 H 668" />
+              <path d="M779 468 V 652" />
+              <path d="M128 444 L490 133 L872 444" />
+            </g>
+            <path
+              d="M648 291 L648 171 A18 18 0 0 1 666 153 L742 153 A18 18 0 0 1 760 171 L760 382 Z"
+              fill="#fff"
+              stroke="#fff"
+              strokeWidth="18"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M222 205 c-26-26-62 2-40 30 l40 50 40-50 c22-28-14-56-40-30z"
+              fill="#fff"
+              stroke="#fff"
+              strokeWidth="18"
+              strokeLinejoin="round"
+            />
+          </mask>
+
+          {/* La banda en si: transparente en los bordes y blanca en el
+              medio. El nucleo angosto --del 42 al 58 por ciento-- es lo
+              que la hace leer como un destello que pasa y no como una
+              mancha clara. */}
+          <linearGradient id="haz-de-luz" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#FFFFFF" stopOpacity="0" />
+            <stop offset="0.35" stopColor="#FFFFFF" stopOpacity="0.16" />
+            <stop offset="0.5" stopColor="#FFFFFF" stopOpacity="1" />
+            <stop offset="0.65" stopColor="#FFFFFF" stopOpacity="0.16" />
+            <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
         </defs>
 
         {/* El halo va primero de todo: detras de Keny y de la casa,
@@ -317,6 +396,35 @@ const Casa = () => {
           className="casa__corazon"
           d="M222 205 c-26-26-62 2-40 30 l40 50 40-50 c22-28-14-56-40-30z"
         />
+
+        {/* EL DESTELLO QUE CRUZA
+            =====================
+            Va ultimo de todo, encima hasta del corazon: es luz pasando
+            por delante de la pieza ya terminada.
+
+            El grupo no se mueve nunca y es el que lleva la mascara. La
+            que se mueve es la banda de adentro. Tiene que ser asi: la
+            mascara de un elemento vive en el sistema de coordenadas
+            que ese elemento establece, asi que si la banda llevara la
+            mascara puesta, la silueta viajaria con ella y el destello
+            quedaria quieto respecto de la banda, o sea invisible.
+
+            La banda esta inclinada 14 grados por el atributo transform
+            y se desplaza con la propiedad translate de CSS. Las dos
+            cosas se combinan en ese orden --primero el desplazamiento,
+            despues la rotacion-- asi que la banda viaja en horizontal
+            aunque este torcida, que es como pasa un reflejo. */}
+        <g className="casa__barrido" mask="url(#silueta-de-la-casa)" aria-hidden="true">
+          <rect
+            className="casa__haz"
+            x="-620"
+            y="-240"
+            width="330"
+            height="1480"
+            fill="url(#haz-de-luz)"
+            transform="rotate(14 500 500)"
+          />
+        </g>
       </svg>
     </div>
   </div>

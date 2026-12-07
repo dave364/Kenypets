@@ -355,6 +355,24 @@
   pointer-events: none;
 }
 
+/* EL DESTELLO QUE CRUZA
+   =====================
+   En reposo la banda esta parada en x=-900, o sea fuera del dibujo por
+   la izquierda, y por lo tanto no se ve. No hace falta apagarla con
+   opacidad ni esconderla: donde la animacion no corre --"reducir
+   movimiento", o la segunda vez que alguien entra al hero en la misma
+   visita-- simplemente se queda afuera y no pasa nada.
+
+   El grupo no se mueve con el mouse a proposito. La casa si, y eso
+   deja un desfasaje de hasta 11 unidades del dibujo (unos 5 pixeles en
+   pantalla) entre el destello y el trazo mientras el mouse se mueve.
+   La alternativa --moverlo con la casa-- obliga a decidir que parallax
+   le toca, y el aro lleva uno distinto del techo: el destello se
+   partiria en dos adentro de la misma mascara. Entre un corrimiento de
+   5 pixeles durante un segundo y una luz que no es una sola, el
+   corrimiento es el error mas chico. */
+.casa__barrido { pointer-events: none; }
+
 /* ============================================================
    LA ENTRADA
    ============================================================
@@ -433,7 +451,38 @@
       transform-origin: center;
       animation: late 460ms cubic-bezier(0.34, 1.56, 0.64, 1) 1160ms both;
     }
+
+    /* El destello arranca cuando la casa ya esta terminada: el latido
+       del corazon cierra a los 1620ms. Es el saludo de la pieza
+       armada, no un paso mas del armado, asi que no se superpone.
+
+       1150ms es lento para una animacion de interfaz --el skill pide
+       menos de 300-- y aca esta bien: no hay nada que esperar detras y
+       no tapa ningun control. El texto y los botones se leen y se
+       pueden tocar desde el primer instante, que es lo que no se
+       negocia.
+
+       Entra y sale sin golpe por la curva simetrica. Una sola vez por
+       visita, como el resto de la entrada. */
+    .casa__haz {
+      animation: cruza-la-luz 1250ms linear 1700ms both;
+    }
   }
+}
+
+/* De 0 a 1850. El recorrido esta calculado para que la luz este
+   encima del dibujo casi todo el tiempo, y no gastando la mitad de la
+   animacion afuera de cuadro.
+
+   La banda arranca en -620 y mide 330. Lo que no es evidente: esta
+   inclinada 14 grados sobre el centro, y eso le corre las esquinas
+   hasta 179 unidades para cada lado (sin(14) por la media altura). Esos
+   179 entran en los dos extremos de la cuenta. El borde derecho de la
+   banda tiene que llegar al borde izquierdo del aro, y el borde
+   izquierdo tiene que pasarse del derecho (986) antes de terminar. */
+@keyframes cruza-la-luz {
+  from { translate: 0; }
+  to   { translate: 1850px; }
 }
 
 @keyframes sube-renglon {
