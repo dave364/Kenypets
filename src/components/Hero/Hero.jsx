@@ -183,11 +183,30 @@ const Casa = () => {
               una figura pegada encima de la casa; con ella se apoya
               adentro. Va dentro del recorte del piso, asi que entra
               junto con el en la animacion de llegada. */}
+          {/* EL RESPLANDOR
+              Un halo detras de la casa. Es un degrade radial y no un
+              desenfoque: un filtro cuesta un repintado por cuadro
+              mientras la casa se mueve --ya nos paso con el canto-- y
+              un degrade se dibuja una vez.
+
+              El centro no es el centro del circulo sino el de la
+              casa, un poco mas arriba: el resplandor sale de ella, no
+              del marco. */}
+          <radialGradient id="resplandor" cx="0.5" cy="0.47" r="0.52">
+            <stop offset="0" stopColor="#FBE4D8" stopOpacity="0.30" />
+            <stop offset="0.45" stopColor="#FBE4D8" stopOpacity="0.14" />
+            <stop offset="1" stopColor="#FBE4D8" stopOpacity="0" />
+          </radialGradient>
+
           <radialGradient id="sombra-de-keny">
             <stop offset="0" stopColor="#190019" stopOpacity="0.42" />
             <stop offset="1" stopColor="#190019" stopOpacity="0" />
           </radialGradient>
         </defs>
+
+        {/* El halo va primero de todo: detras de Keny y de la casa,
+            porque la luz sale de atras de ellos. */}
+        <circle className="casa__resplandor" cx="500" cy="500" r="500" fill="url(#resplandor)" />
 
         <g clipPath="url(#piso-de-la-casa)">
           <ellipse
@@ -229,6 +248,38 @@ const Casa = () => {
             Llevan las mismas clases que las formas de verdad --mas el
             modificador-- asi la animacion de llegada les corre igual y
             el canto se dibuja junto con su linea, no antes. */}
+        {/* EL FILO BRILLANTE
+            ==================
+            La contracara del canto: las mismas formas corridas hacia
+            ARRIBA y a la IZQUIERDA, en un crema mas claro que el
+            trazo. Dibujadas detras, asoman por el lado de donde viene
+            la luz.
+
+            Es lo que hace que la pieza se vea pulida y no mate: un
+            objeto iluminado tiene un filo encendido en la cara que
+            mira a la luz, y sombra en la de atras. Hasta ahora solo
+            tenia la sombra.
+
+            Geometria otra vez, no un filtro: se dibuja una vez y
+            despues solo se mueve con su forma. */}
+        <g className="casa__brillos" aria-hidden="true">
+          <path
+            className="casa__pared casa__pared--izq casa__brillo"
+            pathLength="1"
+            d="M207 468 V 778 Q 207 806 235 806 H 668"
+          />
+          <path className="casa__pared casa__pared--der casa__brillo" pathLength="1" d="M779 468 V 652" />
+          <path
+            className="casa__chimenea casa__brillo"
+            d="M648 291 L648 171 A18 18 0 0 1 666 153 L742 153 A18 18 0 0 1 760 171 L760 382 Z"
+          />
+          <path className="casa__techo casa__brillo" pathLength="1" d="M128 444 L490 133 L872 444" />
+          <path
+            className="casa__corazon casa__brillo"
+            d="M222 205 c-26-26-62 2-40 30 l40 50 40-50 c22-28-14-56-40-30z"
+          />
+        </g>
+
         <g className="casa__cantos" aria-hidden="true">
           <path
             className="casa__pared casa__pared--izq casa__canto"

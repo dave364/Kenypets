@@ -195,6 +195,24 @@
 
 .casa__corazon { translate: calc(var(--mx) * 18px) calc(var(--my) * 13px); }
 
+/* El filo brillante acompaña a su forma y queda corrido al REVES que
+   el canto: hacia la luz. */
+.casa__techo.casa__brillo,
+.casa__pared.casa__brillo,
+.casa__chimenea.casa__brillo {
+  translate: calc(var(--mx) * 11px - 5px) calc(var(--my) * 8px - 6px);
+}
+
+.casa__corazon.casa__brillo {
+  translate: calc(var(--mx) * 18px - 4px) calc(var(--my) * 13px - 4px);
+}
+
+/* El halo esta detras de todo y se mueve poquito, como el aro. */
+.casa__resplandor {
+  translate: calc(var(--mx) * -5px) calc(var(--my) * -5px);
+  transition: translate 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* El canto acompaña a su forma y ademas queda corrido: el corrimiento
    fijo es el espesor, el que depende del mouse es el parallax. */
 .casa__techo.casa__canto,
@@ -228,6 +246,13 @@
   .casa__pared.casa__canto,
   .casa__chimenea.casa__canto { translate: 7px 9px; }
   .casa__corazon.casa__canto { translate: 5px 6px; }
+
+  .casa__techo.casa__brillo,
+  .casa__pared.casa__brillo,
+  .casa__chimenea.casa__brillo { translate: -5px -6px; }
+  .casa__corazon.casa__brillo { translate: -4px -4px; }
+
+  .casa__resplandor { translate: none; transition: none; }
 }
 
 .casa__dibujo {
@@ -295,6 +320,39 @@
   fill: #3B1A45;
   stroke: none;
   opacity: 0.7;
+}
+
+/* EL FILO BRILLANTE
+   =================
+   La contracara del canto. Mismas formas, corridas hacia donde viene
+   la luz --arriba y a la izquierda-- en un crema mas claro que el
+   trazo. Asoman por ese lado y hacen que la pieza se vea pulida: un
+   objeto iluminado tiene un filo encendido en la cara que mira a la
+   luz, y hasta ahora esta casa solo tenia la sombra.
+
+   Fill:none igual que en el canto: el techo es una V abierta y con
+   relleno se cierra en un triangulo macizo. */
+.casa__techo.casa__brillo,
+.casa__pared.casa__brillo {
+  fill: none;
+  stroke: #FFF8F3;
+  stroke-width: 50;
+  opacity: 0.9;
+}
+
+.casa__chimenea.casa__brillo,
+.casa__corazon.casa__brillo {
+  fill: #FFF8F3;
+  stroke: none;
+  opacity: 0.85;
+}
+
+/* EL HALO
+   =======
+   Un degrade radial detras de todo. No lleva opacidad propia: ya la
+   trae el degrade, que se apaga hacia afuera. */
+.casa__resplandor {
+  pointer-events: none;
 }
 
 /* ============================================================
