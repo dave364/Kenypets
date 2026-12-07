@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import keny from "../../assets/Image/keny-recortado.webp";
 import { Huella } from "../Iconos/Iconos";
@@ -25,8 +25,87 @@ const IconoWsp = () => (
    pathLength="1" hace que cada trazo "mida" 1 sin importar su largo
    real. Asi el dibujado se controla con un solo numero y no hay que
    medir cada curva a mano. */
-const Casa = () => (
-  <div className="casa">
+/* LA CASA EN TRES DIMENSIONES
+   ===========================
+
+   El logo no se redibuja: las mismas lineas, en los mismos puntos. Lo
+   que cambia es como se la mira.
+
+   Son tres cosas sumadas, y ninguna sirve sola:
+
+   1. EL CONJUNTO SE INCLINA siguiendo el mouse. Un poco nada mas --9
+      grados-- porque la casa es un dibujo plano y pasado ese angulo
+      se le nota que no tiene espesor por los costados.
+
+   2. CADA CAPA SE MUEVE DISTINTO. Esto es lo que hace el volumen de
+      verdad: el aro, que esta mas atras, se corre al reves y menos; el
+      techo y las paredes, que estan adelante, se corren mas; el
+      corazon, que es lo mas cercano, es el que mas viaja. El ojo lee
+      esa diferencia como profundidad sin que haya que explicarsela.
+
+   3. LOS TRAZOS TIENEN ESPESOR, con una sombra dura abajo a la
+      derecha. Sin eso la inclinacion se ve como un dibujo plano
+      girando, no como un objeto.
+
+   El trabajo por cuadro es escribir dos numeros en un custom property;
+   el resto lo hace el compositor del navegador, que mueve capas que ya
+   estan dibujadas. Por eso no hace falta tocar el DOM al mover el
+   mouse. */
+const Casa = () => {
+  const casaRef = useRef(null);
+
+  useEffect(() => {
+    const el = casaRef.current;
+    if (!el) return;
+
+    // Donde no hay mouse --un telefono-- no hay nada que seguir. El
+    // relieve de los trazos queda igual, que es la mitad del efecto.
+    const hayMouse = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!hayMouse.matches || quieto.matches) return;
+
+    let pedido = null;
+    let destino = { x: 0, y: 0 };
+
+    const pintar = () => {
+      pedido = null;
+      el.style.setProperty("--mx", destino.x.toFixed(3));
+      el.style.setProperty("--my", destino.y.toFixed(3));
+    };
+
+    const alMover = (e) => {
+      const r = el.getBoundingClientRect();
+      // -1 a 1 desde el centro de la casa, no de la pantalla: asi el
+      // angulo depende de donde esta el mouse respecto del objeto.
+      destino = {
+        x: Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2)),
+        y: Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2)),
+      };
+      // Una sola escritura por cuadro: el mouse dispara muchos mas
+      // eventos que cuadros dibuja la pantalla.
+      if (pedido === null) pedido = requestAnimationFrame(pintar);
+    };
+
+    const alSalir = () => {
+      destino = { x: 0, y: 0 };
+      if (pedido === null) pedido = requestAnimationFrame(pintar);
+    };
+
+    // El area que escucha es el hero entero y no la casa: si fuera solo
+    // la casa, el efecto arrancaria de golpe al entrar en ella. Desde
+    // lejos, la casa ya viene acompañando al mouse cuando se acerca.
+    const zona = el.closest(".hero") || el;
+    zona.addEventListener("pointermove", alMover);
+    zona.addEventListener("pointerleave", alSalir);
+    return () => {
+      if (pedido !== null) cancelAnimationFrame(pedido);
+      zona.removeEventListener("pointermove", alMover);
+      zona.removeEventListener("pointerleave", alSalir);
+    };
+  }, []);
+
+  return (
+  <div className="casa" ref={casaRef}>
     {/* El marco cuadrado no es decorativo: un <svg> con height:100% y
         width:auto resuelve el ancho contra el 100% por defecto, asi que
         sale cuadrado del ancho del contenedor y no del alto. Con un
@@ -64,9 +143,37 @@ const Casa = () => (
                 asomara, en vez de aparecer de la nada. */}
             <rect x="0" y="0" width="1000" height="806" />
           </clipPath>
+
+          {/* La luz viene de arriba a la izquierda. Es un degrade de
+              muy poco recorrido --del crema a un crema apenas mas
+              oscuro-- pero alcanza para que el trazo deje de leerse
+              como una linea y pase a leerse como una pieza con cara
+              iluminada y cara en sombra. */}
+          <linearGradient id="luz-de-la-casa" x1="0" y1="0" x2="0.75" y2="1">
+            <stop offset="0" stopColor="#FFF3EC" />
+            <stop offset="0.55" stopColor="var(--color-light, #FBE4D8)" />
+            <stop offset="1" stopColor="#E4C3B4" />
+          </linearGradient>
+
+          {/* La sombra que Keny tira en el piso. Sin ella se lee como
+              una figura pegada encima de la casa; con ella se apoya
+              adentro. Va dentro del recorte del piso, asi que entra
+              junto con el en la animacion de llegada. */}
+          <radialGradient id="sombra-de-keny">
+            <stop offset="0" stopColor="#190019" stopOpacity="0.42" />
+            <stop offset="1" stopColor="#190019" stopOpacity="0" />
+          </radialGradient>
         </defs>
 
         <g clipPath="url(#piso-de-la-casa)">
+          <ellipse
+            className="casa__sombra"
+            cx="420"
+            cy="798"
+            rx="190"
+            ry="30"
+            fill="url(#sombra-de-keny)"
+          />
           <image
             className="casa__keny"
             href={keny}
@@ -78,6 +185,44 @@ const Casa = () => (
         </g>
 
         <circle className="casa__aro" cx="500" cy="500" r="480" pathLength="1" />
+
+        {/* EL CANTO DE LA PIEZA
+            ====================
+            Las mismas formas, corridas unos pixeles abajo y a la
+            derecha y en un violeta oscuro. Dibujadas detras, hacen el
+            espesor: la casa deja de ser una linea y pasa a ser algo
+            con grosor.
+
+            Esto empezo siendo tres drop-shadow encadenadas, que es la
+            forma corta de escribirlo. No sirvio: un filtro sobre algo
+            que se mueve se vuelve a rasterizar en cada cuadro, y los
+            hijos de un SVG no reciben capa propia de composicion que
+            lo evite. Medido, la pagina caia de 60 cuadros por segundo
+            a 14 mientras la casa seguia al mouse.
+
+            Como geometria se dibuja una vez y despues solo se mueve.
+
+            Llevan las mismas clases que las formas de verdad --mas el
+            modificador-- asi la animacion de llegada les corre igual y
+            el canto se dibuja junto con su linea, no antes. */}
+        <g className="casa__cantos" aria-hidden="true">
+          <path
+            className="casa__pared casa__pared--izq casa__canto"
+            pathLength="1"
+            d="M207 468 V 778 Q 207 806 235 806 H 668"
+          />
+          <path className="casa__pared casa__pared--der casa__canto" pathLength="1" d="M779 468 V 652" />
+          <path
+            className="casa__chimenea casa__canto"
+            d="M648 291 L648 171 A18 18 0 0 1 666 153 L742 153 A18 18 0 0 1 760 171 L760 382 Z"
+          />
+          <path className="casa__techo casa__canto" pathLength="1" d="M128 444 L490 133 L872 444" />
+          <path
+            className="casa__corazon casa__canto"
+            d="M222 205 c-26-26-62 2-40 30 l40 50 40-50 c22-28-14-56-40-30z"
+          />
+        </g>
+
         <path
           className="casa__pared casa__pared--izq"
           pathLength="1"
@@ -100,7 +245,8 @@ const Casa = () => (
       </svg>
     </div>
   </div>
-);
+  );
+};
 
 /* La entrada corre una sola vez por visita. Este dato vive afuera del
    componente a proposito: si alguien entra a un producto y vuelve, el
