@@ -9,6 +9,8 @@
 //   Antes lo hacia una tarea de GitHub Actions, pero GitHub la corria
 //   cada 4 o 5 horas en vez de cada 10 minutos.
 
+import { esRutaDeLaTienda } from "../src/utils/rutas-publicas.js";
+
 const API_PRODUCCION = "https://kenypets-api.onrender.com";
 // En pruebas locales se puede apuntar a otra API con la variable API_URL
 const api = (env) => env.API_URL || API_PRODUCCION;
@@ -47,13 +49,26 @@ async function paginaProducto(request, env, url, id) {
   const pagina = await env.ASSETS.fetch(new Request(new URL("/", url), request));
 
   let producto = null;
+  // Solo cuando la API dice expresamente que ese producto no existe.
+  // Si la API tarda, se cae o contesta cualquier otra cosa, el link
+  // sale con 200: un producto que existe no puede empezar a dar 404
+  // porque Render tardo en despertar.
+  let noExiste = false;
   try {
     const res = await fetch(`${api(env)}/api/productos/${id}`, {
       signal: AbortSignal.timeout(4000),
     });
     if (res.ok) producto = await res.json();
+    else if (res.status === 404) noExiste = true;
   } catch {
     // Si la API tarda o falla, va la pagina igual con la vista previa general
+  }
+
+  if (noExiste) {
+    return new Response(pagina.body, {
+      status: 404,
+      headers: new Headers(pagina.headers),
+    });
   }
   if (!producto) return pagina;
 
@@ -108,7 +123,35 @@ export default {
     if (m && (request.method === "GET" || request.method === "HEAD")) {
       return paginaProducto(request, env, url, m[1]);
     }
-    return env.ASSETS.fetch(request);
+
+    const respuesta = await env.ASSETS.fetch(request);
+    if (esRutaDeLaTienda(url.pathname)) return respuesta;
+
+    /* LAS DIRECCIONES QUE NO EXISTEN
+       ==============================
+       Hasta ahora cualquier cosa inventada devolvia 200 con la
+       portada, porque el servidor de archivos esta configurado como
+       aplicacion de una sola pagina: lo que no encuentra, lo contesta
+       con el index. Es lo que hace que ande el ruteo del navegador, y
+       tambien lo que hacia que /loquesea fuera una pagina valida.
+
+       No se puede apagar sin romper el ruteo, asi que se arregla
+       despues: si la direccion no es ninguna de las de la tienda y lo
+       que volvio es justamente ese index de respaldo, sale con 404.
+
+       Por que mirar el tipo de contenido y no solo la direccion: hay
+       montones de direcciones legitimas que no son paginas --
+       /robots.txt, /sitemap.xml, /assets/loquesea.js, las fotos--. Si
+       existen, el servidor las devuelve con su tipo propio y pasan de
+       largo. Solo cae en el 404 lo que no existe. */
+    const tipo = respuesta.headers.get("content-type") || "";
+    if (respuesta.status === 200 && tipo.includes("text/html")) {
+      return new Response(respuesta.body, {
+        status: 404,
+        headers: new Headers(respuesta.headers),
+      });
+    }
+    return respuesta;
   },
 
   async scheduled(event, env, ctx) {

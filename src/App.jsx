@@ -16,6 +16,7 @@ import { AuthProvider } from './context/AuthContext';
 import { FavoritosProvider } from './context/FavoritosContext';
 import { CatalogoProvider } from './context/CatalogoContext';
 import { idProductoDeRuta } from './utils/rutas';
+import { esRutaDeLaTienda } from './utils/rutas-publicas';
 
 // El panel de administracion y la pantalla de contraseña nueva se bajan
 // recien cuando hacen falta. Son pantallas que usa una sola persona, y
@@ -23,6 +24,8 @@ import { idProductoDeRuta } from './utils/rutas';
 // se descargaban el panel sin abrirlo nunca.
 const Admin = lazy(() => import('./components/Admin/Admin'));
 const Reset = lazy(() => import('./components/Reset/Reset'));
+// Lo mismo: nadie que entre bien a la tienda se lo baja.
+const NoExiste = lazy(() => import('./components/NoExiste/NoExiste'));
 const HechaPor = lazy(() => import('./components/HechaPor/HechaPor'));
 
 // Lo que se ve el segundo que tarda en llegar ese pedazo.
@@ -48,6 +51,18 @@ const Cargando = () => (
 //                    hash, para que el link compartido tenga su vista previa)
 //   /hecha-por    -> quien hizo esta tienda y con que
 function leerRuta() {
+  /* Primero que nada: si la direccion no es ninguna de las que la
+     tienda tiene de verdad, no hay nada que mirar. El servidor ya
+     contesto 404 (ver worker/index.js); esto es lo que se muestra.
+
+     Va antes que los hashes a proposito. Si fuera despues,
+     /loquesea#admin abriria el panel de administracion colgado de una
+     direccion inventada: no es un agujero de seguridad --el panel
+     pide la sesion igual-- pero no hay motivo para que exista. */
+  if (!esRutaDeLaTienda(window.location.pathname, import.meta.env.BASE_URL)) {
+    return { vista: 'noExiste' };
+  }
+
   const hash = window.location.hash;
   if (hash === '#admin') return { vista: 'admin' };
   // Sin barra final y sin depender del base, para que ande igual en
@@ -101,6 +116,13 @@ function App() {
       window.removeEventListener('popstate', alNavegar);
     };
   }, []);
+
+  if (ruta.vista === 'noExiste')
+    return (
+      <Suspense fallback={<Cargando />}>
+        <NoExiste />
+      </Suspense>
+    );
 
   // El cartel de mantenimiento se muestra solo si la API no responde
   if (ruta.vista === 'admin')
