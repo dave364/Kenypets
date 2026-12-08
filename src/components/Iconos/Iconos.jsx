@@ -98,6 +98,34 @@ export const Gato = (p) => (
   </Svg>
 );
 
+// Perro: lo que lo separa del gato de arriba son las orejas. El gato
+// las tiene en punta hacia arriba; este las tiene caidas a los costados
+// de la cara. A este tamaño --17px en un chip-- la silueta de la oreja
+// es lo unico que se llega a leer, asi que es ahi donde tiene que estar
+// la diferencia y no en el hocico.
+export const Perro = (p) => (
+  <Svg {...p}>
+    <path d="M7.4 6.6C6 5.7 4.1 6.4 3.9 8.1c-.2 2 .4 3.9 1.7 5.3" />
+    <path d="M16.6 6.6c1.4-.9 3.3-.2 3.5 1.5.2 2-.4 3.9-1.7 5.3" />
+    <path d="M12 5.2c3 0 5.4 2.4 5.4 5.4v1.9c0 3-2.4 5.4-5.4 5.4s-5.4-2.4-5.4-5.4v-1.9c0-3 2.4-5.4 5.4-5.4z" />
+    <path d="M10.1 11h.01M13.9 11h.01" strokeWidth="2.5" />
+    <ellipse cx="12" cy="13.9" rx="1.2" ry=".9" fill="currentColor" stroke="none" />
+    <path d="M10.4 15.9c1 .8 2.2.8 3.2 0" />
+  </Svg>
+);
+
+// Plato con bocados: alimento. Un plato y no una bolsa porque la bolsa
+// se parece demasiado a la del carrito, que ya vive en la barra de
+// arriba y significa otra cosa.
+export const Plato = (p) => (
+  <Svg {...p}>
+    <path d="M3.4 12.8h17.2c0 4.1-3.9 7-8.6 7s-8.6-2.9-8.6-7z" />
+    <circle cx="8.8" cy="8.9" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="13.1" cy="6.6" r="1.6" fill="currentColor" stroke="none" />
+    <circle cx="16.2" cy="9.6" r="1.6" fill="currentColor" stroke="none" />
+  </Svg>
+);
+
 // Huesito: snacks
 export const Hueso = (p) => (
   <Svg {...p}>
@@ -197,8 +225,13 @@ export const iconoDeCategoria = (categoria, props = {}) => {
     Favoritos: Corazon,
     "Higiene y Cuidado": Botella,
     Ropa: Remera,
-    Gatos: Gato,
     Snacks: Hueso,
+    Alimento: Plato,
+    // "Gatos" y "Perros" ya no son categorias: son el filtro de para
+    // que animal es, que vive en su propia fila. Siguen aca porque los
+    // chips de ese filtro piden el icono por el mismo camino.
+    Gatos: Gato,
+    Perros: Perro,
   };
   const Icono = mapa[categoria];
   return Icono ? <Icono {...props} /> : null;

@@ -120,7 +120,39 @@
 
 /* --- CATEGORIAS --- */
 .products__categorias {
+  /* Antes cerraba la zona de filtros con 2.5rem. Ahora abajo viene la
+     fila de "Para", asi que separa menos: las dos filas son un solo
+     bloque de filtros y tienen que leerse juntas. */
+  margin-bottom: 0.9rem;
+}
+
+/* --- PARA QUE ANIMAL --- */
+/* Mas chica que la fila de categorias y con la palabra "Para" adelante.
+   Las dos cosas dicen lo mismo sin explicarlo: esto es un filtro de
+   segundo orden, no otra lista de categorias. Si fueran iguales, serian
+   nueve chips sueltos y nadie entenderia por que estan en dos renglones. */
+.products__animales {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
   margin-bottom: 2.5rem;
+
+  .products__filter-btn {
+    padding: 0.4rem 1rem 0.4rem 0.85rem;
+    font-size: 0.85rem;
+    border-width: 1.5px;
+  }
+}
+
+.products__animales-titulo {
+  font-family: sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--brand-secondary);
+  margin-right: 0.15rem;
 }
 
 /* El boton del desplegable solo existe en el celular: de 601px para
@@ -176,6 +208,24 @@
     border-color: var(--color-purple);
     box-shadow: 0 4px 14px rgba(82, 43, 91, 0.35);
     transform: translateY(-2px);
+  }
+
+  /* Sin nada detras con los filtros puestos. Se apaga en vez de
+     desaparecer: si se fuera, la fila se acortaria y los demas chips
+     saltarian de lugar justo cuando el dedo va en camino.
+
+     Queda legible a proposito --no es invisible, es apagado-- porque
+     sigue diciendo algo util: que esa categoria existe y que ahi no
+     hay nada para el animal que elegiste. */
+  &:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    border-style: dashed;
+
+    @include puntero-fino {
+      &:hover { background: transparent; color: var(--color-purple);
+                border-color: var(--color-purple); transform: none; }
+    }
   }
 }
 

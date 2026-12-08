@@ -85,6 +85,14 @@ const Products = () => {
   // vista y este estado no cambia nada.
   const [categoriasAbiertas, setCategoriasAbiertas] = useState(false);
   const [busqueda, setBusqueda] = useState(vistaGuardada.busqueda || "");
+  // "todos", "perro" o "gato". Es un filtro aparte del de categoria y no
+  // una categoria mas: son dos preguntas distintas --que es y para quien
+  // es-- y mezclarlas fue justamente el problema que esto viene a
+  // arreglar. Antes habia una categoria "Gatos" que convivia con
+  // Alimento, Juguetes y Ropa, y el que entraba ahi buscando cosas de su
+  // gato no encontraba ni la comida ni los juguetes de gato, que estaban
+  // en las otras.
+  const [animal, setAnimal] = useState(vistaGuardada.animal || "todos");
   const [pagina, setPagina] = useState(vistaGuardada.pagina || 1);
   const gridRef = useRef(null);
   const [porPagina, setPorPagina] = useState(OBJETIVO_POR_PAGINA);
@@ -128,25 +136,64 @@ const Products = () => {
     ...(cantidad > 0 ? ["Favoritos"] : []),
   ];
 
-  const porCategoria =
-    activeFilter === "Todos"
-      ? productos
-      : activeFilter === "Favoritos"
-      ? productos.filter((p) => esFavorito(p.id))
-      : productos.filter((p) => p.categoria === activeFilter);
+  /* LOS TRES FILTROS
+     ================
+     Categoria, animal y busqueda. Cada uno es una condicion suelta, y
+     lo que se muestra es lo que cumple las tres.
+
+     Estan escritos como tres funciones y no encadenados uno atras del
+     otro porque despues hay que poder preguntar "¿que habria si
+     cambiara SOLO este?", que es lo que decide que chips tienen algo
+     detras. Encadenados eso no se puede preguntar sin repetir la
+     logica. */
 
   // Busca cada palabra en nombre, categoria, badge y descripcion, sin
   // importar acentos ni mayusculas ("pelota alimento" encuentra
   // "Pelota Porta Alimentos").
   const palabras = sinAcentos(busqueda).split(/\s+/).filter(Boolean);
-  const filtrados = palabras.length
-    ? porCategoria.filter((p) => {
-        const texto = sinAcentos(
-          [p.nombre, p.categoria, p.badge, p.descripcion].filter(Boolean).join(" ")
-        );
-        return palabras.every((w) => texto.includes(w));
-      })
-    : porCategoria;
+  const coincideTexto = (p) => {
+    if (!palabras.length) return true;
+    const texto = sinAcentos(
+      [p.nombre, p.categoria, p.badge, p.descripcion].filter(Boolean).join(" ")
+    );
+    return palabras.every((w) => texto.includes(w));
+  };
+
+  const coincideCategoria = (p, cat) =>
+    cat === "Todos" ? true : cat === "Favoritos" ? esFavorito(p.id) : p.categoria === cat;
+
+  // Un producto sin el campo cuenta como "ambos". Pasa en dos momentos
+  // reales: mientras la API vieja sigue arriba y este codigo ya esta
+  // publicado, y con cualquier producto que se haya creado antes de que
+  // existiera la columna. En los dos casos aparecer de mas es mejor que
+  // desaparecer de los dos filtros sin que nadie se entere.
+  const animalDe = (p) => p.animal || "ambos";
+
+  // "ambos" entra siempre: una manta polar o un comedero de acero
+  // sirven para los dos, y esconderlos de una de las dos busquedas
+  // seria peor que mostrarlos de mas.
+  const coincideAnimal = (p, a) => a === "todos" || animalDe(p) === a || animalDe(p) === "ambos";
+
+  const filtrados = productos.filter(
+    (p) => coincideTexto(p) && coincideCategoria(p, activeFilter) && coincideAnimal(p, animal)
+  );
+
+  /* QUE CHIPS TIENEN ALGO DETRAS
+     ============================
+     Cada chip se mide contra todos los filtros MENOS el suyo. El chip
+     de "Ropa" pregunta cuanta ropa hay para el animal elegido y con la
+     busqueda puesta; el de "Gato" pregunta cuantos gatos hay en la
+     categoria elegida. Medir cada chip contra su propio filtro daria
+     siempre lo que ya esta en pantalla y no serviria de nada.
+
+     Los que quedan vacios se apagan en vez de desaparecer: si se
+     fueran, la fila se acortaria y los demas chips saltarian de lugar
+     justo cuando el dedo va en camino. */
+  const hayEnCategoria = (cat) =>
+    productos.some((p) => coincideTexto(p) && coincideCategoria(p, cat) && coincideAnimal(p, animal));
+
+  const hayEnAnimal = (a) =>
+    productos.some((p) => coincideTexto(p) && coincideCategoria(p, activeFilter) && coincideAnimal(p, a));
 
   // Paginación: si cambia el filtro o la búsqueda, la página se ajusta sola
   // (nunca queda en una página que ya no existe).
@@ -183,12 +230,12 @@ const Products = () => {
     try {
       sessionStorage.setItem(
         CLAVE_VISTA,
-        JSON.stringify({ filtro: activeFilter, busqueda, pagina: paginaActual })
+        JSON.stringify({ filtro: activeFilter, animal, busqueda, pagina: paginaActual })
       );
     } catch {
       // Sin sessionStorage (modo privado): simplemente no se recuerda
     }
-  }, [activeFilter, busqueda, paginaActual]);
+  }, [activeFilter, animal, busqueda, paginaActual]);
 
   const irAPagina = (n) => {
     setPagina(n);
@@ -202,6 +249,13 @@ const Products = () => {
     // En el celular las categorias viven dentro de un desplegable: al
     // elegir una se cierra solo, como cualquier menu.
     setCategoriasAbiertas(false);
+  };
+
+  const cambiarAnimal = (a) => {
+    // Tocar el chip que ya esta puesto lo apaga: es el camino de vuelta
+    // mas corto y no hace falta un boton de "quitar filtro".
+    setAnimal((actual) => (actual === a ? "todos" : a));
+    setPagina(1);
   };
 
   const cambiarBusqueda = (texto) => {
@@ -314,17 +368,55 @@ const Products = () => {
               id="lista-categorias"
               data-abierto={categoriasAbiertas ? "" : undefined}
             >
-              {categorias.map((cat) => (
-                <button
-                  key={cat}
-                  className={`products__filter-btn ${activeFilter === cat ? "active" : ""}`}
-                  onClick={() => cambiarFiltro(cat)}
-                >
-                  {iconoCategoria(cat)}
-                  {cat}
-                </button>
-              ))}
+              {categorias.map((cat) => {
+                const vacia = !hayEnCategoria(cat);
+                return (
+                  <button
+                    key={cat}
+                    className={`products__filter-btn ${activeFilter === cat ? "active" : ""}`}
+                    onClick={() => cambiarFiltro(cat)}
+                    disabled={vacia && activeFilter !== cat}
+                    title={vacia ? `No hay nada en ${cat} con los filtros puestos` : undefined}
+                  >
+                    {iconoCategoria(cat)}
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
+          </div>
+
+          {/* PARA QUIÉN
+              Segunda fila de filtros, aparte de la de categorias, porque
+              es otra pregunta: la de arriba es "que estas buscando" y
+              esta es "para quien". Se cruzan.
+
+              No son chips de "Perro" y "Gato" sueltos sino un par que se
+              apaga solo: tocar el que ya esta puesto lo saca. Con dos
+              opciones eso alcanza y evita tener que sumar un tercer chip
+              de "los dos" que no agrega nada. */}
+          <div className="products__animales" role="group" aria-label="Para qué animal">
+            <span className="products__animales-titulo">Para</span>
+            {[
+              ["perro", "Perros"],
+              ["gato", "Gatos"],
+            ].map(([valor, texto]) => {
+              const vacio = !hayEnAnimal(valor);
+              return (
+                <button
+                  key={valor}
+                  type="button"
+                  className={`products__filter-btn ${animal === valor ? "active" : ""}`}
+                  aria-pressed={animal === valor}
+                  onClick={() => cambiarAnimal(valor)}
+                  disabled={vacio && animal !== valor}
+                  title={vacio ? `No hay nada para ${texto.toLowerCase()} con los filtros puestos` : undefined}
+                >
+                  {iconoCategoria(valor === "gato" ? "Gatos" : "Perros")}
+                  {texto}
+                </button>
+              );
+            })}
           </div>
 
           {filtrados.length === 0 && (

@@ -18,6 +18,9 @@ const PRODUCTO_VACIO = {
   badge: "",
   stock: 0,
   activo: true,
+  // "ambos" por defecto para que un producto nuevo al que se le olvide
+  // marcar el animal aparezca en los dos filtros en vez de caerse de uno.
+  animal: "ambos",
 };
 
 const plata = (n) => `$${Number(n).toLocaleString("es-AR")}`;
@@ -33,6 +36,7 @@ const CAMPOS = {
   imagenes: "Fotos",
   badge: "Badge",
   activo: "Visible en la tienda",
+  animal: "Para que animal es",
 };
 
 // Si la API dice "Datos invalidos", agrega que campos revisar.
@@ -613,6 +617,24 @@ const ModalProducto = ({
             placeholderNueva="Ej: Oferta"
           />
         </div>
+
+        {/* Para que animal es.
+            Va arriba de la descripcion y no escondido al final porque
+            decide en que filtro aparece el producto: si queda mal, el
+            producto existe pero el cliente no lo encuentra.
+
+            Tres opciones y no una casilla de "es de gato": hay cosas
+            que sirven para los dos --una manta, un comedero de acero,
+            una chapita-- y obligar a elegir una sola las sacaba de la
+            mitad de las busquedas. */}
+        <label>
+          Para qué animal es
+          <select value={datos.animal || "ambos"} onChange={set("animal")}>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="ambos">Los dos</option>
+          </select>
+        </label>
 
         <label>
           Descripcion
