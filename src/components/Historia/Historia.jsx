@@ -44,7 +44,7 @@ const GENTE = [
     alt: "Yose, que saca las fotos de los productos de Kenypets",
     nombre: "Yose",
     linea:
-      "Saca las fotos de los productos, uno por uno. Por eso lo que ves en el catálogo es lo que te llega y no la foto del proveedor.",
+      "Saca las fotos de las camas, la ropa y los juguetes, uno por uno. Por eso lo que ves en el catálogo es lo que te llega y no la foto del proveedor.",
   },
   {
     foto: "historia/keny.jpg",

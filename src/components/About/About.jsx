@@ -20,7 +20,12 @@ const values = [
     // Antes decia "sobre la misma mesa y con sus flores secas". No es
     // cierto: cada foto es distinta y no todas tienen la mesa. Lo que
     // queda es el hecho de verdad, que ademas es el que diferencia.
-    desc: "Cada producto lo fotografía Yose, uno por uno, acá en la casa. No usamos las imágenes del catálogo del proveedor: lo que ves es lo que te llega.",
+    //
+    // Y despues "cada producto", que dejo de ser cierto cuando entro
+    // el alimento: una bolsa cerrada es igual en todos lados y la foto
+    // la pone la marca. Aca hay lugar para decirlo completo, con la
+    // excepcion y el motivo, en vez de esquivarlo.
+    desc: "Las camas, la ropa, los juguetes y los accesorios los fotografía Yose, uno por uno, acá en la casa: lo que ves es lo que te llega. El alimento lleva la imagen de la marca, porque una bolsa cerrada es igual en todos lados.",
   },
   {
     title: "Te lo mandamos",

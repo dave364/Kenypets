@@ -469,11 +469,19 @@ const Hero = () => {
               Afuera queda "te lo reservamos 3 dias": es una funcion que
               existe en el codigo, pero todavia no la uso ningun cliente,
               y una promesa de servicio no se publica antes de poder
-              cumplirla. Los envios y el cambio si son politicas. */}
+              cumplirla. Los envios y el cambio si son politicas.
+
+              Segundo recorte, al entrar el alimento: antes decia "las
+              fotos las saca Yose, producto por producto". Con una
+              bolsa de Royal Canin eso no se puede sostener --es la
+              misma bolsa en todos lados y la foto la pone la marca--,
+              y una promesa que se rompe en media pagina no sirve de
+              nada. Ahora nombra lo que de verdad fotografia, que es
+              donde la promesa vale: cada cama y cada juguete es
+              distinto del siguiente. */}
           <p>
-            Las fotos las saca Yose, producto por producto: lo que ves es
-            lo que te llega, no la foto del catálogo del proveedor. Envíos
-            a toda la Argentina.
+            Las camas, la ropa y los juguetes los fotografía Yose, uno por
+            uno: lo que ves es lo que te llega. Envíos a toda la Argentina.
           </p>
 
           <div className="portada__botones">
