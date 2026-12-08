@@ -86,7 +86,18 @@ const About = () => (
     </div>
 
     {/* CONTACTO */}
+    {/* A 1440 este bloque era una columna sola pegada a la izquierda y
+        la mitad derecha quedaba violeta pelado. Ahora son dos columnas.
+
+        Lo de la derecha no es relleno: es como se cierra un pedido de
+        verdad, que hasta ahora vivia escondido adentro del carrito y
+        solo lo leia quien ya habia comprado. Es justo lo que alguien
+        necesita saber en el momento de escribir, y los tres pasos
+        estan copiados de lo que el carrito dice de verdad al
+        confirmar. Si cambia el carrito, cambia esto. */}
     <div className="about__contacto" id="contact">
+      <div className="about__contacto-grid">
+      <div className="about__contacto-texto">
       <h2>Estamos a un mensaje</h2>
       <p>
         Escribinos para consultar stock, coordinar un pedido o pedir una
@@ -118,6 +129,26 @@ const About = () => (
           </svg>
           Seguinos en Instagram
         </a>
+      </div>
+      </div>
+
+      <aside className="about__ficha">
+        <h3>Cómo se cierra un pedido</h3>
+        <ol>
+          <li>
+            <strong>Lo armás en la tienda.</strong> Elegís, confirmás y te
+            queda un número de pedido.
+          </li>
+          <li>
+            <strong>Te escribimos.</strong> Por WhatsApp coordinamos el pago
+            y la entrega.
+          </li>
+          <li>
+            <strong>Tenés 3 días.</strong> Si en ese plazo no se coordina, el
+            pedido se cancela solo y los productos vuelven a la tienda.
+          </li>
+        </ol>
+      </aside>
       </div>
     </div>
     </div>

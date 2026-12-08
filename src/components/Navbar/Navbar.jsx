@@ -20,6 +20,26 @@ const pedirCategoria = (nombre) => {
   window.dispatchEvent(new CustomEvent(EVENTO_CATEGORIA, { detail: nombre }));
 };
 
+/* CUANTAS COLUMNAS LLEVA EL PANEL
+   ===============================
+   Antes la grilla era auto-fit y el navegador metia las que entraran:
+   con seis categorias entraban cuatro y quedaba 4+2, una fila llena y
+   una fila coja al lado de un hueco.
+
+   Esto elige entre tres y cuatro columnas la que deja la ultima fila
+   mas llena. Con seis da 3+3, con ocho da 4+4, con siete da 4+3. El
+   dia que entre o salga una categoria se reacomoda solo, que es por
+   lo que esto es una cuenta y no un numero escrito a mano.
+
+   La cuenta: una ultima fila completa vale el total de columnas, una
+   incompleta vale lo que tenga. Gana el valor mas alto, y si empatan
+   gana cuatro, que hace el panel mas bajo. */
+export const columnas = (cantidad) => {
+  if (cantidad <= 4) return Math.max(cantidad, 1);
+  const lleno = (c) => (cantidad % c === 0 ? c : cantidad % c);
+  return lleno(3) > lleno(4) ? 3 : 4;
+};
+
 /* LAS HUELLITAS DE LA BARRA
    =========================
    Tres huellas que aparecen una atras de otra debajo de la palabra,
@@ -225,7 +245,10 @@ const Navbar = () => {
 
           {menuProductos && categorias.length > 0 && (
             <div className="navbar__menu" id="menu-categorias">
-              <div className="navbar__menu-grilla">
+              <div
+                className="navbar__menu-grilla"
+                style={{ "--columnas": columnas(categorias.length) }}
+              >
                 {categorias.map((c) => (
                   <a
                     key={c.nombre}

@@ -303,7 +303,7 @@
    asi que el espacio a los costados es minimo.
    Los accesos a la cuenta se mudan al menu lateral.
    ============================================= */
-@media (max-width: 1200px) {
+@include barra-chica {
   .navbar__cuenta { display: none; }
 
   .navbar__sidebar-content .navbar__sesion {

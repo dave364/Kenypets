@@ -76,7 +76,7 @@
 
 /* El menu compacto ahora es el de siempre (ver .navbar__links), asi que
    ya no hace falta un breakpoint aparte para notebooks.
-   Por debajo de 1200px pasa al menu hamburguesa. */
+   El corte hacia la hamburguesa es el mixin barra-chica. */
 
 /* Hamburguesa */
 .navbar__toggle {
@@ -103,7 +103,7 @@
 /* ============================= */
 /* MOBILE NAVBAR */
 /* ============================= */
-@media (max-width: 1200px) {
+@include barra-chica {
 
 /* Cuando el menú está abierto */
 .navbar--menu-open {
@@ -367,12 +367,25 @@
 }
 
 .navbar__menu-grilla {
+  /* El numero lo calcula el componente segun cuantas categorias haya
+     --ver columnas() en Navbar.jsx--. Esta de respaldo por si el
+     estilo llega antes que el dato. */
+  --columnas: 4;
+  --tarjeta: 190px;
+
   display: grid;
-  /* Una fila mientras entren; de cinco categorias en adelante baja a
-     dos filas sola, sin que haya que tocar nada. */
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));
   gap: 0.8rem;
-  max-width: 760px;
+
+  /* El ancho sale de las columnas y no al reves: asi la tarjeta mide
+     siempre mas o menos lo mismo, sean tres o cuatro, en vez de
+     estirarse para llenar un ancho fijo. El tope contra el viewport
+     es para que el panel no se salga de la pantalla en una notebook,
+     ahora que la barra de escritorio aparece desde 1024. */
+  width: min(
+    calc(var(--columnas) * var(--tarjeta) + (var(--columnas) - 1) * 0.8rem),
+    calc(100vw - 4rem)
+  );
 }
 
 .navbar__tarjeta {

@@ -427,9 +427,96 @@
 
 /* El contenido del contacto se alinea con el de la banda de arriba. */
 .about__contacto > * { max-width: var(--ancho-max); margin-inline: auto; }
+
+/* DOS COLUMNAS
+   ============
+   El texto y los botones a la izquierda, la ficha del pedido a la
+   derecha. 1.05 contra 0.95 y no mitad y mitad: la columna de texto
+   lleva el titulo grande y necesita un poco mas de aire.
+
+   align-items: start es lo que evita que la ficha se estire a lo alto
+   hasta igualar a la otra columna, que es lo que hace una grilla por
+   defecto y la dejaria con un hueco abajo. */
+.about__contacto-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3rem;
+  align-items: start;
+}
+
 /* El parrafo es mas angosto que el ancho maximo, asi que el margin
    automatico lo centraba y quedaba corrido del titulo. */
-.about__contacto > p { margin-left: 0; margin-right: auto; }
+.about__contacto-texto > p { margin-left: 0; margin-right: auto; }
+
+/* LA FICHA DEL PEDIDO
+   ===================
+   Apoyada sobre la banda con un crema casi transparente. No lleva
+   borde completo sino una linea al costado: dentro de una banda de un
+   solo color, una caja con marco entero se lee como un recuadro
+   pegado encima, y una linea al costado se lee como parte de la banda. */
+.about__ficha {
+  background: rgba(251, 228, 216, 0.07);
+  border-left: 3px solid var(--brand-secondary);
+  border-radius: 0 16px 16px 0;
+  padding: 1.75rem 1.9rem;
+
+  h3 {
+    font-family: var(--brand-font);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--color-light);
+    margin: 0 0 1.1rem;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: paso;
+    display: grid;
+    gap: 1rem;
+  }
+
+  li {
+    counter-increment: paso;
+    position: relative;
+    padding-left: 2.4rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: rgba(251, 228, 216, 0.82);
+
+    /* El numero va como pseudo-elemento y no como lista numerada
+       normal: asi se le puede dar el circulo y el tamano propios sin
+       pelear con el marcador del navegador. */
+    &::before {
+      content: counter(paso, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      font-family: var(--brand-font);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--brand-secondary);
+    }
+  }
+
+  strong {
+    display: block;
+    color: var(--color-light);
+    font-weight: 700;
+  }
+}
+
+/* Abajo de 900 la ficha no entra al lado sin que el texto quede en
+   columnas muy flacas: pasa debajo, que es donde sigue teniendo
+   sentido leerla --justo antes de los botones no, porque los botones
+   son la accion y van ultimos. */
+@media (max-width: 900px) {
+  .about__contacto-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
 /* La banda de "Como trabajamos" ya no cierra abajo: sigue el contacto. */
 .about__values { padding-bottom: 3.5rem; }
 
