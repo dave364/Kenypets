@@ -51,7 +51,19 @@ const numerosDePagina = (actual, total) => {
   const lista = [...set].filter((n) => n >= 1 && n <= total).sort((a, b) => a - b);
   const conHuecos = [];
   lista.forEach((n, i) => {
-    if (i > 0 && n - lista[i - 1] > 1) conHuecos.push(`hueco-${n}`);
+    const anterior = lista[i - 1];
+    if (i > 0 && n - anterior > 1) {
+      /* Un hueco de una sola pagina no se abrevia.
+         Con cuatro paginas, parado en la primera, la regla de arriba
+         da 1, 2 y 4, y entre el 2 y el 4 metia un "…" que escondia el
+         3. El "…" ocupa lo mismo que el numero que tapa, asi que no
+         ahorra ancho: solo saca un destino de un click.
+         Se vio recien ahora, cuando alimento paso de 20 a 38
+         productos y una categoria llego por primera vez a cuatro
+         paginas. */
+      if (n - anterior === 2) conHuecos.push(n - 1);
+      else conHuecos.push(`hueco-${n}`);
+    }
     conHuecos.push(n);
   });
   return conHuecos;
