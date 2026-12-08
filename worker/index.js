@@ -27,7 +27,13 @@ const resumen = (texto, max = 160) => {
 // Foto para la vista previa: las de Cloudinary se recortan al formato
 // apaisado 1200x630 que usan WhatsApp y Facebook para la tarjeta grande.
 function fotoParaCompartir(imagen, origen) {
-  if (!imagen) return { url: origen + "/og.jpg", ancho: 1200, alto: 630 };
+  // El archivo se llama og-kenobi.jpg. Antes aca decia "/og.jpg", que
+  // no existe: un producto sin foto compartido por WhatsApp quedaba sin
+  // vista previa. No se notaba porque el servidor contestaba el index
+  // con 200 en vez de 404, asi que no habia error en ningun lado: solo
+  // una imagen que nunca aparecia. Salto recien al empezar a contestar
+  // 404 de verdad.
+  if (!imagen) return { url: origen + "/og-kenobi.jpg", ancho: 1200, alto: 630 };
   if (/^https?:\/\//.test(imagen)) {
     if (imagen.includes("res.cloudinary.com") && imagen.includes("/upload/")) {
       return {
