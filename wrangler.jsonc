@@ -6,9 +6,32 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    // Los links de producto pasan primero por el worker, que les arma la
-    // vista previa (foto, nombre y precio). Todo lo demas sale directo.
-    "run_worker_first": ["/p/*"]
+
+    /* QUE PEDIDOS PASAN POR EL WORKER
+       ===============================
+       Antes decia solo ["/p/*"], para armarle la vista previa a los
+       links de producto. Todo lo demas salia directo del servidor de
+       archivos, y ahi estaba el problema de los 404: con
+       not_found_handling en "single-page-application", lo que no
+       encuentra un archivo lo contesta con el index y 200 SIN LLAMAR
+       al worker. O sea que el codigo que escribi para devolver 404 no
+       se ejecutaba nunca. Probado contra el sitio publicado: el HTML
+       nuevo ya estaba y /loquesea seguia dando 200.
+
+       Con "/*" el worker corre primero para todo y recien ahi le pide
+       el archivo al servidor, que es lo que le permite mirar la
+       respuesta y cambiarle el estado.
+
+       La excepcion "!/assets/*" es la carpeta de los js y css con
+       hash, que son la mayor parte de los pedidos de la pagina y
+       nunca cambian. Dejarlos afuera evita una invocacion del worker
+       por cada archivo en cada visita. El costo de esa excepcion:
+       /assets/algo-que-no-existe.js sigue contestando 200 con el
+       index. Nadie enlaza una direccion asi, y pagar latencia en cada
+       carga para arreglarlo no vale la pena.
+
+       Las negativas ganan sobre las positivas y el orden no importa. */
+    "run_worker_first": ["/*", "!/assets/*"]
   },
   // Cada 10 minutos despierta la API (ver worker/index.js)
   "triggers": {
