@@ -425,6 +425,29 @@
   font-size: 0.95rem;
   color: var(--color-purple);
   transition: color 180ms;
+
+  /* NO HEREDAR EL nowrap DE LA BARRA
+     ================================
+     Mas arriba hay un `.navbar__links a { white-space: nowrap }`, puesto
+     para que las palabras de la barra no se partan en dos renglones. Las
+     tarjetas del panel tambien son <a> y viven adentro de .navbar__links,
+     asi que les llegaba la misma regla.
+
+     Mientras las categorias se llamaban "Juguetes" y "Ropa" no se notaba.
+     Con "Comederos y bebederos" si: el nombre no podia partirse, estiraba
+     su propia columna a 199px contra los 190 de las demas, y terminaba
+     montado encima de la tarjeta de al lado.
+
+     Aca tampoco se veia, porque sin la fuente Sniglet --que no carga en
+     el entorno de prueba-- el texto entra en una linea. Hubo que medirlo
+     en el navegador de David para reproducirlo. */
+  white-space: normal;
+  line-height: 1.25;
+  /* Dos renglones reservados siempre. Sin esto, las tarjetas de nombre
+     largo empujan hacia abajo a las de su fila y las fotos de la fila
+     siguiente arrancan desparejas. */
+  min-height: 2.5em;
+  text-wrap: balance;
 }
 
 .navbar__menu-todo {
