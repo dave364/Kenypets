@@ -122,12 +122,91 @@ async function paginaProducto(request, env, url, id) {
   return new Response(respuesta.body, { status: 200, headers });
 }
 
+/* EL CATALOGO, GUARDADO EN EL BORDE
+   =================================
+   La tienda tardaba de 2 a 4 segundos en mostrar los productos. Medido
+   paso por paso, el tiempo no estaba donde parecia:
+
+   - La base contesta una consulta en 48ms y arma el catalogo entero en
+     142ms. No es la base.
+   - Comprimir bajo la respuesta de 59 KB a 12,5 KB y el tiempo no se
+     movio. No era el tamaño.
+   - /api/health, que devuelve 15 bytes y no toca nada, tardaba 1163ms
+     en una medicion y 254ms en la siguiente.
+
+   Esa ultima es la que explica todo: el servidor gratuito de Render es
+   erratico con cualquier pedido, haga lo que haga. No hay nada que
+   optimizar del lado de la API porque la API ya hace su trabajo en
+   150ms.
+
+   Entonces se saca a Render del camino. Esto guarda la respuesta del
+   catalogo en el borde de Cloudflare, al lado del visitante. El primero
+   que entra paga la espera; los demas reciben el catalogo del servidor
+   mas cercano, sin cruzar el continente ni despertar nada.
+
+   El precio: un producto recien cargado tarda hasta un minuto en
+   aparecer. Para una tienda donde la mercaderia se carga de a ratos y
+   se mira todo el dia, es un cambio mas que conveniente.
+
+   Solo se guarda el listado publico, que es el mismo para todos. Nada
+   que lleve sesion pasa por aca. */
+const SEGUNDOS_DE_CACHE = 60;
+
+async function catalogo(request, env, ctx, url) {
+  const cache = caches.default;
+  // La clave es la direccion sin nada mas: el listado publico es igual
+  // para todo el mundo, asi que una sola copia sirve a todos.
+  const clave = new Request(url.origin + "/api/productos", { method: "GET" });
+
+  const guardado = await cache.match(clave);
+  if (guardado) {
+    const h = new Headers(guardado.headers);
+    h.set("X-Cache", "borde");
+    return new Response(guardado.body, { status: guardado.status, headers: h });
+  }
+
+  let dePozo;
+  try {
+    dePozo = await fetch(api(env) + "/api/productos", {
+      headers: { accept: "application/json", "accept-encoding": "gzip" },
+    });
+  } catch (err) {
+    // Render caido o inalcanzable. Sin este try el worker reventaba con
+    // un error propio y el visitante veia una pantalla de Cloudflare.
+    // Asi contesta un 503 que la tienda ya sabe manejar: muestra su
+    // "No pudimos cargar los productos" con el boton de reintentar.
+    return new Response(JSON.stringify({ error: "La tienda no responde en este momento." }), {
+      status: 503,
+      headers: { "content-type": "application/json", "cache-control": "no-store" },
+    });
+  }
+
+  // Si la API contesta mal, se devuelve tal cual y NO se guarda:
+  // cachear un error es convertir un problema de un minuto en uno de
+  // una hora.
+  if (!dePozo.ok) return dePozo;
+
+  const h = new Headers(dePozo.headers);
+  h.set("Cache-Control", `public, max-age=${SEGUNDOS_DE_CACHE}`);
+  h.set("X-Cache", "render");
+  const respuesta = new Response(dePozo.body, { status: 200, headers: h });
+
+  ctx.waitUntil(cache.put(clave, respuesta.clone()));
+  return respuesta;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const m = url.pathname.match(/^\/p\/(\d+)/);
     if (m && (request.method === "GET" || request.method === "HEAD")) {
       return paginaProducto(request, env, url, m[1]);
+    }
+
+    // El catalogo pasa por el borde. El resto de la API no: la pide el
+    // navegador directo a Render, porque lleva sesion y no se guarda.
+    if (url.pathname === "/api/productos" && request.method === "GET") {
+      return catalogo(request, env, ctx, url);
     }
 
     const respuesta = await env.ASSETS.fetch(request);

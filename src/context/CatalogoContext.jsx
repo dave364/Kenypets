@@ -30,9 +30,25 @@ export const CatalogoProvider = ({ children }) => {
     // flag evita actualizar el estado de algo que ya no existe.
     let vigente = true;
 
+    /* El catalogo se pide al propio dominio, no a Render.
+       Ahi lo atiende el worker de Cloudflare, que lo tiene guardado en
+       el borde: el visitante lo recibe del servidor mas cercano en vez
+       de cruzar medio continente y esperar a que un servidor gratuito
+       se digne a contestar. Medido antes: 2 a 4 segundos, y hasta
+       /api/health --15 bytes, sin base-- tardaba mas de un segundo.
+
+       El resto de la API sigue yendo directo a Render: lleva sesion,
+       no se puede guardar y no tiene sentido darle un rodeo.
+
+       En desarrollo, donde no hay worker, VITE_API_URL manda y el
+       pedido va directo como siempre. */
+    const DEL_CATALOGO = import.meta.env.VITE_API_URL
+      ? `${API_URL}/api/productos`
+      : "/api/productos";
+
     const traerProductos = async () => {
       try {
-        const res = await fetch(`${API_URL}/api/productos`);
+        const res = await fetch(DEL_CATALOGO);
         if (!res.ok) throw new Error(`El servidor respondio ${res.status}`);
         const data = await res.json();
         if (vigente) {
