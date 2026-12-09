@@ -55,6 +55,8 @@ const Marcas = () => {
               ) : (
                 <img
                   src={`/marcas/${m.id}`}
+                  /* Cada logo se equilibra a ojo: ver Marcas.scss */
+                  data-marca={m.id}
                   alt={i < MARCAS.length ? m.nombre : ""}
                   loading="lazy"
                   decoding="async"
