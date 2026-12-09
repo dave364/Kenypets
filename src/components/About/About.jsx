@@ -1,5 +1,8 @@
 import React from "react";
 import Historia from "../Historia/Historia";
+import stickerEnvios from "../../assets/stickers/keny-envios.webp";
+import stickerDias from "../../assets/stickers/keny-dias.webp";
+import stickerDescuento from "../../assets/stickers/keny-descuento.webp";
 import "./About.scss";
 
 /* Las cuatro cosas que esta tienda hace y se pueden comprobar.
@@ -49,16 +52,27 @@ const About = () => (
           {/* Los tres son politicas, no actividad. "70+ productos" salia
               de un numero que nadie verifico, y "te reservamos 3 dias"
               describe un servicio que todavia no uso nadie. */}
+          {/* Los stickers son decorativos: al lado de cada uno esta el
+              texto que dice lo mismo, asi que van con alt vacio para que
+              el lector de pantalla no lea dos veces la misma cosa.
+              El ancho y el alto van escritos en el tag para que la banda
+              no pegue un salto cuando terminan de bajar. */}
           <div className="about__stat-row">
             <div className="about__stat">
+              <img className="about__sticker about__sticker--avion" src={stickerEnvios}
+                   width="320" height="300" loading="lazy" decoding="async" alt="" />
               <span className="about__stat-num">Todo el país</span>
               <span className="about__stat-label">Hacemos envíos</span>
             </div>
             <div className="about__stat">
+              <img className="about__sticker" src={stickerDias}
+                   width="251" height="260" loading="lazy" decoding="async" alt="" />
               <span className="about__stat-num">10 días</span>
               <span className="about__stat-label">Para cambiar lo que no era</span>
             </div>
             <div className="about__stat">
+              <img className="about__sticker" src={stickerDescuento}
+                   width="189" height="260" loading="lazy" decoding="async" alt="" />
               <span className="about__stat-num">20%</span>
               <span className="about__stat-label">En tu primera compra</span>
             </div>
