@@ -1,6 +1,5 @@
 import React from "react";
 import Historia from "../Historia/Historia";
-import { KenyAvion, KenyCalendario, KenyMatematico } from "../Iconos/Keny";
 import "./About.scss";
 
 /* Las cuatro cosas que esta tienda hace y se pueden comprobar.
@@ -50,24 +49,16 @@ const About = () => (
           {/* Los tres son politicas, no actividad. "70+ productos" salia
               de un numero que nadie verifico, y "te reservamos 3 dias"
               describe un servicio que todavia no uso nadie. */}
-          {/* Los tres stickers de Keny.
-              La banda eran tres pares de texto sobre beige y nada mas.
-              Cada dibujo cuenta lo mismo que la linea que acompaña, asi
-              que si no cargara no se pierde ningun dato: por eso van
-              como adorno y el texto queda igual de completo. */}
           <div className="about__stat-row">
             <div className="about__stat">
-              <KenyAvion />
               <span className="about__stat-num">Todo el país</span>
               <span className="about__stat-label">Hacemos envíos</span>
             </div>
             <div className="about__stat">
-              <KenyCalendario />
               <span className="about__stat-num">10 días</span>
               <span className="about__stat-label">Para cambiar lo que no era</span>
             </div>
             <div className="about__stat">
-              <KenyMatematico />
               <span className="about__stat-num">20%</span>
               <span className="about__stat-label">En tu primera compra</span>
             </div>
