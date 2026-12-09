@@ -33,7 +33,13 @@ const values = [
   },
   {
     title: "Te lo mandamos",
-    desc: "Hacemos envíos a toda la Argentina. Llega en un par de días; cuánto tarda depende de la distancia.",
+    // Antes decia "a toda la Argentina" y "llega en un par de dias;
+    // cuanto tarda depende de la distancia". Los envios son dentro de
+    // CABA, asi que lo primero no era cierto y lo segundo dejo de
+    // tener sentido: adentro de la ciudad la distancia no cambia nada.
+    // En lugar de inventar un plazo, dice lo que de verdad pasa, que
+    // es lo mismo que cuenta la ficha de "Como se cierra un pedido".
+    desc: "Hacemos envíos en toda la Ciudad de Buenos Aires. La entrega la coordinamos por WhatsApp cuando confirmás el pedido.",
   },
   {
     title: "Si no era, lo cambiás",
@@ -62,14 +68,14 @@ const About = () => (
             <div className="about__stat">
               <img className="about__sticker about__sticker--avion" src={stickerEnvios}
                    width="320" height="300" loading="lazy" decoding="async" alt="" />
-              <span className="about__stat-num">Todo el país</span>
+              <span className="about__stat-num">Toda CABA</span>
               <span className="about__stat-label">Hacemos envíos</span>
             </div>
             <div className="about__stat">
               <img className="about__sticker" src={stickerDias}
                    width="251" height="260" loading="lazy" decoding="async" alt="" />
               <span className="about__stat-num">10 días</span>
-              <span className="about__stat-label">Para cambiar lo que no era</span>
+              <span className="about__stat-label">Para cambiarlo sin vueltas</span>
             </div>
             <div className="about__stat">
               <img className="about__sticker about__sticker--mate" src={stickerDescuento}

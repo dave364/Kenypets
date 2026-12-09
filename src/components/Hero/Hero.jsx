@@ -481,7 +481,7 @@ const Hero = () => {
               distinto del siguiente. */}
           <p>
             Las camas, la ropa y los juguetes los fotografía Yose, uno por
-            uno: lo que ves es lo que te llega. Envíos a toda la Argentina.
+            uno: lo que ves es lo que te llega. Envíos en toda CABA.
           </p>
 
           <div className="portada__botones">

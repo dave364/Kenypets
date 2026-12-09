@@ -107,7 +107,7 @@ const Footer = () => (
     {/* El nombre cierra el sitio como una firma; sigue llevando al inicio. */}
     <div className="footer__cierre">
       <p className="footer__lema">
-        Alimento, juguetes, ropa, higiene y snacks para perros y gatos. Envíos a toda la Argentina.
+        Alimento, juguetes, ropa, higiene y snacks para perros y gatos. Envíos en toda la Ciudad de Buenos Aires.
       </p>
       <a className="footer__firma" href={`${BASE}#home`} aria-label="Kenypets, volver al inicio">
         Kenypets
