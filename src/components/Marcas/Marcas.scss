@@ -1,0 +1,155 @@
+@use "../../styles/abstracts/mixins" as *;
+
+/* =============================================
+   LAS MARCAS DE ALIMENTO
+   =============================================
+
+   Una tira de logos que se mueve sola, entre la banda beige de los
+   numeros y la banda violeta de "Como trabajamos".
+
+   Va en ese lugar a proposito: en los petshops de verdad la tira de
+   marcas aparece abajo, despues del catalogo. El que llega hasta ahi
+   ya vio los productos, y la tira funciona como respaldo ("esto que
+   vendo es de marca"), no como entrada.
+
+   Los logos van en gris y toman color al pasar el mouse. No es un
+   efecto: son tres marcas con tres identidades que no conversan entre
+   si (rojo y negro, negro con dorado, un bloque fucsia macizo). En
+   color, la tira es el unico lugar de la pagina donde el diseño deja
+   de ser el nuestro. En gris entran en la paleta y el color queda como
+   premio de quien se detiene. */
+
+.marcas {
+  background: var(--color-light);
+  padding: 2.4rem 0 2.4rem;
+  /* El mismo margen negativo que usa .about__numeros: la banda tiene
+     que ocupar todo el ancho aunque .about tenga padding lateral. */
+  margin: 0 -2rem;
+  overflow: hidden;
+
+  @media (max-width: 480px) {
+    margin-inline: -1.25rem;
+    padding: 2rem 0;
+  }
+}
+
+.marcas__titulo {
+  font-family: sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--brand-secondary);
+  text-align: center;
+  margin: 0 0 1.3rem;
+}
+
+.marcas__ventana {
+  overflow: hidden;
+  /* Los logos aparecen y desaparecen desvanecidos en los bordes. Sin
+     esto, entran y salen cortados de golpe contra el filo de la
+     pantalla y se ve como un error de recorte. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marcas__tira {
+  display: flex;
+  /* max-content y no 100%: la tira tiene que medir lo que miden sus
+     tarjetas, porque el -50% de la animacion se calcula sobre ese
+     ancho. */
+  width: max-content;
+  margin: 0;
+  list-style: none;
+
+  /* Ni padding lateral ni gap, a proposito.
+     El -50% de la animacion tiene que caer EXACTO sobre un ciclo de
+     marcas, y ni el padding ni el gap acompañan: con gap hay 23 huecos
+     entre 24 tarjetas, no 24, y el padding suma un ancho que no es de
+     nadie. Con 170px de tarjeta y 24 de hueco daba 2340 contra 2328,
+     y esos 12px de diferencia eran un saltito en cada vuelta.
+     El hueco va en el margen de cada tarjeta (abajo): asi todas ocupan
+     lo mismo y media tira es un ciclo redondo. */
+  padding: 0;
+
+  /* Quien tiene el sistema configurado para no ver movimiento no la ve
+     moverse: la tira queda quieta y se lee igual. */
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marcas-desfile 42s linear infinite;
+  }
+}
+
+/* Al pasar el mouse tambien frena: si no, el logo que querias mirar se
+   te escapa. Solo donde hay mouse de verdad; en el celular el hover se
+   dispara al tocar y la tira quedaria frenada sin querer. */
+@media (hover: hover) and (pointer: fine) {
+  .marcas__ventana:hover .marcas__tira {
+    animation-play-state: paused;
+  }
+}
+
+/* translate y no transform: el repo usa la propiedad independiente en
+   el resto de las animaciones, asi dos efectos sobre el mismo elemento
+   no se pisan. El -50% es la mitad de la tira, que es exactamente un
+   ciclo completo de marcas. */
+@keyframes marcas-desfile {
+  from { translate: 0 0; }
+  to   { translate: -50% 0; }
+}
+
+.marcas__tarjeta {
+  flex: 0 0 auto;
+  width: 170px;
+  /* El hueco entre tarjetas. Va aca y no como gap de la tira: ver el
+     comentario de .marcas__tira. */
+  margin-right: 24px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  padding: 0 1.1rem;
+  background: #fff;
+  border: 1px solid rgba(82, 43, 91, 0.12);
+  border-radius: 16px;
+
+  img {
+    max-height: 42px;
+    max-width: 100%;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.62;
+    transition: filter 220ms var(--salida), opacity 220ms var(--salida);
+    -webkit-user-drag: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover img {
+      filter: none;
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    width: 142px;
+    margin-right: 16px;
+    height: 72px;
+
+    img { max-height: 34px; }
+  }
+}
+
+/* El reemplazo cuando el logo no carga: el nombre escrito con la
+   tipografia de la pagina. No es un error visible, es la otra version
+   del mismo banner. */
+.marcas__nombre {
+  font-family: var(--brand-font);
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: var(--color-purple);
+  text-align: center;
+
+  @media (max-width: 480px) {
+    font-size: 0.92rem;
+  }
+}
+

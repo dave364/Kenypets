@@ -1,5 +1,6 @@
 import React from "react";
 import Historia from "../Historia/Historia";
+import Marcas from "../Marcas/Marcas";
 import stickerEnvios from "../../assets/stickers/keny-envios.webp";
 import stickerDias from "../../assets/stickers/keny-dias.webp";
 import stickerDescuento from "../../assets/stickers/keny-descuento.webp";
@@ -78,6 +79,12 @@ const About = () => (
             </div>
           </div>
     </div>
+
+    {/* LAS MARCAS DE ALIMENTO
+        Entre la banda beige y la violeta. El motivo del lugar esta
+        explicado en Marcas.scss. */}
+    <Marcas />
+
     {/* LA BANDA VIOLETA
         "Como trabajamos" y "Estamos a un mensaje" son dos bloques
         distintos, pero los dos son violetas y estan pegados: a la

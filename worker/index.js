@@ -195,9 +195,68 @@ async function catalogo(request, env, ctx, url) {
   return respuesta;
 }
 
+/* LOS LOGOS DE LAS MARCAS DE ALIMENTO
+   ===================================
+   No estan en el repo. Cada marca publica el suyo en su propio
+   servidor, y este entorno no puede bajar archivos de ahi.
+
+   La alternativa facil era ponerlos directo en la pagina con la
+   direccion de ellos. No: eso es un pedido al servidor ajeno por cada
+   visita, y el dia que cambien la direccion la tira se rompe sin que
+   nadie se entere.
+
+   Asi, el worker los busca UNA vez, los guarda en el borde de
+   Cloudflare por un dia y los sirve desde nuestro dominio. Si manana
+   una marca mueve su archivo, se cambia una linea de esta tabla y
+   listo. Si no contesta, la pagina lo nota y pone el nombre escrito
+   en lugar del logo (ver Marcas.jsx). */
+const LOGOS = {
+  "royal-canin": "https://dl.royalcanin.com/8-12-4/logo--secondary.svg",
+  "pro-plan":
+    "https://live-purina-canada-h20.pantheonsite.io/sites/default/files/2024-02/2023-pro-plan-logo-no-flag-eng.png",
+  eukanuba: "https://www.eukanuba.com/sites/g/files/fnmzdf5906/files/logo_0.png",
+};
+
+const UN_DIA = 86400;
+
+async function logoDeMarca(request, env, ctx, url, nombre) {
+  const origen = LOGOS[nombre];
+  if (!origen) return new Response("Esa marca no esta en la lista", { status: 404 });
+
+  const cache = caches.default;
+  const clave = new Request(url.origin + "/marcas/" + nombre, { method: "GET" });
+
+  const guardado = await cache.match(clave);
+  if (guardado) return guardado;
+
+  let dePozo;
+  try {
+    dePozo = await fetch(origen, { headers: { accept: "image/*" } });
+  } catch (err) {
+    return new Response("No se pudo traer el logo", { status: 502 });
+  }
+  // Un error no se guarda: cachear un 404 ajeno es quedarse un dia sin
+  // logo por una caida de un minuto.
+  if (!dePozo.ok) return new Response("No se pudo traer el logo", { status: 502 });
+
+  const h = new Headers();
+  h.set("content-type", dePozo.headers.get("content-type") || "image/png");
+  h.set("cache-control", `public, max-age=${UN_DIA}`);
+  const respuesta = new Response(dePozo.body, { status: 200, headers: h });
+
+  ctx.waitUntil(cache.put(clave, respuesta.clone()));
+  return respuesta;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    const marca = url.pathname.match(/^\/marcas\/([a-z0-9-]+)$/);
+    if (marca && (request.method === "GET" || request.method === "HEAD")) {
+      return logoDeMarca(request, env, ctx, url, marca[1]);
+    }
+
     const m = url.pathname.match(/^\/p\/(\d+)/);
     if (m && (request.method === "GET" || request.method === "HEAD")) {
       return paginaProducto(request, env, url, m[1]);
