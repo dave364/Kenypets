@@ -234,6 +234,12 @@
   height: 134px;
 }
 
+/* Lo mismo con el de la calculadora: los simbolos de matematica le
+   agregan un poco de aire arriba y abajo del gato. */
+.about__sticker--mate {
+  height: 116px;
+}
+
 .about__stat-num {
   font-size: 1.7rem;
   font-family: var(--brand-font);
@@ -416,6 +422,10 @@
 
   .about__sticker--avion {
     height: 86px;
+  }
+
+  .about__sticker--mate {
+    height: 75px;
   }
 
   /* Una columna en el celular: en dos, el texto quedaba en renglones de 2-3 palabras */

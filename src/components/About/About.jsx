@@ -71,8 +71,8 @@ const About = () => (
               <span className="about__stat-label">Para cambiar lo que no era</span>
             </div>
             <div className="about__stat">
-              <img className="about__sticker" src={stickerDescuento}
-                   width="189" height="260" loading="lazy" decoding="async" alt="" />
+              <img className="about__sticker about__sticker--mate" src={stickerDescuento}
+                   width="286" height="270" loading="lazy" decoding="async" alt="" />
               <span className="about__stat-num">20%</span>
               <span className="about__stat-label">En tu primera compra</span>
             </div>
