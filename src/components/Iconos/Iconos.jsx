@@ -126,6 +126,46 @@ export const Plato = (p) => (
   </Svg>
 );
 
+// Collar con chapita: paseo y transporte.
+//
+// Dos intentos antes de este. El collar en arco con las hebillas a los
+// costados se cortaba a 17px y quedaba una V con un punto. El collar
+// cerrado visto de arriba, con la chapita colgando, terminaba pareciendo
+// una lupa.
+//
+// Este es el collar estirado, de costado, con la hebilla en el medio y
+// los agujeros: una forma larga y horizontal que a cualquier tamaño se
+// lee como un cinturon, que es exactamente lo que es un collar.
+export const Correa = (p) => (
+  <Svg {...p}>
+    <rect x="2.4" y="9.3" width="19.2" height="5.4" rx="2.7" />
+    <rect x="9.3" y="7.9" width="5.4" height="8.2" rx="1.3" />
+    <circle cx="18.3" cy="12" r="0.95" fill="currentColor" stroke="none" />
+    <circle cx="5.7" cy="12" r="0.95" fill="currentColor" stroke="none" />
+  </Svg>
+);
+
+// Cuchita: camas y mantas. El borde alto adelante es lo que la separa
+// de una cama de persona, que a este tamaño se verian iguales.
+export const Cama = (p) => (
+  <Svg {...p}>
+    <path d="M3.3 16.1c0-1.3 1.1-2.4 2.4-2.4h12.6c1.3 0 2.4 1.1 2.4 2.4v2.3c0 .8-.6 1.4-1.4 1.4H4.7c-.8 0-1.4-.6-1.4-1.4z" />
+    <path d="M5.9 13.7V9.4c0-1.3 1.1-2.4 2.4-2.4h7.4c1.3 0 2.4 1.1 2.4 2.4v4.3" />
+  </Svg>
+);
+
+// Dos platos, uno con bocados y otro con una gota: comederos y
+// bebederos. Son dos porque siempre van de a dos, y eso lo distingue
+// del plato suelto que usa Alimento.
+export const Comedero = (p) => (
+  <Svg {...p}>
+    <path d="M2.4 12.6h8.4c0 2.7-1.9 4.6-4.2 4.6s-4.2-1.9-4.2-4.6z" />
+    <path d="M13.2 12.6h8.4c0 2.7-1.9 4.6-4.2 4.6s-4.2-1.9-4.2-4.6z" />
+    <circle cx="6.6" cy="10" r="1.3" fill="currentColor" stroke="none" />
+    <path d="M17.4 10.4c0-1.2 1.5-2.1 1.5-3.4a1.5 1.5 0 0 0-3 0c0 1.3 1.5 2.2 1.5 3.4z" fill="currentColor" stroke="none" />
+  </Svg>
+);
+
 // Huesito: snacks
 export const Hueso = (p) => (
   <Svg {...p}>
@@ -220,13 +260,19 @@ export const Pin = (p) => (
 export const iconoDeCategoria = (categoria, props = {}) => {
   const mapa = {
     Todos: Huella,
-    Accesorios: Mono,
     Juguetes: Pelota,
     Favoritos: Corazon,
     "Higiene y Cuidado": Botella,
     Ropa: Remera,
     Snacks: Hueso,
     Alimento: Plato,
+    "Paseo y transporte": Correa,
+    "Camas y mantas": Cama,
+    "Comederos y bebederos": Comedero,
+    // "Accesorios" ya no existe como categoria --se abrio en las tres
+    // de arriba, en Juguetes, Ropa e Higiene-- pero el icono se queda
+    // por si alguna vez vuelve a aparecer en la base.
+    Accesorios: Mono,
     // "Gatos" y "Perros" ya no son categorias: son el filtro de para
     // que animal es, que vive en su propia fila. Siguen aca porque los
     // chips de ese filtro piden el icono por el mismo camino.
