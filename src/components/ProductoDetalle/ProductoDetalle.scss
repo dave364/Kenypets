@@ -115,6 +115,11 @@
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
+  /* Al llegar a la ultima miniatura el gesto se corta aca. Sin esto se
+     contagia a la pagina: en el celular, seguir arrastrando para el
+     costado dispara el "volver atras" del navegador y la persona se va
+     del producto sin querer. */
+  overscroll-behavior-x: contain;
   padding-bottom: 0.25rem;
   scrollbar-width: thin;
 }

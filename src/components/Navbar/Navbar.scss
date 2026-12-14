@@ -3,8 +3,26 @@
 /* ============================= */
 /* NAVBAR VARIABLES */
 /* ============================= */
+/* LA MUESCA DEL TELEFONO
+   ======================
+   El index.html pide viewport-fit=cover, o sea que la pagina llega hasta
+   el borde fisico de la pantalla. Eso es lo que queremos para los fondos,
+   pero significa que arriba puede haber una franja ocupada por la barra
+   de estado o la muesca, y que la barra, al estar fija en top:0, se mete
+   abajo de ella.
+
+   --barra-alto es lo que mide la barra en si, lo que necesita el
+   contenido para respirar.
+   --navbar-height es lo que ocupa en pantalla: la barra mas la franja.
+
+   La division importa porque --navbar-height no lo usa solo el navbar:
+   lo leen el hero para calcular su alto, el detalle de producto para su
+   padding y su columna pegajosa, y HechaPor. Al meter la franja aca
+   adentro, las cuatro secciones empiezan abajo de la muesca sin tocar
+   ninguna de ellas. */
 :root {
-  --navbar-height: 110px;
+  --barra-alto: 110px;
+  --navbar-height: calc(var(--barra-alto) + env(safe-area-inset-top, 0px));
 }
 
 /* ============================= */
@@ -17,20 +35,37 @@
   /* El fondo claro ocupa toda la pantalla, pero el menu queda alineado
      con el resto del contenido en monitores grandes. */
   padding-block: 1rem;
-  padding-inline: max(2rem, calc((100% - var(--ancho-max)) / 2));
+  /* Los env() laterales son por el telefono acostado: ahi la muesca pasa
+     a estar a un costado y se come 44 o 59px de ancho. Con 2rem fijos, el
+     boton de la cuenta queda abajo de ella. */
+  padding-left: max(2rem, calc((100% - var(--ancho-max)) / 2), env(safe-area-inset-left, 0px));
+  padding-right: max(2rem, calc((100% - var(--ancho-max)) / 2), env(safe-area-inset-right, 0px));
   background-color: var(--color-light);
 
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
+  /* Alto total (barra + franja de la muesca), y la franja se descuenta
+     con padding: el contenido queda con sus --barra-alto justos. */
   height: var(--navbar-height);
+  padding-top: calc(1rem + env(safe-area-inset-top, 0px));
   z-index: 1000;
 }
 
-/* Cuando el navbar se achica al hacer scroll */
+/* Cuando el navbar se achica al hacer scroll.
+
+   OJO con esto: hay que repetir el calc, no alcanza con cambiar
+   --barra-alto. Una variable CSS se resuelve donde se DECLARA, no donde
+   se usa: como --navbar-height se declara arriba en :root, su
+   var(--barra-alto) ya quedo reemplazado por los 110px de :root antes de
+   heredarse hacia abajo. Pisar --barra-alto aca llega tarde.
+
+   Sin esta linea la barra se queda en 110px al hacer scroll y no se
+   achica nunca. Compila igual y no avisa. */
 .navbar--scrolled {
-  --navbar-height: 80px;
+  --barra-alto: 80px;
+  --navbar-height: calc(var(--barra-alto) + env(safe-area-inset-top, 0px));
 }
 
 .navbar__logo {
@@ -121,7 +156,13 @@
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    padding: 18px 20px;
+    /* Mismo criterio que en escritorio, con los 18/20px de aca. Los 20px
+       de los costados son menos que la muesca acostada (44-59px), asi que
+       sin los env() la hamburguesa es lo primero que queda tapado. */
+    padding-top: calc(18px + env(safe-area-inset-top, 0px));
+    padding-bottom: 18px;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
 
   .navbar__links {
@@ -230,6 +271,11 @@
        telefono. Sin esto se puede bajar, pero el ultimo enlace queda
        abajo de la cinta y tampoco se puede tocar. */
     padding-bottom: calc(var(--cinta-alto) + env(safe-area-inset-bottom, 0px) + 1rem);
+
+    /* Acostado, los enlaces arrancan a 1.5rem del borde y la muesca mide
+       mas que eso. Corre la lista hacia adentro solo cuando hay muesca. */
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
   .navbar__sidebar-content a {
@@ -275,6 +321,18 @@
 
 .navbar__logo {
   justify-self: center;
+
+  /* El logo esta en position:absolute, y aca la barra es un grid: el
+     navegador lo centra contra la caja de PADDING, o sea incluyendo la
+     franja de la muesca, y por eso el padding-top de la barra no lo
+     corre. En escritorio la barra es flex y ahi si lo centra contra la
+     caja de contenido, por eso este arreglo va solo aca adentro.
+
+     El margen se reparte entre arriba y abajo al centrar, asi que un
+     margen de una muesca entera baja el logo media muesca, que es
+     exactamente lo que le falta para quedar centrado en la barra
+     visible. Con muesca 0 esto vale 0 y no cambia nada. */
+  margin-top: env(safe-area-inset-top, 0px);
 }
 
 .navbar__logo img {
