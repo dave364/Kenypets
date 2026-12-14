@@ -1,6 +1,7 @@
 import React from "react";
 import Historia from "../Historia/Historia";
 import Marcas from "../Marcas/Marcas";
+import { Camara, Camion, Cambio } from "../Iconos/Iconos";
 import stickerEnvios from "../../assets/stickers/keny-envios.webp";
 import stickerDias from "../../assets/stickers/keny-dias.webp";
 import stickerDescuento from "../../assets/stickers/keny-descuento.webp";
@@ -20,6 +21,7 @@ import "./About.scss";
  * cambiarla, no suavizarla. */
 const values = [
   {
+    Icono: Camara,
     title: "Elegís lo que querés",
     // Antes decia "sobre la misma mesa y con sus flores secas". No es
     // cierto: cada foto es distinta y no todas tienen la mesa. Lo que
@@ -32,6 +34,7 @@ const values = [
     desc: "Las camas, la ropa, los juguetes y los accesorios los fotografía Yose, uno por uno, acá en la casa: lo que ves es lo que te llega. El alimento lleva la imagen de la marca, porque una bolsa cerrada es igual en todos lados.",
   },
   {
+    Icono: Camion,
     title: "Te lo mandamos",
     // Antes decia "a toda la Argentina" y "llega en un par de dias;
     // cuanto tarda depende de la distancia". Los envios son dentro de
@@ -42,6 +45,7 @@ const values = [
     desc: "Hacemos envíos en toda la Ciudad de Buenos Aires. La entrega la coordinamos por WhatsApp cuando confirmás el pedido.",
   },
   {
+    Icono: Cambio,
     title: "Si no era, lo cambiás",
     desc: "El producto es original y se puede cambiar. Tenés 10 días corridos desde que lo recibís, sin dar explicaciones.",
   },
@@ -107,9 +111,16 @@ const About = () => (
         <h2>Cómo trabajamos</h2>
       </div>
       <div className="about__values-grid">
-        {values.map((v, i) => (
+        {/* Antes aca iba 01, 02 y 03. Esos tres no son pasos: son tres
+            promesas —la foto, el envio, el cambio— y el numero prometia
+            un orden que no existe. El que si es una secuencia es la
+            ficha de "Como se cierra un pedido", y esa conserva sus
+            numeros. */}
+        {values.map((v) => (
           <div className="about__value-card" key={v.title}>
-            <span className="about__value-numero">{String(i + 1).padStart(2, "0")}</span>
+            <span className="about__value-icono" aria-hidden="true">
+              <v.Icono tam={38} />
+            </span>
             <h3>{v.title}</h3>
             <p>{v.desc}</p>
           </div>

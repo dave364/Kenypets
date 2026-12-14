@@ -340,13 +340,15 @@
   border-radius: 0;
 }
 
-.about__value-numero {
-  font-family: var(--brand-font);
-  font-weight: 800;
-  font-size: 2.6rem;
-  line-height: 1;
+/* Donde antes iba el numero. Ocupa el mismo alto que ocupaba el 01
+   para que la fila no se mueva, y el icono se alinea abajo, apoyado
+   sobre el titulo. */
+.about__value-icono {
+  display: flex;
+  align-items: flex-end;
+  height: 2.6rem;
   color: var(--color-beige);
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .about__value-card h3 {
@@ -370,7 +372,8 @@
 
 @media (max-width: 560px) {
   .about__values-grid { grid-template-columns: 1fr; gap: 1.8rem; }
-  .about__value-numero { font-size: 2.1rem; }
+  /* En una sola columna el icono no necesita tanto aire arriba. */
+  .about__value-icono { height: 2.1rem; }
 }
 
 /* --- RESPONSIVE --- */
