@@ -396,7 +396,9 @@ const Navbar = () => {
                   href="#products"
                   onClick={() => elegirCategoria(c.nombre)}
                 >
-                  {iconoDeCategoria(c.nombre, { tam: 16 })}
+                  {/* 20 y no 16: la fila mide 44px y el icono tenia
+                      lugar de sobra. A 16 se veia chico y suelto. */}
+                  {iconoDeCategoria(c.nombre, { tam: 20 })}
                   {c.nombre}
                 </a>
               ))}
