@@ -24,6 +24,15 @@
      monitores grandes. Debajo de este ancho no cambia nada. */
   --ancho-max: 1500px;
 
+  /* Alto de la cinta de "tienda de demostracion", que va fija abajo de
+     todo. Vive aca y no en Demo.scss porque hay tres lugares que
+     necesitan saberlo: la cinta misma, el padding del body (para que no
+     tape el ultimo renglon del pie) y el menu del celular (para que el
+     ultimo enlace no quede debajo). Estaba escrito a mano en cada uno,
+     con un comentario que avisaba "este valor tiene que seguir al
+     otro": eso es una drift esperando pasar. */
+  --cinta-alto: 46px;
+
   /* Curvas de animacion. Las de CSS (`ease`, `ease-out`) arrancan y frenan
      muy blando y se sienten flojas; estas arrancan rapido y frenan suave,
      que es como se mueven las cosas en la realidad.
@@ -44,3 +53,7 @@
   --text-font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
+/* En pantallas chicas la cinta es un poco mas baja. */
+@media (max-width: 560px) {
+  :root { --cinta-alto: 44px; }
+}

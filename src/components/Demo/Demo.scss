@@ -4,13 +4,11 @@
    CINTA DE DEMOSTRACION
    ============================================================
    Fija abajo, sobre todo lo demas. El alto vive en --cinta-alto
-   porque el body se reserva ese espacio (styles globales) para que
-   la cinta no tape el ultimo renglon del pie.
+   (abstracts/_variables) porque hay otros dos lugares que lo
+   necesitan: el padding del body y el menu del celular.
    ============================================================ */
 
 .cinta {
-  --cinta-alto: 46px;
-
   position: fixed;
   left: 0;
   right: 0;
@@ -94,7 +92,8 @@
    no puede faltar es "demostracion" y la puerta a /hecha-por. */
 @media (max-width: 560px) {
   .cinta {
-    --cinta-alto: 44px;
+    /* El alto baja a 44px en :root (abstracts/_variables), para que el
+       body y el menu del celular reserven lo mismo que mide la cinta. */
     gap: 0.5rem;
     font-size: 0.8rem;
     justify-content: space-between;

@@ -209,6 +209,27 @@
     width: 100%;
     display: flex;
     flex-direction: column;
+
+    /* EL MENU TIENE QUE PODER BAJAR
+       Con ocho categorias, "Quienes Somos", "Contacto" y los botones de
+       sesion, el contenido mide mas que la pantalla: en un telefono de
+       812px de alto eran 958px de menu. Como el contenedor estaba en
+       overflow visible, los ultimos cuatro enlaces quedaban cortados y
+       sin ninguna forma de llegar a ellos. No era un problema de
+       estetica: desde el celular no se podia entrar a esas secciones.
+
+       Si manana se agrega una categoria mas, esto lo absorbe solo. */
+    overflow-y: auto;
+    /* Al llegar al final de la lista, el scroll no se contagia a la
+       pagina de atras. */
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    /* Y lo ultimo de la lista tiene que quedar por encima de la cinta
+       fija de "tienda de demostracion" y de la barra del sistema del
+       telefono. Sin esto se puede bajar, pero el ultimo enlace queda
+       abajo de la cinta y tampoco se puede tocar. */
+    padding-bottom: calc(var(--cinta-alto) + env(safe-area-inset-bottom, 0px) + 1rem);
   }
 
   .navbar__sidebar-content a {

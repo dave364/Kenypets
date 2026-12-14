@@ -20,7 +20,7 @@ import "./Demo.scss";
    termina siendo la puerta a /hecha-por, que es donde se cuenta quien
    hizo la tienda. El aviso y la presentacion son la misma frase.
 
-   El alto va en --cinta-alto (Demo.scss) y el body se reserva ese
+   El alto va en --cinta-alto (abstracts/_variables) y el body reserva ese
    espacio, asi la cinta nunca tapa el ultimo renglon del pie. */
 
 const BASE = import.meta.env.BASE_URL;
