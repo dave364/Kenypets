@@ -641,19 +641,44 @@ a.product-card__image-wrap {
   &:active:not(:disabled) { scale: var(--presion-icono); }
 }
 
-/* Un latido corto al marcarlo, para que el gesto se sienta acusado */
-.product-card__fav.activo {
-  animation: fav-latido 0.32s ease;
+/* EL ACUSE AL MARCAR FAVORITO
+   La clase "late" la pone y la saca Products.jsx, y dura lo que dura
+   la animacion. Antes esto colgaba de "activo" y se disparaba cada vez
+   que la tarjeta se dibujaba con el corazon lleno, que es justo cuando
+   no hay ningun gesto que acusar. */
+.product-card__fav.late {
+  animation: fav-latido 420ms var(--salida);
 }
 
+/* Un anillo que se abre y se desvanece. Es lo que hace que el gesto se
+   sienta registrado sin tener que agrandar el boton mas de la cuenta. */
+.product-card__fav.late::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-secondary);
+  animation: fav-anillo 480ms var(--salida) forwards;
+  pointer-events: none;
+}
+
+/* Se hunde antes de saltar: sin ese achique previo el salto se lee
+   como un parpadeo y no como un gesto. */
 @keyframes fav-latido {
   0%   { transform: scale(1); }
-  40%  { transform: scale(1.28); }
+  30%  { transform: scale(0.88); }
+  60%  { transform: scale(1.22); }
   100% { transform: scale(1); }
 }
 
+@keyframes fav-anillo {
+  from { opacity: 0.55; scale: 1; }
+  to   { opacity: 0; scale: 1.75; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .product-card__fav.activo { animation: none; }
+  .product-card__fav.late { animation: none; }
+  .product-card__fav.late::after { display: none; }
 }
 
 
@@ -857,4 +882,97 @@ a.product-card__image-wrap {
   .product-card__btn {
     min-height: 44px;
   }
+}
+
+/* =============================================
+   EL ESQUELETO DE LA GRILLA
+   =============================================
+
+   Las tarjetas fantasma que se ven mientras viaja el catalogo. Copian
+   la forma de la tarjeta real —foto cuadrada, categoria, nombre, dos
+   renglones de descripcion, precio y boton— para que cuando lleguen
+   los productos la pagina no pegue un salto.
+
+   El brillo que las cruza es un degradado que se mueve. No es adorno:
+   un bloque gris quieto se lee como un error de carga, y uno que se
+   mueve se lee como algo que esta por llegar. */
+
+.products__cargando-aviso {
+  /* Para el lector de pantalla, no para la vista: los fantasmas ya
+     cuentan la historia a quien puede verlos. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.esqueleto {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 4px 20px rgba(82, 43, 91, 0.08);
+  border: 1.5px solid transparent;
+}
+
+.esqueleto__foto,
+.esqueleto__linea,
+.esqueleto__boton {
+  /* Tres paradas: el color de base, el brillo que pasa y el color de
+     base otra vez. El fondo mide el cuadruple del ancho y se corre de
+     punta a punta, que es lo que hace que el brillo viaje. */
+  background: linear-gradient(
+    100deg,
+    var(--color-light) 40%,
+    rgba(255, 255, 255, 0.85) 50%,
+    var(--color-light) 60%
+  );
+  background-size: 400% 100%;
+  border-radius: 8px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: esqueleto-brillo 1.6s linear infinite;
+  }
+}
+
+.esqueleto__foto {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.esqueleto__linea {
+  height: 0.75rem;
+
+  &--categoria { width: 35%; height: 0.6rem; }
+  &--titulo { width: 80%; height: 1.1rem; margin-bottom: 0.25rem; }
+  &--corta { width: 60%; }
+  &--precio { width: 72px; height: 1.3rem; }
+}
+
+.esqueleto__pie {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.esqueleto__boton {
+  width: 112px;
+  height: 40px;
+  border-radius: 999px;
+}
+
+@keyframes esqueleto-brillo {
+  from { background-position: 100% 0; }
+  to   { background-position: 0 0; }
 }

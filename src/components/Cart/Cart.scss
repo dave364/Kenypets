@@ -43,9 +43,31 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  /* El numero se desliza desde abajo y el borde de la pastilla lo
+     recorta: sin esto se lo ve entrar por fuera del circulo. */
+  overflow: hidden;
   border: 2px solid var(--color-light);
   box-sizing: content-box;
 }
+
+/* El numero del contador.
+   Entra desde abajo cada vez que cambia. La animacion no se dispara
+   sola: la dispara el montaje del span, y el span se vuelve a montar
+   porque en Cart.jsx lleva el valor como key. */
+.cart-fab__numero {
+  display: block;
+  line-height: 1;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: contador-entra 260ms var(--salida);
+  }
+}
+
+@keyframes contador-entra {
+  from { translate: 0 110%; opacity: 0; }
+  to   { translate: 0 0; opacity: 1; }
+}
+
 
 /* --- OVERLAY --- */
 .cart-overlay {

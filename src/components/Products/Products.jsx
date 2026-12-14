@@ -74,7 +74,7 @@ const sinAcentos = (t = "") =>
 
 const Products = () => {
   const { agregar, setAbierto } = useCart();
-  const { esFavorito, alternar, cantidad } = useFavoritos();
+  const { esFavorito, alternar, cantidad, logueado } = useFavoritos();
   // `catalogo` son las categorias ya agrupadas, con su foto y su
   // cuenta; el navbar usa lo mismo para su panel.
   const { productos, categorias: catalogo, cargando, error } = useCatalogo();
@@ -98,6 +98,31 @@ const Products = () => {
   const [porPagina, setPorPagina] = useState(OBJETIVO_POR_PAGINA);
   // Productos con la descripcion desplegada ("Ver mas")
   const [abiertas, setAbiertas] = useState(() => new Set());
+
+  /* EL LATIDO DEL CORAZON
+     Antes la animacion colgaba de la clase "activo", asi que se
+     disparaba cada vez que la tarjeta se dibujaba con el corazon
+     lleno: al cargar la pagina, al pasar de pagina, al filtrar por
+     Favoritos. Un acuse de recibo que aparece solo no acusa nada.
+
+     Ahora el latido es un estado aparte que dura lo que dura la
+     animacion. Y va solo al marcar, no al quitar: cuando lo sacas el
+     corazon se vacia, y eso ya se ve. */
+  const [recienMarcado, setRecienMarcado] = useState(null);
+
+  const alternarFavorito = (producto) => {
+    const estaba = esFavorito(producto.id);
+    alternar(producto);
+    // Sin sesion no se guardo nada: alternar abre el modal de registro
+    // y vuelve. Festejar un guardado que no paso es peor que no
+    // festejar nada.
+    if (estaba || !logueado) return;
+    setRecienMarcado(producto.id);
+    setTimeout(
+      () => setRecienMarcado((actual) => (actual === producto.id ? null : actual)),
+      450
+    );
+  };
 
   const alternarDescripcion = (id) =>
     setAbiertas((prev) => {
@@ -294,9 +319,38 @@ const Products = () => {
         </p>
       </div>
 
+      {/* MIENTRAS CARGA EL CATALOGO
+          Antes aca decia "Cargando productos..." en texto pelado y la
+          pagina se quedaba vacia hasta que llegaba la respuesta. Ahora
+          se dibuja la grilla con tarjetas fantasma de la misma forma
+          que las de verdad, asi el salto al aparecer los productos es
+          minimo: ya estaba todo en su lugar.
+
+          Ocho y no doce, que es lo que entra en una pagina: alcanzan
+          para llenar dos filas en escritorio y no dejan al celular con
+          una columna larguisima de fantasmas.
+
+          Las tarjetas van con aria-hidden porque no son informacion:
+          el que no ve la pantalla necesita que le avisen que se esta
+          cargando, y de eso se encarga el texto de abajo. */}
       {cargando && (
-        <div className="products__estado">
-          <p>Cargando productos...</p>
+        <div className="products__grid" aria-busy="true">
+          <p className="products__cargando-aviso" role="status">
+            Cargando productos...
+          </p>
+          {Array.from({ length: 8 }, (_, i) => (
+            <div className="esqueleto" key={i} aria-hidden="true">
+              <div className="esqueleto__foto" />
+              <div className="esqueleto__linea esqueleto__linea--categoria" />
+              <div className="esqueleto__linea esqueleto__linea--titulo" />
+              <div className="esqueleto__linea" />
+              <div className="esqueleto__linea esqueleto__linea--corta" />
+              <div className="esqueleto__pie">
+                <div className="esqueleto__linea esqueleto__linea--precio" />
+                <div className="esqueleto__boton" />
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
@@ -460,8 +514,10 @@ const Products = () => {
                   )}
 
                   <button
-                    className={`product-card__fav ${esFavorito(producto.id) ? "activo" : ""}`}
-                    onClick={() => alternar(producto)}
+                    className={`product-card__fav ${esFavorito(producto.id) ? "activo" : ""} ${
+                      recienMarcado === producto.id ? "late" : ""
+                    }`}
+                    onClick={() => alternarFavorito(producto)}
                     aria-label={
                       esFavorito(producto.id)
                         ? `Quitar ${producto.nombre} de favoritos`

@@ -150,7 +150,56 @@ async function paginaProducto(request, env, url, id) {
 
    Solo se guarda el listado publico, que es el mismo para todos. Nada
    que lleve sesion pasa por aca. */
-const SEGUNDOS_DE_CACHE = 60;
+/* Cuanto tarda la copia guardada en considerarse vieja. Pasado ese
+   rato se sigue sirviendo igual, pero se sale a buscar la nueva por
+   detras. */
+const SEGUNDOS_DE_FRESCURA = 60;
+
+/* Cuanto la guarda el borde. Es largo a proposito, y es el cambio que
+   hace que esto funcione.
+
+   Antes el guardado duraba lo mismo que la frescura: 60 segundos. En
+   una pagina con visitas seguidas eso alcanza, pero esta es una pagina
+   de muestra y las visitas estan espaciadas. Si entre un visitante y
+   el siguiente pasa mas de un minuto no quedaba nada guardado, asi que
+   casi todo el que entraba terminaba esperando a Render igual. Los
+   46 ms que medimos eran los del segundo visitante, no los del tipico.
+
+   Guardandola un dia, siempre hay una copia para contestar al
+   instante. Si esta vieja se la damos lo mismo y buscamos la nueva por
+   detras: el que llego no paga la espera y el siguiente ya ve lo
+   nuevo. El precio es que un producto recien cargado puede tardar una
+   visita mas en aparecer. */
+const SEGUNDOS_GUARDADA = 86400;
+
+// Con esto se sabe de cuando es la copia. Cloudflare conserva las
+// cabeceras propias, asi que viaja con ella.
+const SELLO = "X-Guardado-En";
+
+async function traerCatalogo(env, cache, clave) {
+  const dePozo = await fetch(api(env) + "/api/productos", {
+    headers: { accept: "application/json", "accept-encoding": "gzip" },
+  });
+
+  // Si la API contesta mal, se devuelve tal cual y NO se guarda:
+  // cachear un error es convertir un problema de un minuto en uno de
+  // un dia.
+  if (!dePozo.ok) return dePozo;
+
+  // El cuerpo se usa dos veces (una para guardar y otra para contestar)
+  // y un stream se consume una sola vez, asi que se lee entero.
+  const cuerpo = await dePozo.arrayBuffer();
+
+  const guardar = new Headers(dePozo.headers);
+  guardar.set("Cache-Control", `public, max-age=${SEGUNDOS_GUARDADA}`);
+  guardar.set(SELLO, String(Date.now()));
+  await cache.put(clave, new Response(cuerpo, { status: 200, headers: guardar }));
+
+  const contestar = new Headers(dePozo.headers);
+  contestar.set("Cache-Control", `public, max-age=${SEGUNDOS_DE_FRESCURA}`);
+  contestar.set("X-Cache", "render");
+  return new Response(cuerpo, { status: 200, headers: contestar });
+}
 
 async function catalogo(request, env, ctx, url) {
   const cache = caches.default;
@@ -160,39 +209,34 @@ async function catalogo(request, env, ctx, url) {
 
   const guardado = await cache.match(clave);
   if (guardado) {
+    const sello = Number(guardado.headers.get(SELLO) || 0);
+    const vieja = (Date.now() - sello) / 1000 > SEGUNDOS_DE_FRESCURA;
+
+    // El refresco va por detras: el visitante ya se fue con su
+    // respuesta cuando esto termina. Si falla no se hace nada, porque
+    // la copia vieja sigue sirviendo.
+    if (vieja) ctx.waitUntil(traerCatalogo(env, cache, clave).catch(() => {}));
+
     const h = new Headers(guardado.headers);
-    h.set("X-Cache", "borde");
+    h.set("Cache-Control", `public, max-age=${SEGUNDOS_DE_FRESCURA}`);
+    h.set("X-Cache", vieja ? "borde-vieja" : "borde");
+    h.delete(SELLO);
     return new Response(guardado.body, { status: guardado.status, headers: h });
   }
 
-  let dePozo;
   try {
-    dePozo = await fetch(api(env) + "/api/productos", {
-      headers: { accept: "application/json", "accept-encoding": "gzip" },
-    });
+    return await traerCatalogo(env, cache, clave);
   } catch (err) {
-    // Render caido o inalcanzable. Sin este try el worker reventaba con
-    // un error propio y el visitante veia una pantalla de Cloudflare.
-    // Asi contesta un 503 que la tienda ya sabe manejar: muestra su
-    // "No pudimos cargar los productos" con el boton de reintentar.
+    // Render caido o inalcanzable, y encima sin copia guardada. Sin
+    // este try el worker reventaba con un error propio y el visitante
+    // veia una pantalla de Cloudflare. Asi contesta un 503 que la
+    // tienda ya sabe manejar: muestra su "No pudimos cargar los
+    // productos" con el boton de reintentar.
     return new Response(JSON.stringify({ error: "La tienda no responde en este momento." }), {
       status: 503,
       headers: { "content-type": "application/json", "cache-control": "no-store" },
     });
   }
-
-  // Si la API contesta mal, se devuelve tal cual y NO se guarda:
-  // cachear un error es convertir un problema de un minuto en uno de
-  // una hora.
-  if (!dePozo.ok) return dePozo;
-
-  const h = new Headers(dePozo.headers);
-  h.set("Cache-Control", `public, max-age=${SEGUNDOS_DE_CACHE}`);
-  h.set("X-Cache", "render");
-  const respuesta = new Response(dePozo.body, { status: 200, headers: h });
-
-  ctx.waitUntil(cache.put(clave, respuesta.clone()));
-  return respuesta;
 }
 
 /* LOS LOGOS DE LAS MARCAS DE ALIMENTO

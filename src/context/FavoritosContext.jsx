@@ -88,6 +88,10 @@ export const FavoritosProvider = ({ children }) => {
         ids,
         productos,
         cargando,
+        // Lo necesita Products para no acusar el guardado cuando no
+        // hubo guardado: sin sesion, alternar() abre el modal de
+        // registro y no toca nada.
+        logueado,
         cantidad: ids.size,
         esFavorito: (id) => ids.has(id),
         alternar,
