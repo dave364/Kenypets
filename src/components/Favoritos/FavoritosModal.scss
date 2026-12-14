@@ -148,6 +148,27 @@
 
   @include puntero-fino {
     &:hover { background: var(--color-dark); border-color: var(--color-dark); }
+
+/* El acuse de "agregado": 1,6 segundos y vuelve solo. El modal de
+   favoritos se queda abierto, asi que este es el unico aviso que
+   recibe la persona. */
+.fav-btn--ok {
+  background: var(--brand-secondary);
+
+  @include puntero-fino {
+    &:hover { background: var(--brand-secondary); border-color: var(--brand-secondary); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fav-btn-acuse 320ms var(--salida);
+  }
+}
+
+@keyframes fav-btn-acuse {
+  0%   { scale: 1; }
+  45%  { scale: 1.05; }
+  100% { scale: 1; }
+}
   }
 }
 

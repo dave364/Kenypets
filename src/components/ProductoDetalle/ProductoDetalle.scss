@@ -247,6 +247,29 @@
   }
 }
 
+/* El acuse de "agregado", 1,6 segundos y vuelve solo.
+   Aca el boton ya es violeta, asi que el aviso no puede ser el color
+   de la marca otra vez: aclara al violeta secundario y pega un salto
+   corto. El verde no se usa a proposito — en esta pagina el verde es
+   WhatsApp y diria otra cosa. */
+.detalle__btn--ok {
+  background: var(--brand-secondary);
+
+  @include puntero-fino {
+    &:hover { background: var(--brand-secondary); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: detalle-acuse 320ms var(--salida);
+  }
+}
+
+@keyframes detalle-acuse {
+  0%   { scale: 1; }
+  45%  { scale: 1.04; }
+  100% { scale: 1; }
+}
+
 .detalle__btn--wsp {
   background: #25d366;
   color: #fff;

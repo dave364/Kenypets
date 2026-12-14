@@ -73,7 +73,7 @@ const sinAcentos = (t = "") =>
   t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
 const Products = () => {
-  const { agregar, setAbierto } = useCart();
+  const { agregar } = useCart();
   const { esFavorito, alternar, cantidad, logueado } = useFavoritos();
   // `catalogo` son las categorias ya agrupadas, con su foto y su
   // cuenta; el navbar usa lo mismo para su panel.
@@ -290,9 +290,24 @@ const Products = () => {
 
   const iconoCategoria = (cat) => iconoDeCategoria(cat, { tam: 17 });
 
+  /* AGREGAR AL CARRITO SIN INTERRUMPIR
+     Antes esto abria el panel del carrito encima. Agregar un producto
+     no es terminar de comprar: el que esta mirando la grilla
+     probablemente quiera seguir mirando, y abrirle el panel lo saca de
+     donde estaba y lo obliga a cerrarlo para volver.
+
+     Ahora el acuse son dos cosas chicas: el boton dice "Agregado" por
+     un rato y la burbuja del carrito salta con el numero nuevo. El
+     panel se abre cuando la persona decide abrirlo. */
+  const [recienAgregado, setRecienAgregado] = useState(null);
+
   const handleAgregar = (producto) => {
     agregar(producto, 1);
-    setAbierto(true);
+    setRecienAgregado(producto.id);
+    setTimeout(
+      () => setRecienAgregado((actual) => (actual === producto.id ? null : actual)),
+      1600
+    );
   };
 
   const handleWhatsApp = (producto) => {
@@ -592,11 +607,17 @@ const Products = () => {
                         </svg>
                       </button>
                       <button
-                        className="product-card__btn"
+                        className={`product-card__btn ${
+                          recienAgregado === producto.id ? "product-card__btn--ok" : ""
+                        }`}
                         onClick={() => handleAgregar(producto)}
                         disabled={sinStock}
                       >
-                        {sinStock ? "Sin stock" : "Agregar"}
+                        {sinStock
+                          ? "Sin stock"
+                          : recienAgregado === producto.id
+                          ? "Agregado"
+                          : "Agregar"}
                       </button>
                     </div>
                   </div>

@@ -138,10 +138,17 @@ const Cart = () => {
               El truco es el key: al cambiar el valor React desmonta el
               span viejo y monta uno nuevo, y la animacion de entrada
               vuelve a correr. Sin libreria y sin estado que mantener. */}
-          <span className="cart-fab__contador">
-            <span className="cart-fab__numero" key={unidades}>
-              {unidades}
-            </span>
+          {/* El key va en la pastilla, no solo en el numero: al cambiar
+              el valor React remonta las dos y corren las dos
+              animaciones, el salto de la pastilla y la entrada del
+              numero desde abajo. Sin libreria y sin estado que
+              mantener.
+
+              Desde que agregar al carrito no abre el panel, esto es el
+              acuse principal, asi que tiene que verse de reojo: el que
+              agrega esta mirando la tarjeta, no la esquina. */}
+          <span className="cart-fab__contador" key={unidades}>
+            <span className="cart-fab__numero">{unidades}</span>
           </span>
         </button>
       )}

@@ -414,6 +414,16 @@ a.product-card__image-wrap {
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
+  justify-content: center;
+  /* Reserva el ancho de "Agregado", la etiqueta mas larga, asi el
+     boton no cambia de tamaño al avisar. Va en em y no en pixeles para
+     que acompañe a la tipografia: en px, lo que aca entra justo en
+     otra maquina se pasa.
+
+     (Para el que venga a medir esto: el boton tambien crece 5% al
+     pasar el mouse por encima. Si lo medis con el cursor encima vas a
+     ver un salto que no existe.) */
+  min-width: 7.6em;
 
   @include puntero-fino {
     &:hover {
@@ -447,6 +457,29 @@ a.product-card__image-wrap {
 /* --- PRODUCTO AGOTADO --- */
 .product-card__badge--agotado {
   background: #9a9a9a;
+}
+
+/* EL ACUSE DE "AGREGADO"
+   Dura 1,6 segundos y despues vuelve solo. Cambia el color y no solo
+   el texto, porque el texto cambia poco ("Agregar" / "Agregado") y de
+   reojo no se nota. El violeta de la marca contra el verde del boton
+   si se nota. */
+.product-card__btn--ok {
+  background: var(--color-purple);
+
+  @include puntero-fino {
+    &:hover { background: var(--color-purple); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: btn-acuse 320ms var(--salida);
+  }
+}
+
+@keyframes btn-acuse {
+  0%   { scale: 1; }
+  45%  { scale: 1.06; }
+  100% { scale: 1; }
 }
 
 .product-card__btn:disabled {

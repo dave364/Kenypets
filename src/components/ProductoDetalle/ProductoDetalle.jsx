@@ -92,7 +92,7 @@ const Galeria = ({ fotos, nombre, children }) => {
 };
 
 const ProductoDetalle = ({ id }) => {
-  const { agregar, setAbierto } = useCart();
+  const { agregar } = useCart();
   const { esFavorito, alternar } = useFavoritos();
   const [producto, setProducto] = useState(null);
   const [estado, setEstado] = useState("cargando"); // cargando | listo | no-existe | error
@@ -171,9 +171,16 @@ const ProductoDetalle = ({ id }) => {
   const favorito = esFavorito(producto.id);
   const fotos = fotosDe(producto).length ? fotosDe(producto) : [null];
 
+  /* Igual que en la grilla: agregar no abre el panel. Aca el argumento
+     es el mismo y hasta un poco mas fuerte, porque el que esta en la
+     pagina del producto puede querer leer el resto o volver al
+     catalogo, no cerrar un panel que no pidio. */
+  const [recienAgregado, setRecienAgregado] = useState(false);
+
   const alAgregar = () => {
     agregar(producto, 1);
-    setAbierto(true);
+    setRecienAgregado(true);
+    setTimeout(() => setRecienAgregado(false), 1600);
   };
 
   const consultar = () => {
@@ -239,8 +246,13 @@ const ProductoDetalle = ({ id }) => {
                 Avisame cuando vuelva
               </button>
             ) : (
-              <button className="detalle__btn detalle__btn--principal" onClick={alAgregar}>
-                Agregar al carrito
+              <button
+                className={`detalle__btn detalle__btn--principal ${
+                  recienAgregado ? "detalle__btn--ok" : ""
+                }`}
+                onClick={alAgregar}
+              >
+                {recienAgregado ? "Agregado al carrito" : "Agregar al carrito"}
               </button>
             )}
 

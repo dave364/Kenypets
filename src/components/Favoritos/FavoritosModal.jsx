@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useFavoritos } from "../../context/FavoritosContext";
 import { useCart } from "../../context/CartContext";
 import { urlImagen } from "../../utils/imagen";
@@ -12,14 +12,24 @@ const plata = (n) => `$${Number(n).toLocaleString("es-AR")}`;
 const FavoritosModal = () => {
   const { panelAbierto, cerrarPanel, productos, cargando, alternar } =
     useFavoritos();
-  const { agregar, setAbierto } = useCart();
+  const { agregar } = useCart();
 
   if (!panelAbierto) return null;
 
+  /* Antes esto agregaba, cerraba favoritos y abria el carrito: tres
+     cosas por un click, y la persona terminaba en una pantalla
+     distinta de la que estaba mirando. Lo normal es querer agregar
+     varios de la lista, asi que ahora el modal se queda abierto y el
+     boton avisa solo. */
+  const [recienAgregado, setRecienAgregado] = useState(null);
+
   const alAgregar = (producto) => {
     agregar(producto, 1);
-    cerrarPanel();
-    setAbierto(true);
+    setRecienAgregado(producto.id);
+    setTimeout(
+      () => setRecienAgregado((actual) => (actual === producto.id ? null : actual)),
+      1600
+    );
   };
 
   const consultarStock = (producto) => {
@@ -80,10 +90,12 @@ const FavoritosModal = () => {
                       </button>
                     ) : (
                       <button
-                        className="fav-btn fav-btn--principal"
+                        className={`fav-btn fav-btn--principal ${
+                          recienAgregado === p.id ? "fav-btn--ok" : ""
+                        }`}
                         onClick={() => alAgregar(p)}
                       >
-                        Agregar al carrito
+                        {recienAgregado === p.id ? "Agregado" : "Agregar al carrito"}
                       </button>
                     )}
 

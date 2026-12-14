@@ -50,6 +50,19 @@
   box-sizing: content-box;
 }
 
+/* La pastilla salta cuando cambia el numero. */
+.cart-fab__contador {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: contador-salta 340ms var(--salida);
+  }
+}
+
+@keyframes contador-salta {
+  0%   { scale: 1; }
+  40%  { scale: 1.35; }
+  100% { scale: 1; }
+}
+
 /* El numero del contador.
    Entra desde abajo cada vez que cambia. La animacion no se dispara
    sola: la dispara el montaje del span, y el span se vuelve a montar
