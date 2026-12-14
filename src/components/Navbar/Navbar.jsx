@@ -361,6 +361,9 @@ const Navbar = () => {
       {/* ❌ BOTON CERRAR */}
           <button
     className="navbar__close"
+    /* El boton es solo la cruz dibujada, sin texto adentro, asi que un
+       lector de pantalla anunciaba "boton" y nada mas. */
+    aria-label="Cerrar menú"
     onClick={(e) => {
       e.stopPropagation();
       setMenuOpen(false);

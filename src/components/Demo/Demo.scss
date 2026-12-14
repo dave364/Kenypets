@@ -42,8 +42,10 @@
   box-shadow: 0 -6px 20px rgba(25, 0, 25, 0.28);
 
   @include puntero-fino {
+    /* El subrayado ahora esta siempre puesto, asi que el hover ya no
+       puede ser "aparece el subrayado": lo engrosa. */
     &:hover .cinta__link {
-      text-decoration: underline;
+      text-decoration-thickness: 2px;
     }
   }
 
@@ -75,9 +77,15 @@
   100% { box-shadow: 0 0 0 0 rgba(251, 228, 216, 0); }
 }
 
+/* LO IMPORTANTE VA EN CREMA, NO EN BEIGE
+   El beige sobre el malva de la cinta da 3,44 de contraste y a 12,8px
+   hacen falta 4,5. Era justo al reves de lo que queriamos: lo resaltado
+   se leia PEOR que el resto del renglon, y esta es la unica frase que
+   toda persona que entra tiene que poder leer. El crema da 5,16 y ademas
+   el enfasis ahora se nota de verdad. */
 .cinta__texto {
   strong {
-    color: var(--color-beige);
+    color: var(--color-light);
     font-weight: 700;
   }
 }
@@ -85,7 +93,13 @@
 .cinta__link {
   flex: none;
   font-weight: 700;
-  color: var(--color-beige);
+  color: var(--color-light);
+  /* Subrayado fijo: antes el enlace se distinguia del resto del renglon
+     solo por el color, y ahora los dos son crema. Quien no separa bien
+     los colores necesita otra senal, y el subrayado es la de siempre. */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 /* En telefono entra todo en un renglon sacando la segunda frase: lo que

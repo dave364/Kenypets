@@ -26,23 +26,31 @@ import "./Demo.scss";
 const BASE = import.meta.env.BASE_URL;
 
 const Demo = () => (
-  <a
-    className="cinta"
-    href={`${BASE}hecha-por`}
-    aria-label="Esta tienda es una demostración. Ver quién la hizo y cómo"
-  >
-    <span className="cinta__punto" aria-hidden="true" />
-    <span className="cinta__texto">
-      <strong>Tienda de demostración.</strong>{" "}
-      {/* En telefono este pedazo se esconde: con las dos frases juntas la
-          cinta se parte en dos renglones y se come el pie. Lo que no
-          puede faltar es la palabra "demostracion". */}
-      <span className="cinta__extra">No se despachan pedidos.</span>
-    </span>
-    <span className="cinta__link">
-      Quién la hizo <span aria-hidden="true">→</span>
-    </span>
-  </a>
+  /* Sin aria-label a proposito. Lo tenia, y decia algo parecido pero no
+     igual a lo que esta escrito en la cinta. Eso rompe el control por voz:
+     quien dice "tocar Tienda de demostracion" nombra lo que ve, el
+     navegador busca ese texto en el nombre accesible y no lo encuentra.
+     El texto visible ya es un nombre perfecto para este enlace. */
+  /* El <aside> es por el lector de pantalla, no por el dibujo: la cinta
+     cuelga sola del cuerpo de la pagina, sin ser parte del contenido
+     principal ni del pie, y asi queda como una region con nombre a la que
+     se puede saltar. No tiene estilos: la cinta sigue siendo la que se
+     posiciona. */
+  <aside aria-label="Aviso de la tienda">
+    <a className="cinta" href={`${BASE}hecha-por`}>
+      <span className="cinta__punto" aria-hidden="true" />
+      <span className="cinta__texto">
+        <strong>Tienda de demostración.</strong>{" "}
+        {/* En telefono este pedazo se esconde: con las dos frases juntas la
+            cinta se parte en dos renglones y se come el pie. Lo que no
+            puede faltar es la palabra "demostracion". */}
+        <span className="cinta__extra">No se despachan pedidos.</span>
+      </span>
+      <span className="cinta__link">
+        Quién la hizo <span aria-hidden="true">→</span>
+      </span>
+    </a>
+  </aside>
 );
 
 export default Demo;

@@ -156,16 +156,28 @@ function App() {
               necesitan las categorias y asi se piden una sola vez. */}
           <CatalogoProvider>
           <Navbar />
-          {ruta.vista === 'producto' ? (
-            <ProductoDetalle id={ruta.id} />
-          ) : (
-            <>
-              <Hero />
-              <Products />
-              <About />
-              <Politicas />
-            </>
-          )}
+          {/* EL <main> NO ES DECORACION
+              Un lector de pantalla ofrece saltar directo al contenido
+              principal, y para eso tiene que existir algo marcado como
+              principal. Sin este <main> no habia ninguno, y de paso todo
+              lo que cuelga de aca --el hero, la grilla, quienes somos,
+              las politicas-- quedaba fuera de cualquier region: 51
+              pedazos de pagina sin lugar al que pertenecer.
+
+              Es un envoltorio sin estilo: no cambia nada de lo que se
+              ve. */}
+          <main>
+            {ruta.vista === 'producto' ? (
+              <ProductoDetalle id={ruta.id} />
+            ) : (
+              <>
+                <Hero />
+                <Products />
+                <About />
+                <Politicas />
+              </>
+            )}
+          </main>
           <Footer />
           <Cart />
           <AuthModal />

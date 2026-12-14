@@ -160,13 +160,22 @@
   font-size: clamp(3.5rem, 15vw, 11rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
-  color: var(--color-purple);
+  /* LA FIRMA SIGUE SIENDO UN FANTASMA, PERO AHORA SE VE
+     Estaba en --color-purple sobre el oscuro del pie: 1,76 de contraste.
+     Para letra de este tamano hacen falta 3. Y no es decoracion: es el
+     enlace que vuelve al principio de la pagina.
+
+     --color-pink da 3,16. Es el minimo que pasa sin cambiar de idea: no
+     la convierte en un titulo, sigue leyendose como una firma apoyada
+     contra el borde. Era el color al que la firma ya iba al pasar el
+     mouse, asi que el hover sube un escalon mas, al beige. */
+  color: var(--color-pink);
   margin: 0.5rem 0 -0.06em;
   user-select: none;
   transition: color 0.25s ease;
 
   @media (hover: hover) and (pointer: fine) {
-    &:hover { color: var(--color-pink); }
+    &:hover { color: var(--color-beige); }
   }
 }
 

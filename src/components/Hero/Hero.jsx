@@ -499,7 +499,10 @@ const Hero = () => {
         <div className="promo__text">
           <span className="paw"><Huella tam={30} /></span>
           <div>
-            <h3>Registrate y tu primera compra sale 20% menos.</h3>
+            {/* h2 y no h3: esta franja cuelga directo del h1 del hero, y
+                saltear un nivel rompe la lista de titulos con la que se
+                navega la pagina desde un lector de pantalla. */}
+            <h2>Registrate y tu primera compra sale 20% menos.</h2>
             <p>Se aplica una sola vez, al confirmar el pedido.</p>
           </div>
         </div>

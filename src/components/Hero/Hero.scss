@@ -547,6 +547,17 @@
 
 .promo__text .paw { display: grid; place-items: center; }
 
+/* Este titulo era un h3 y paso a h2 para no saltear un nivel despues del
+   h1 del hero. El nivel es informacion para quien navega con un lector de
+   pantalla; el tamano es decision de diseno, y no tienen por que
+   coincidir. Un h2 sin regla propia sale a 1.5em y un h3 a 1.17em, asi
+   que fijamos aca los 18.72px y los margenes que tenia el h3: el bloque
+   mide igual que antes. */
+.promo__text h2 {
+  font-size: 1.17rem;
+  margin: 1.17rem 0;
+}
+
 .promo__btn {
   background: var(--cta-text);
   color: var(--cta-bg);
