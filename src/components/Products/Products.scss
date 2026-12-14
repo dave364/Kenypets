@@ -459,29 +459,6 @@ a.product-card__image-wrap {
   background: #9a9a9a;
 }
 
-/* EL ACUSE DE "AGREGADO"
-   Dura 1,6 segundos y despues vuelve solo. Cambia el color y no solo
-   el texto, porque el texto cambia poco ("Agregar" / "Agregado") y de
-   reojo no se nota. El violeta de la marca contra el verde del boton
-   si se nota. */
-.product-card__btn--ok {
-  background: var(--color-purple);
-
-  @include puntero-fino {
-    &:hover { background: var(--color-purple); }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: btn-acuse 320ms var(--salida);
-  }
-}
-
-@keyframes btn-acuse {
-  0%   { scale: 1; }
-  45%  { scale: 1.06; }
-  100% { scale: 1; }
-}
-
 .product-card__btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -642,6 +619,35 @@ a.product-card__image-wrap {
   @include puntero-fino {
     &:hover:not(:disabled) { background: var(--color-dark); }
   }
+}
+
+/* EL ACUSE DE "AGREGADO"
+   Dura 1,6 segundos y despues vuelve solo.
+
+   Va DESPUES del bloque de arriba a proposito. Las dos reglas pesan lo
+   mismo (una clase cada una), asi que gana la ultima: puesto antes, el
+   violeta de arriba le pisaba el color y el aviso quedaba del mismo
+   color que el boton en reposo.
+
+   Y el color tiene que cambiar, no solo el texto: "Agregar" y
+   "Agregado" se parecen demasiado para notarlo de reojo, y de reojo es
+   como se mira un boton que uno acaba de apretar. */
+.product-card__btn--ok {
+  background: var(--brand-secondary);
+
+  @include puntero-fino {
+    &:hover:not(:disabled) { background: var(--brand-secondary); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: btn-acuse 320ms var(--salida);
+  }
+}
+
+@keyframes btn-acuse {
+  0%   { scale: 1; }
+  45%  { scale: 1.06; }
+  100% { scale: 1; }
 }
 
 
