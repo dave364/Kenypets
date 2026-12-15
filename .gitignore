@@ -31,3 +31,6 @@ dist/
 
 # Archivos locales de Cloudflare (wrangler dev)
 .wrangler/
+
+# Build de prueba de npm run auditoria
+.auditoria/

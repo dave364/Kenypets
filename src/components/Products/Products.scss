@@ -456,7 +456,13 @@ a.product-card__image-wrap {
 
 /* --- PRODUCTO AGOTADO --- */
 .product-card__badge--agotado {
-  background: #9a9a9a;
+  /* Gris, porque gris es "no disponible" en cualquier tienda, pero mas
+     oscuro: el #9a9a9a de antes daba 2,81 de contraste con el texto
+     blanco de 11px, y hacen falta 4,5. Este da 5,53 y tira apenas al
+     violeta de la marca para no quedar como un gris de sistema. Lo
+     encontro npm run auditoria: la revision anterior no lo vio porque
+     sus productos de prueba tenian todos stock. */
+  background: #6e6670;
 }
 
 .product-card__btn:disabled {

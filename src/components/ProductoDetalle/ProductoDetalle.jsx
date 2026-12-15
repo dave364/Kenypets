@@ -161,15 +161,15 @@ const ProductoDetalle = ({ id }) => {
 
   if (estado === "cargando") {
     return (
-      <main className="detalle detalle--estado">
+      <div className="detalle detalle--estado">
         <p>Cargando producto...</p>
-      </main>
+      </div>
     );
   }
 
   if (estado !== "listo") {
     return (
-      <main className="detalle detalle--estado">
+      <div className="detalle detalle--estado">
         <div className="detalle__aviso"><Huella tam={20} /></div>
         <p>
           {estado === "no-existe"
@@ -179,7 +179,7 @@ const ProductoDetalle = ({ id }) => {
         <a className="detalle__btn detalle__btn--principal" href={`${BASE}#products`}>
           Ver todos los productos
         </a>
-      </main>
+      </div>
     );
   }
 
@@ -224,7 +224,11 @@ const ProductoDetalle = ({ id }) => {
   };
 
   return (
-    <main className="detalle">
+    /* div y no main: desde el 14/12 el <main> lo pone App.jsx alrededor
+       de toda la pagina, sea la tienda o la ficha. Con este tambien en
+       main habia dos, uno adentro del otro, y un lector de pantalla no
+       sabe cual es el contenido principal. */
+    <div className="detalle">
       <a className="detalle__volver" href={`${BASE}#products`} onClick={alClickLink(`${BASE}#products`)}>
         ← Volver a la tienda
       </a>
@@ -294,7 +298,7 @@ const ProductoDetalle = ({ id }) => {
           )}
         </div>
       </div>
-    </main>
+    </div>
   );
 };
 
