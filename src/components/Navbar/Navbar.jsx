@@ -86,7 +86,6 @@ const claveDe = (nombre = "") => {
   const palabra = nombre.trim().split(" ")[0];
   return palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase();
 };
-const textoCantidad = (n) => `${n} ${n === 1 ? "producto" : "productos"}`;
 
 /* CUANTAS COLUMNAS LLEVA EL PANEL
    ===============================
@@ -424,7 +423,6 @@ const Navbar = () => {
                   >
                     <span className="navbar__tarjeta-icono"><IconoMenu nombre={c.nombre} tam={44} /></span>
                     <span className="navbar__tarjeta-nombre">{c.nombre}</span>
-                    <span className="navbar__tarjeta-cant">{textoCantidad(c.cantidad)}</span>
                     {/* Una foto de verdad de esa categoria, pegada como sticker */}
                     {c.foto?.imagen && (
                       <img
@@ -563,7 +561,6 @@ const Navbar = () => {
                     <span className="navbar__panel-cat-icono"><IconoMenu nombre={c.nombre} tam={30} /></span>
                     <span className="navbar__panel-cat-texto">
                       <span className="navbar__panel-cat-nombre">{c.nombre}</span>
-                      <span className="navbar__panel-cat-cant">{textoCantidad(c.cantidad)}</span>
                     </span>
                   </a>
                 ))}

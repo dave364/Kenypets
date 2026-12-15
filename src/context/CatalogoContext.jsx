@@ -79,11 +79,9 @@ export const CatalogoProvider = ({ children }) => {
       if (!p.categoria) continue;
       const actual = porNombre.get(p.categoria);
       if (!actual) {
-        porNombre.set(p.categoria, { nombre: p.categoria, foto: p, cantidad: 1 });
+        porNombre.set(p.categoria, { nombre: p.categoria, foto: p });
         continue;
       }
-      // Cuenta todos, tambien los agotados: es "cuantos hay en la tienda".
-      actual.cantidad += 1;
       // Prefiere mostrar algo que se pueda comprar.
       if (!actual.foto.stock && p.stock) actual.foto = p;
     }

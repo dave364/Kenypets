@@ -399,14 +399,6 @@
     min-width: 0;
   }
 
-  .navbar__panel-cat-cant {
-    font-family: var(--text-font);
-    font-weight: 400;
-    font-size: 0.68rem;
-    letter-spacing: 0.2px;
-    color: var(--fg);
-    opacity: 0.86;
-  }
 
   .navbar__panel-lista {
     margin: 18px 0 0;
@@ -792,15 +784,6 @@
 
 .navbar__tarjeta:nth-child(even) { --giro: -9deg; }
 
-.navbar__tarjeta-cant {
-  font-family: var(--text-font);
-  font-weight: 400;
-  font-size: 0.74rem;
-  line-height: 1;
-  letter-spacing: 0.2px;
-  color: var(--fg);
-  opacity: 0.86;
-}
 
 .navbar__tarjeta-nombre {
   font-family: var(--brand-font);
