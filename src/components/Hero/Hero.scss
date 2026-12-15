@@ -187,7 +187,12 @@
 
 .casa__aro    { translate: calc(var(--mx) * -7px)  calc(var(--my) * -7px); }
 .casa__sombra { translate: calc(var(--mx) * 2px)   calc(var(--my) * 1px); }
-.casa__keny   { translate: calc(var(--mx) * 4px)   calc(var(--my) * 3px); }
+.casa__keny   {
+  /* Keny ya no esta dentro del dibujo sino en su propia capa, asi que
+     los 4 y 3 de antes --unidades del dibujo de 1000-- pasan a
+     porcentaje de su imagen, que mide 440x414 de esas unidades. */
+  translate: calc(var(--mx) * 0.909%) calc(var(--my) * 0.725%);
+}
 
 .casa__techo,
 .casa__pared,
@@ -256,9 +261,73 @@
 }
 
 .casa__dibujo {
+  /* Absoluto como las demas capas: si fuera el unico en el flujo, el
+     alto del marco saldria de su contenido y no del aspect-ratio (3px
+     de mas en un telefono, que desalinean las capas). */
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* LAS CAPAS
+   =========
+   Ver el comentario "LA CASA EN CAPAS" en Hero.jsx. Todas se apilan
+   encima del marco, en el orden en que estan escritas: el fondo, Keny,
+   el dibujo y el destello. Las medidas salen del viewBox de 1000. */
+.casa__marco { position: relative; }
+
+.casa__fondo,
+.casa__capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* El piso de la casa esta en y=806: Keny se asoma desde abajo de esa
+   linea, que lo tapa mientras esta escondido. */
+.casa__capa--keny { clip-path: inset(0 0 19.4% 0); }
+
+.casa__keny {
+  position: absolute;
+  /* x197 y392, 440x414: la misma caja que tenia adentro del dibujo. */
+  left: 19.7%;
+  top: 39.2%;
+  width: 44%;
+  height: 41.4%;
+  object-fit: contain;
+}
+
+/* El destello solo se ve donde hay trazo: la mascara es la silueta de
+   la casa (el aro, las paredes, el techo, la chimenea y el corazon). */
+.casa__capa--brillo {
+  --silueta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Ccircle cx='500' cy='500' r='480' fill='none' stroke='%23fff' stroke-width='26'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='64' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M207 468 V 778 Q 207 806 235 806 H 668'/%3E%3Cpath d='M779 468 V 652'/%3E%3Cpath d='M128 444 L490 133 L872 444'/%3E%3C/g%3E%3Cpath d='M648 291 L648 171 A18 18 0 0 1 666 153 L742 153 A18 18 0 0 1 760 171 L760 382 Z' fill='%23fff' stroke='%23fff' stroke-width='18' stroke-linejoin='round'/%3E%3Cpath d='M222 205 c-26-26-62 2-40 30 l40 50 40-50 c22-28-14-56-40-30z' fill='%23fff' stroke='%23fff' stroke-width='18' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask: var(--silueta) center / 100% 100% no-repeat;
+  mask: var(--silueta) center / 100% 100% no-repeat;
+  overflow: hidden;
+}
+
+/* La banda arranca fuera del dibujo por la izquierda (x=-620), mide
+   330 de ancho y esta inclinada 14 grados sobre el centro de la casa.
+   En reposo no se ve: donde la entrada no corre, se queda afuera. */
+.casa__haz {
+  position: absolute;
+  left: -62%;
+  top: -24%;
+  width: 33%;
+  height: 148%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.16) 35%, #fff 50%, rgba(255, 255, 255, 0.16) 65%, rgba(255, 255, 255, 0));
+  transform-origin: 339.4% 50%;
+  transform: rotate(14deg);
+}
+
+/* El corazon late desde su centro, y no desde la esquina del dibujo. */
+.casa__corazon {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .casa__aro {
@@ -355,134 +424,105 @@
   pointer-events: none;
 }
 
-/* EL DESTELLO QUE CRUZA
-   =====================
-   En reposo la banda esta parada en x=-900, o sea fuera del dibujo por
-   la izquierda, y por lo tanto no se ve. No hace falta apagarla con
-   opacidad ni esconderla: donde la animacion no corre --"reducir
-   movimiento", o la segunda vez que alguien entra al hero en la misma
-   visita-- simplemente se queda afuera y no pasa nada.
 
-   El grupo no se mueve con el mouse a proposito. La casa si, y eso
-   deja un desfasaje de hasta 11 unidades del dibujo (unos 5 pixeles en
-   pantalla) entre el destello y el trazo mientras el mouse se mueve.
-   La alternativa --moverlo con la casa-- obliga a decidir que parallax
-   le toca, y el aro lleva uno distinto del techo: el destello se
-   partiria en dos adentro de la misma mascara. Entre un corrimiento de
-   5 pixeles durante un segundo y una luz que no es una sola, el
-   corrimiento es el error mas chico. */
-.casa__barrido { pointer-events: none; }
 
 /* ============================================================
    LA ENTRADA
    ============================================================
 
-   El texto entra con los numeros del skill de diseño: el titular sube
-   renglon por renglon tapado por su ventanita (700ms cada uno, 80ms de
-   diferencia), y cuando el ultimo va por la mitad arrancan el copete y
-   los botones (520ms, 60ms de diferencia).
+   La primera vez que alguien abre la tienda, un telon violeta tapa la
+   pagina y el logo aparece en el centro como una moneda: gira, del otro
+   lado esta la casa de lineas, y baja a su lugar mientras el telon se
+   va. Lo arma entradaMoneda.js; el telon y la regla de cuando corre
+   estan en index.html, porque tienen que estar antes del primer cuadro.
 
-   La casa se construye sola al lado: primero el aro, despues el techo
-   de alero a alero, la chimenea que crece desde su base, las dos
-   paredes, Keny que aparece adentro y al final el corazon, que pega un
-   saltito. Es el unico rebote de toda la pagina y es el ultimo golpe.
+   Esto de aca es lo que pasa en la pagina:
 
-   Dura 1,5s, un poco mas que los 1,1s que recomienda el skill, porque
-   el pedido era justo ese: que se vea construir. Lo que no se negocia:
-   el texto no espera a nada y se puede leer desde el principio, y con
-   "reducir movimiento" la casa esta entera y quieta desde el primer
-   instante. Una sola vez por visita.
+   - El texto entra cuando el telon empieza a irse (--revela), con los
+     numeros del skill de diseño: el titular renglon por renglon
+     (700ms, 80ms de diferencia) y despues el copete y los botones.
+   - Cuando la moneda aterriza, Keny se asoma desde abajo del piso, el
+     corazon late (el unico rebote de la pagina) y cruza el destello.
+
+   Sin moneda --si se entra a la tienda desde otra pagina, o el telefono
+   tarda mucho en cargar-- es lo mismo sin el vuelo: la casa ya esta y
+   pasan las tres cosas.
+
+   Antes la casa se dibujaba trazo por trazo. Se saco: animar los trazos
+   obliga a redibujar el SVG entero en cada cuadro, y medido con la CPU
+   4 veces mas lenta iba a ~30 cuadros por segundo. Ahora todo lo que se
+   mueve es transform u opacity de capas aparte, y va a 60.
+
+   Con "reducir movimiento" no hay telon, ni moneda, ni entrada: la
+   pagina esta entera y quieta desde el primer instante.
    ============================================================ */
 @media (prefers-reduced-motion: no-preference) {
   $suave: cubic-bezier(0.22, 1, 0.36, 1);
 
   .hero[data-entra] {
+    --revela: 0ms;
+    --llega: 200ms;
+
     .portada__texto h1 .linea > span {
-      animation: sube-renglon 700ms $suave both;
+      animation: sube-renglon 700ms $suave var(--revela) both;
     }
-    .portada__texto h1 .linea:nth-child(2) > span { animation-delay: 80ms; }
+    .portada__texto h1 .linea:nth-child(2) > span { animation-delay: calc(var(--revela) + 80ms); }
 
     .portada__texto > p,
     .portada__texto > .portada__botones {
       animation: aparece-subiendo 520ms $suave both;
     }
-    .portada__texto > p { animation-delay: 430ms; }
-    .portada__texto > .portada__botones { animation-delay: 490ms; }
+    .portada__texto > p { animation-delay: calc(var(--revela) + 430ms); }
+    .portada__texto > .portada__botones { animation-delay: calc(var(--revela) + 490ms); }
 
-    .casa__aro,
-    .casa__techo,
-    .casa__pared {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      animation: se-dibuja 1s $suave both;
-    }
-
-    /* El aro arranca arriba, como lo dibujaria una mano. */
-    .casa__aro {
-      transform-box: fill-box;
-      transform-origin: center;
-      rotate: -90deg;
-      animation-duration: 820ms;
-    }
-
-    .casa__techo { animation-delay: 260ms; animation-duration: 640ms; }
-    .casa__pared--izq { animation-delay: 620ms; animation-duration: 520ms; }
-    .casa__pared--der { animation-delay: 700ms; animation-duration: 440ms; }
-
-    .casa__chimenea {
-      transform-box: fill-box;
-      transform-origin: bottom center;
-      animation: brota 340ms $suave 760ms both;
-    }
-
-    /* Keny se asoma: sube desde abajo de la linea del piso, que lo
-       tapa hasta que entra. Antes aparecia con opacidad y escala, que
-       es el recurso generico de cualquier pagina; esto es un gato
-       asomandose adentro de su casa, que es lo que dibuja el logo.
-
-       El rebote minimo del final es lo que lo hace parecer vivo. Es el
-       unico de toda la pagina junto con el del corazon. */
+    /* Keny se asoma: sube desde abajo de la linea del piso, que lo tapa
+       hasta que entra. El rebote minimo del final es lo que lo hace
+       parecer vivo. */
     .casa__keny {
-      animation: se-asoma 720ms cubic-bezier(0.22, 1.12, 0.4, 1) 820ms both;
+      animation: se-asoma 720ms cubic-bezier(0.22, 1.12, 0.4, 1) calc(var(--llega) + 40ms) both;
     }
 
     .casa__corazon {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: late 460ms cubic-bezier(0.34, 1.56, 0.64, 1) 1160ms both;
+      animation: late 460ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--llega) + 380ms) both;
     }
 
-    /* El destello arranca cuando la casa ya esta terminada: el latido
-       del corazon cierra a los 1620ms. Es el saludo de la pieza
-       armada, no un paso mas del armado, asi que no se superpone.
-
-       1150ms es lento para una animacion de interfaz --el skill pide
-       menos de 300-- y aca esta bien: no hay nada que esperar detras y
-       no tapa ningun control. El texto y los botones se leen y se
-       pueden tocar desde el primer instante, que es lo que no se
-       negocia.
-
-       Entra y sale sin golpe por la curva simetrica. Una sola vez por
-       visita, como el resto de la entrada. */
+    /* El destello es el saludo de la pieza armada: arranca cuando el
+       corazon ya latio. 1250ms es lento para una animacion de interfaz,
+       y aca esta bien: no hay nada que esperar detras y no tapa ningun
+       control. */
     .casa__haz {
-      animation: cruza-la-luz 1250ms linear 1700ms both;
+      animation: cruza-la-luz 1250ms linear calc(var(--llega) + 920ms) both;
+    }
+  }
+
+  /* CON MONEDA
+     El texto espera a que la moneda empiece a girar (data-vuela, lo pone
+     entradaMoneda.js), y la casa espera a que aterrice
+     (.casa__marco--llego). Pausadas y no "sin animacion": asi quedan
+     paradas en su primer cuadro --Keny abajo del piso, el corazon en
+     cero-- y al soltarlas arrancan sin que el navegador tenga que
+     armar nada nuevo en ese momento. */
+  html[data-moneda] .hero[data-entra] {
+    --revela: 840ms;
+    --llega: 0ms;
+
+    &:not([data-vuela]) .portada__texto h1 .linea > span,
+    &:not([data-vuela]) .portada__texto > p,
+    &:not([data-vuela]) .portada__texto > .portada__botones,
+    .casa__marco:not(.casa__marco--llego) :is(.casa__keny, .casa__corazon, .casa__haz) {
+      animation-play-state: paused;
     }
   }
 }
 
-/* De 0 a 1850. El recorrido esta calculado para que la luz este
-   encima del dibujo casi todo el tiempo, y no gastando la mitad de la
-   animacion afuera de cuadro.
-
-   La banda arranca en -620 y mide 330. Lo que no es evidente: esta
-   inclinada 14 grados sobre el centro, y eso le corre las esquinas
-   hasta 179 unidades para cada lado (sin(14) por la media altura). Esos
-   179 entran en los dos extremos de la cuenta. El borde derecho de la
-   banda tiene que llegar al borde izquierdo del aro, y el borde
-   izquierdo tiene que pasarse del derecho (986) antes de terminar. */
+/* De 0 a 1,85 veces el ancho de la casa, expresado en el ancho de la
+   banda (33%): 1,85 / 0,33 = 560,6%. El recorrido esta calculado para
+   que la luz este encima del dibujo casi todo el tiempo. `translate` y
+   no `transform`, que ya lleva la inclinacion: se componen sin pisarse,
+   y el corrimiento va en horizontal de la pantalla. */
 @keyframes cruza-la-luz {
-  from { translate: 0; }
-  to   { translate: 1850px; }
+  from { translate: 0 0; }
+  to   { translate: 560.6% 0; }
 }
 
 @keyframes sube-renglon {
@@ -495,23 +535,35 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes se-dibuja {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes brota {
-  from { scale: 1 0; }
-  to   { scale: 1 1; }
-}
-
+/* 420 de los 414 que mide Keny: queda entero abajo del piso. */
 @keyframes se-asoma {
-  from { transform: translateY(420px); }
+  from { transform: translateY(101.45%); }
   to   { transform: translateY(0); }
 }
 
 @keyframes late {
   from { scale: 0; }
   to   { scale: 1; }
+}
+
+
+/* LA CASA ENTRA ENTERA EN SU COLUMNA
+   En la compu la casa medía lo mismo que el alto de la portada, sin
+   mirar el ancho de su columna: en una pantalla de 1440x900 salía de
+   702px en una columna de ~560 y se pasaba 62px por el borde derecho.
+   Ahora la columna es un contenedor y la casa toma el menor de los dos,
+   su ancho o su alto. Solo en dos columnas: en una, la casa se mide
+   por el ancho (ver PANTALLAS CHICAS). */
+@media (min-width: 1001px) {
+  .casa {
+    container-type: size;
+    width: 100%;
+  }
+
+  .casa__marco {
+    height: auto;
+    width: min(100cqw, 100cqh);
+  }
 }
 
 /* ============================================================
@@ -800,4 +852,88 @@
     width: min(262px, 72vw);
     width: min(262px, 72vw, 24svh);
   }
+}
+
+/* ============================================================
+   LA MONEDA
+   ============================================================
+   La arma entradaMoneda.js y vive fuera del hero, fija sobre toda la
+   pantalla. El telon que esta debajo se declara en index.html.
+   ============================================================ */
+.vuelo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2000; /* encima del telon (1900) */
+  pointer-events: none;
+  perspective: 1100px;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.vuelo__sombra {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 70%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(25, 0, 25, 0.42), rgba(25, 0, 25, 0));
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.moneda {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.moneda__cara {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.moneda__cara--dorso { transform: rotateY(180deg); }
+
+.moneda__casa {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.moneda__cara--frente {
+  border-radius: 50%;
+  background: var(--color-light);
+  box-shadow: inset 0 0 0 4px rgba(82, 43, 91, 0.16);
+
+  img {
+    position: absolute;
+    inset: 13%;
+    width: 74%;
+    height: 74%;
+    object-fit: contain;
+  }
+}
+
+/* Mientras vuela, el logo de la barra y la casa del hero no estan: son
+   los que se fueron con la moneda. Transparentes y no ocultos: asi el
+   telefono los dibuja desde el principio y al aterrizar solo cambia la
+   opacidad, que no cuesta nada.
+
+   La animacion de 4 segundos es el seguro: si por lo que sea la moneda
+   nunca llega, aparecen solos, igual que el telon se va solo. */
+html[data-moneda]:not([data-aterrizo]) {
+  .navbar__logo img,
+  .hero .casa__marco {
+    opacity: 0;
+    animation: aparece-por-las-dudas 300ms 4s forwards;
+  }
+}
+
+@keyframes aparece-por-las-dudas {
+  to { opacity: 1; }
 }

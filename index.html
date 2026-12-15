@@ -75,8 +75,48 @@
          menú), no el color de la marca: si no, queda una franja morada
          pegada a un menú crema. -->
     <meta name="theme-color" content="#FBE4D8" />
+
+    <!-- LA ENTRADA DEL LOGO
+         La primera vez que se abre la portada, un telon violeta (el mismo
+         del hero) tapa la pagina y el logo baja como una moneda hasta la
+         casa. Lo anima src/components/Hero/entradaMoneda.js.
+
+         Esto tiene que estar aca y no en el JavaScript de la tienda: decide
+         ANTES del primer cuadro si el telon va. Si lo decidiera React, la
+         pagina se veria un instante y despues se taparia.
+
+         Solo corre en la portada, sin un #algo en la direccion (quien llega
+         a #products o al panel viene a algo concreto) y sin "reducir
+         movimiento". Si el JavaScript no llega nunca, el telon se va solo a
+         los 4 segundos: nadie puede quedar mirando un color liso. -->
+    <style>
+      .telon { display: none; }
+      html[data-moneda] .telon {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1900;
+        background: #522B5B;
+        will-change: opacity;
+        animation: telon-por-las-dudas 400ms 4s forwards;
+      }
+      @keyframes telon-por-las-dudas { to { opacity: 0; visibility: hidden; } }
+    </style>
+    <script>
+      (function () {
+        var base = "%BASE_URL%";
+        var ruta = location.pathname;
+        var portada = ruta === base || ruta === base + "index.html" || ruta + "/" === base;
+        var hash = location.hash;
+        if (portada && (!hash || hash === "#home") &&
+            matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+          document.documentElement.setAttribute("data-moneda", "");
+        }
+      })();
+    </script>
   </head>
   <body>
+    <div class="telon" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

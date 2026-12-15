@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { useAuth } from "../../context/AuthContext";
 import keny from "../../assets/Image/keny-recortado.webp";
 import { Huella } from "../Iconos/Iconos";
+import entradaMoneda from "./entradaMoneda";
 
 const WHATSAPP_NUMBER = "5491122531821";
 
@@ -110,40 +111,104 @@ const Casa = () => {
         width:auto resuelve el ancho contra el 100% por defecto, asi que
         sale cuadrado del ancho del contenedor y no del alto. Con un
         marco de proporcion fija no hay ambiguedad. */}
+    {/* LA CASA EN CAPAS
+        ================
+        Hasta el 14/12 era un solo <svg>, y Keny y el destello se movian
+        ADENTRO de el. Eso obliga a redibujar la casa entera en cada
+        cuadro de la animacion: en un telefono son unos 720x720 pixeles
+        reales con degradados y una mascara. Medido con la CPU 4 veces
+        mas lenta, la entrada iba a ~30 cuadros por segundo.
+
+        Ahora la casa se dibuja una vez y lo que se mueve son capas
+        aparte, que el telefono desliza sin redibujar nada (60 cuadros
+        por segundo en la misma medicion):
+
+          atras     el resplandor y la sombra de Keny     (svg quieto)
+          medio     Keny, recortado en la linea del piso   (capa)
+          adelante  aro, paredes, chimenea, techo, corazon (svg)
+          arriba    el destello, recortado con la silueta  (capa)
+
+        Keny va en el medio y no arriba porque en el dibujo esta DETRAS
+        de las paredes. Las medidas de las capas salen del viewBox de
+        1000 del dibujo, en porcentajes del marco: ver Hero.scss. */}
     <div className="casa__marco">
+      <svg className="casa__fondo" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="piso-de-la-casa">
+            <rect x="0" y="0" width="1000" height="806" />
+          </clipPath>
+          {/* EL RESPLANDOR
+              Un halo detras de la casa. Es un degrade radial y no un
+              desenfoque: un filtro cuesta un repintado por cuadro
+              mientras la casa se mueve --ya nos paso con el canto-- y
+              un degrade se dibuja una vez.
+
+              El centro no es el centro del circulo sino el de la
+              casa, un poco mas arriba: el resplandor sale de ella, no
+              del marco. */}
+          <radialGradient id="resplandor" cx="0.5" cy="0.47" r="0.52">
+            <stop offset="0" stopColor="#FBE4D8" stopOpacity="0.30" />
+            <stop offset="0.45" stopColor="#FBE4D8" stopOpacity="0.14" />
+            <stop offset="1" stopColor="#FBE4D8" stopOpacity="0" />
+          </radialGradient>
+          {/* La sombra que Keny tira en el piso. Sin ella se lee como
+              una figura pegada encima de la casa; con ella se apoya
+              adentro. */}
+          <radialGradient id="sombra-de-keny">
+            <stop offset="0" stopColor="#190019" stopOpacity="0.42" />
+            <stop offset="1" stopColor="#190019" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* El halo va primero de todo: detras de Keny y de la casa,
+            porque la luz sale de atras de ellos. */}
+        <circle className="casa__resplandor" cx="500" cy="500" r="500" fill="url(#resplandor)" />
+        <g clipPath="url(#piso-de-la-casa)">
+          <ellipse
+            className="casa__sombra"
+            cx="420"
+            cy="798"
+            rx="190"
+            ry="30"
+            fill="url(#sombra-de-keny)"
+          />
+        </g>
+      </svg>
+
+      {/* Keny va recortado contra el violeta, sin recuadro de foto
+          atras. Es lo que hace que la casa se lea como el logo y no
+          como un marco con una foto adentro: en el logo el gato esta
+          dibujado adentro de la casa, no pegado.
+
+          Va cortado al pecho y apoyado en la linea del piso. La foto
+          esta tomada desde arriba, asi que las patas traseras quedan
+          escorzadas y no forman una base: entero, flotaba.
+
+          Proporcion 1.0636: 440 de ancho son 414 de alto. Apoyado en
+          el piso (806), arranca en 392.
+
+          La x sale de centrarlo por los OJOS. Probe centrarlo por la
+          caja y por la cabeza entera, y las dos lo dejaban corrido a
+          la derecha, porque sus orejas son asimetricas y le mueven el
+          centro geometrico. Midiendo los pixeles celestes (los ojos
+          son lo unico celeste del gato) dan al 66.6% de su ancho, o
+          sea 293. Para que caigan bajo el pico del techo (490), la
+          caja arranca en 490 - 293 = 197.
+
+          El recorte en la linea del piso (y=806) es lo que deja que
+          Keny suba desde abajo como si se asomara, en vez de aparecer
+          de la nada. */}
+      <div className="casa__capa casa__capa--keny" aria-hidden="true">
+        <img className="casa__keny" src={keny} alt="" width="440" height="414" decoding="async" />
+      </div>
+
       <svg
         className="casa__dibujo"
         viewBox="0 0 1000 1000"
         role="img"
         aria-label="La casa del logo de Kenypets, con Kenobi adentro"
       >
-        {/* Keny va recortado contra el violeta, sin recuadro de foto
-            atras. Es lo que hace que la casa se lea como el logo y no
-            como un marco con una foto adentro: en el logo el gato esta
-            dibujado adentro de la casa, no pegado.
-
-            Va cortado al pecho y apoyado en la linea del piso. La foto
-            esta tomada desde arriba, asi que las patas traseras quedan
-            escorzadas y no forman una base: entero, flotaba.
-
-            Proporcion 1.0636: 440 de ancho son 414 de alto. Apoyado en
-            el piso (806), arranca en 392.
-
-            La x sale de centrarlo por los OJOS. Probe centrarlo por la
-            caja y por la cabeza entera, y las dos lo dejaban corrido a
-            la derecha, porque sus orejas son asimetricas y le mueven el
-            centro geometrico. Midiendo los pixeles celestes (los ojos
-            son lo unico celeste del gato) dan al 66.6% de su ancho, o
-            sea 293. Para que caigan bajo el pico del techo (490), la
-            caja arranca en 490 - 293 = 197. */}
+        
         <defs>
-          <clipPath id="piso-de-la-casa">
-            {/* Todo lo que esta por debajo de la linea del piso no se
-                ve. Es lo que deja que Keny suba desde abajo como si se
-                asomara, en vez de aparecer de la nada. */}
-            <rect x="0" y="0" width="1000" height="806" />
-          </clipPath>
-
           {/* La luz viene de arriba a la izquierda. Es un degrade de
               muy poco recorrido --del crema a un crema apenas mas
               oscuro-- pero alcanza para que el trazo deje de leerse
@@ -179,132 +244,7 @@ const Casa = () => {
             <stop offset="1" stopColor="#E4C3B4" />
           </linearGradient>
 
-          {/* La sombra que Keny tira en el piso. Sin ella se lee como
-              una figura pegada encima de la casa; con ella se apoya
-              adentro. Va dentro del recorte del piso, asi que entra
-              junto con el en la animacion de llegada. */}
-          {/* EL RESPLANDOR
-              Un halo detras de la casa. Es un degrade radial y no un
-              desenfoque: un filtro cuesta un repintado por cuadro
-              mientras la casa se mueve --ya nos paso con el canto-- y
-              un degrade se dibuja una vez.
-
-              El centro no es el centro del circulo sino el de la
-              casa, un poco mas arriba: el resplandor sale de ella, no
-              del marco. */}
-          <radialGradient id="resplandor" cx="0.5" cy="0.47" r="0.52">
-            <stop offset="0" stopColor="#FBE4D8" stopOpacity="0.30" />
-            <stop offset="0.45" stopColor="#FBE4D8" stopOpacity="0.14" />
-            <stop offset="1" stopColor="#FBE4D8" stopOpacity="0" />
-          </radialGradient>
-
-          <radialGradient id="sombra-de-keny">
-            <stop offset="0" stopColor="#190019" stopOpacity="0.42" />
-            <stop offset="1" stopColor="#190019" stopOpacity="0" />
-          </radialGradient>
-
-          {/* EL BARRIDO DE LUZ
-              =================
-              La silueta de la casa, en blanco. No se ve nunca: es la
-              mascara que recorta la banda de luz que pasa por abajo,
-              asi el brillo aparece unicamente sobre los trazos y no
-              sobre Keny ni sobre el violeta del fondo.
-
-              Son las mismas medidas que las formas de verdad, con un
-              trazo MAS GRUESO a proposito: 64 contra 46, y a la
-              chimenea y al corazon se les suma un trazo de 18 encima
-              del relleno.
-
-              El primer intento uso el grosor exacto y practicamente no
-              se veia --medido, 81 puntos de diferencia sobre 255 en el
-              mejor pixel-- y el motivo es el material: el trazo ya es
-              un crema casi blanco, asi que una luz blanca encima no
-              tiene contra que recortarse. Con la silueta ensanchada la
-              luz desborda nueve unidades alrededor del trazo y cae
-              sobre el violeta del fondo, que es donde si hay contraste.
-              Eso ademas es literalmente lo que se pidio: una silueta
-              de brillo, no un trazo un poco mas claro.
-
-              Si alguna vez se toca una medida de la casa hay que
-              tocarla aca tambien, o el brillo se corre del trazo.
-
-              maskUnits="userSpaceOnUse" con la caja entera del dibujo
-              es obligatorio y no una preferencia: por defecto la
-              region de la mascara se mide contra la caja del elemento
-              enmascarado --la banda, que vive afuera del dibujo a la
-              izquierda-- y la silueta quedaba fuera de esa region, o
-              sea que no se pintaba nada. */}
-          <mask
-            id="silueta-de-la-casa"
-            maskUnits="userSpaceOnUse"
-            x="0"
-            y="0"
-            width="1000"
-            height="1000"
-          >
-            <circle cx="500" cy="500" r="480" fill="none" stroke="#fff" strokeWidth="26" />
-            <g
-              fill="none"
-              stroke="#fff"
-              strokeWidth="64"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M207 468 V 778 Q 207 806 235 806 H 668" />
-              <path d="M779 468 V 652" />
-              <path d="M128 444 L490 133 L872 444" />
-            </g>
-            <path
-              d="M648 291 L648 171 A18 18 0 0 1 666 153 L742 153 A18 18 0 0 1 760 171 L760 382 Z"
-              fill="#fff"
-              stroke="#fff"
-              strokeWidth="18"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M222 205 c-26-26-62 2-40 30 l40 50 40-50 c22-28-14-56-40-30z"
-              fill="#fff"
-              stroke="#fff"
-              strokeWidth="18"
-              strokeLinejoin="round"
-            />
-          </mask>
-
-          {/* La banda en si: transparente en los bordes y blanca en el
-              medio. El nucleo angosto --del 42 al 58 por ciento-- es lo
-              que la hace leer como un destello que pasa y no como una
-              mancha clara. */}
-          <linearGradient id="haz-de-luz" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#FFFFFF" stopOpacity="0" />
-            <stop offset="0.35" stopColor="#FFFFFF" stopOpacity="0.16" />
-            <stop offset="0.5" stopColor="#FFFFFF" stopOpacity="1" />
-            <stop offset="0.65" stopColor="#FFFFFF" stopOpacity="0.16" />
-            <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        {/* El halo va primero de todo: detras de Keny y de la casa,
-            porque la luz sale de atras de ellos. */}
-        <circle className="casa__resplandor" cx="500" cy="500" r="500" fill="url(#resplandor)" />
-
-        <g clipPath="url(#piso-de-la-casa)">
-          <ellipse
-            className="casa__sombra"
-            cx="420"
-            cy="798"
-            rx="190"
-            ry="30"
-            fill="url(#sombra-de-keny)"
-          />
-          <image
-            className="casa__keny"
-            href={keny}
-            x="197"
-            y="392"
-            width="440"
-            height="414"
-          />
-        </g>
+          </defs>
 
         <circle className="casa__aro" cx="500" cy="500" r="480" pathLength="1" />
 
@@ -397,35 +337,18 @@ const Casa = () => {
           d="M222 205 c-26-26-62 2-40 30 l40 50 40-50 c22-28-14-56-40-30z"
         />
 
-        {/* EL DESTELLO QUE CRUZA
-            =====================
-            Va ultimo de todo, encima hasta del corazon: es luz pasando
-            por delante de la pieza ya terminada.
-
-            El grupo no se mueve nunca y es el que lleva la mascara. La
-            que se mueve es la banda de adentro. Tiene que ser asi: la
-            mascara de un elemento vive en el sistema de coordenadas
-            que ese elemento establece, asi que si la banda llevara la
-            mascara puesta, la silueta viajaria con ella y el destello
-            quedaria quieto respecto de la banda, o sea invisible.
-
-            La banda esta inclinada 14 grados por el atributo transform
-            y se desplaza con la propiedad translate de CSS. Las dos
-            cosas se combinan en ese orden --primero el desplazamiento,
-            despues la rotacion-- asi que la banda viaja en horizontal
-            aunque este torcida, que es como pasa un reflejo. */}
-        <g className="casa__barrido" mask="url(#silueta-de-la-casa)" aria-hidden="true">
-          <rect
-            className="casa__haz"
-            x="-620"
-            y="-240"
-            width="330"
-            height="1480"
-            fill="url(#haz-de-luz)"
-            transform="rotate(14 500 500)"
-          />
-        </g>
       </svg>
+
+      {/* EL DESTELLO QUE CRUZA
+          =====================
+          Va ultimo de todo, encima hasta del corazon: es luz pasando por
+          delante de la pieza ya terminada. La capa no se mueve nunca y es
+          la que lleva la mascara (la silueta de la casa, en Hero.scss);
+          la que se mueve es la banda de adentro. Si la banda llevara la
+          mascara, la silueta viajaria con ella y el destello no se veria. */}
+      <div className="casa__capa casa__capa--brillo" aria-hidden="true">
+        <span className="casa__haz" />
+      </div>
     </div>
   </div>
   );
@@ -444,9 +367,19 @@ const Hero = () => {
     yaEntro = true;
     return true;
   });
+  const heroRef = useRef(null);
+
+  // La moneda solo corre si index.html dejo el telon puesto (data-moneda:
+  // portada, sin "reducir movimiento", primera carga). Ver
+  // entradaMoneda.js.
+  useEffect(() => {
+    if (entra && document.documentElement.hasAttribute("data-moneda")) {
+      entradaMoneda(heroRef.current);
+    }
+  }, [entra]);
 
   return (
-    <section className="hero" id="home" data-entra={entra ? "" : undefined}>
+    <section className="hero" id="home" ref={heroRef} data-entra={entra ? "" : undefined}>
       <div className="portada">
         <div className="portada__texto">
           {/* Cada renglon va adentro de su propia ventanita para que
