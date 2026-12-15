@@ -14,14 +14,20 @@ const FavoritosModal = () => {
     useFavoritos();
   const { agregar } = useCart();
 
-  if (!panelAbierto) return null;
-
   /* Antes esto agregaba, cerraba favoritos y abria el carrito: tres
      cosas por un click, y la persona terminaba en una pantalla
      distinta de la que estaba mirando. Lo normal es querer agregar
      varios de la lista, asi que ahora el modal se queda abierto y el
      boton avisa solo. */
   const [recienAgregado, setRecienAgregado] = useState(null);
+
+  /* El return va DESPUES de todos los hooks. Estaba antes del useState
+     y funcionaba de casualidad: React tolera pasar de cero hooks de
+     estado a uno, pero el dia que se agregue un segundo, abrir el
+     panel tira "Rendered more hooks than during the previous render"
+     y la pagina se cae. React necesita que en cada render se llamen
+     los mismos hooks en el mismo orden. */
+  if (!panelAbierto) return null;
 
   const alAgregar = (producto) => {
     agregar(producto, 1);

@@ -97,6 +97,22 @@ const ProductoDetalle = ({ id }) => {
   const [producto, setProducto] = useState(null);
   const [estado, setEstado] = useState("cargando"); // cargando | listo | no-existe | error
   const [copiado, setCopiado] = useState(false);
+  /* Igual que en la grilla: agregar no abre el panel. Aca el argumento
+     es el mismo y hasta un poco mas fuerte, porque el que esta en la
+     pagina del producto puede querer leer el resto o volver al
+     catalogo, no cerrar un panel que no pidio.
+
+     TIENE QUE IR ACA ARRIBA, con los otros hooks. Estuvo mas abajo,
+     despues de los return de "cargando" y de "no existe", y eso dejo la
+     pagina de cada producto EN BLANCO desde el 14/12 a las 10:57 hasta
+     que se encontro a la noche: el primer render corta en "cargando" con
+     cinco hooks, el segundo llega hasta aca y llama un sexto, y React lo
+     trata como un error fatal (#310, "Rendered more hooks than during
+     the previous render") y desarma toda la pagina.
+
+     Regla: en un componente, ningun return antes del ultimo hook.
+     "npm run lint" lo detecta (react-hooks/rules-of-hooks). */
+  const [recienAgregado, setRecienAgregado] = useState(false);
 
   useEffect(() => {
     let vigente = true;
@@ -170,12 +186,6 @@ const ProductoDetalle = ({ id }) => {
   const sinStock = producto.stock <= 0;
   const favorito = esFavorito(producto.id);
   const fotos = fotosDe(producto).length ? fotosDe(producto) : [null];
-
-  /* Igual que en la grilla: agregar no abre el panel. Aca el argumento
-     es el mismo y hasta un poco mas fuerte, porque el que esta en la
-     pagina del producto puede querer leer el resto o volver al
-     catalogo, no cerrar un panel que no pidio. */
-  const [recienAgregado, setRecienAgregado] = useState(false);
 
   const alAgregar = () => {
     agregar(producto, 1);
