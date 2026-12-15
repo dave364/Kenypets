@@ -263,6 +263,9 @@
   border: 2px solid var(--color-beige);
   border-radius: 24px;
   transition: translate 0.25s var(--salida), box-shadow 0.25s ease, scale 160ms var(--salida);
+  /* Para scrollIntoView: que no quede tapada por la barra ni por la cinta. */
+  scroll-margin-top: calc(var(--navbar-height, 80px) + 12px);
+  scroll-margin-bottom: calc(var(--cinta-alto) + 12px);
 
   @include puntero-fino {
     &:hover {
@@ -270,6 +273,13 @@
       box-shadow: 0 10px 24px rgba(82, 43, 91, 0.12);
     }
   }
+}
+
+/* Con una descripcion abierta, la fila entera se estiraba a su alto y las
+   vecinas quedaban con cientos de pixeles de papel vacio. Mientras haya una
+   abierta, cada tarjeta mide lo que mide. */
+.products__grid:has(.product-card--abierta) {
+  align-items: start;
 }
 
 /* La foto y los adornos que se le pegan encima. Es la caja contra la que
@@ -470,6 +480,22 @@
   color: var(--color-purple);
   text-decoration: underline;
   cursor: pointer;
+}
+
+/* Abierta, la descripcion puede medir mas que la pantalla y el boton se
+   va de la vista con ella. Queda pegado abajo (encima de la cinta) mientras
+   la tarjeta se este mirando, asi siempre hay una salida a mano. */
+.product-card__ver-mas[aria-expanded="true"] {
+  position: sticky;
+  z-index: 4;
+  bottom: calc(var(--cinta-alto) + env(safe-area-inset-bottom, 0px) + 10px);
+  margin-top: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--color-purple);
+  color: var(--color-light);
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(25, 0, 25, 0.28);
 }
 
 /* WhatsApp a la izquierda (secundario) y "Agregar" ocupando el resto

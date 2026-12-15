@@ -125,13 +125,22 @@ const Products = () => {
     );
   };
 
-  const alternarDescripcion = (id) =>
+  const alternarDescripcion = (id, evento) => {
+    // Al cerrar, la tarjeta se achica unos 700 px: si la persona venia
+    // leyendo por el medio, la pagina la deja mirando otra cosa. Despues
+    // del cambio se trae la tarjeta a la vista (solo si quedo afuera).
+    const tarjeta = evento?.currentTarget.closest(".product-card");
+    const cerrando = abiertas.has(id);
     setAbiertas((prev) => {
       const nuevo = new Set(prev);
       if (nuevo.has(id)) nuevo.delete(id);
       else nuevo.add(id);
       return nuevo;
     });
+    if (cerrando && tarjeta) {
+      requestAnimationFrame(() => tarjeta.scrollIntoView({ block: "nearest" }));
+    }
+  };
 
   // La lista ya no se pide aca: la trae CatalogoContext, que la
   // reparte entre esta grilla y el panel de categorias del navbar.
@@ -538,7 +547,9 @@ const Products = () => {
 
               return (
                 <div
-                  className={`product-card ${sinStock ? "product-card--agotado" : ""}`}
+                  className={`product-card ${sinStock ? "product-card--agotado" : ""} ${
+                    descAbierta ? "product-card--abierta" : ""
+                  }`}
                   key={producto.id}
                 >
                   {/* La foto y todo lo que se pega encima: etiqueta, corazon,
@@ -608,7 +619,7 @@ const Products = () => {
                       <button
                         type="button"
                         className="product-card__ver-mas"
-                        onClick={() => alternarDescripcion(producto.id)}
+                        onClick={(e) => alternarDescripcion(producto.id, e)}
                         aria-expanded={descAbierta}
                       >
                         {descAbierta ? "Ver menos" : "Ver más"}
