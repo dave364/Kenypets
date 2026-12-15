@@ -316,7 +316,11 @@ const Products = () => {
     setPagina(1);
   };
 
-  const iconoCategoria = (cat) => iconoDeCategoria(cat, { tam: 17 });
+  // El icono propio de Kenypets (el del menu) si la categoria lo tiene;
+  // si no (Todos, Favoritos, Perros, Gatos), el de la libreria.
+  const iconoCategoria = (cat) => (
+    <IconoMenu nombre={cat} tam={22} alternativo={iconoDeCategoria(cat, { tam: 17 })} />
+  );
 
   /* AGREGAR AL CARRITO SIN INTERRUMPIR
      Antes esto abria el panel del carrito encima. Agregar un producto

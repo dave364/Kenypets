@@ -192,9 +192,15 @@
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
     transform 0.25s ease, scale 160ms var(--salida);
   letter-spacing: 0.5px;
+  /* Colores de los iconos propios (los mismos tres que en el menu y en
+     la tarjeta): cuerpo, acento y detalle claro. */
+  --ic-a: var(--color-purple);
+  --ic-b: var(--brand-secondary);
+  --ic-c: var(--color-paper);
 
   @include puntero-fino {
     &:hover {
+    --ic-c: var(--color-beige);
     background: var(--color-beige);
     border-color: var(--brand-secondary);
     color: var(--color-dark);
@@ -203,6 +209,9 @@
   }
 
   &.active {
+    --ic-a: var(--color-light);
+    --ic-b: var(--color-beige);
+    --ic-c: var(--color-purple);
     background: var(--color-purple);
     color: var(--color-light);
     border-color: var(--color-purple);
@@ -947,6 +956,9 @@
     border: 2px solid var(--color-purple);
     background: var(--color-paper);
     color: var(--color-purple);
+    --ic-a: var(--color-purple);
+    --ic-b: var(--brand-secondary);
+    --ic-c: var(--color-light);
     font-family: var(--brand-font);
     font-weight: 800;
     font-size: 1rem;

@@ -74,9 +74,10 @@ const Comederos = (p) => (
    maneras. Una categoria nueva que no este aca cae en la huella. */
 const POR_PALABRA = { Alimento, Juguetes, Higiene, Ropa, Snacks, Paseo, Camas, Comederos };
 
-export const IconoMenu = ({ nombre, tam = 28 }) => {
+export const IconoMenu = ({ nombre, tam = 28, alternativo = null }) => {
   const clave = (nombre || "").trim().split(" ")[0];
   const clave2 = clave.charAt(0).toUpperCase() + clave.slice(1).toLowerCase();
   const Icono = POR_PALABRA[clave2];
-  return Icono ? <Icono tam={tam} /> : null;
+  // `alternativo` es lo que se dibuja si la categoria no tiene icono propio
+  return Icono ? <Icono tam={tam} /> : alternativo;
 };
