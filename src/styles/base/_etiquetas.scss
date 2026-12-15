@@ -1,0 +1,33 @@
+/* TEXTOS CORTOS DE LA INTERFAZ EN LA LETRA DE LA MARCA
+   ====================================================
+   Kenypets Display ya estaba en titulos, menu y botones grandes. Esto la
+   lleva al resto de lo corto: chips de filtro, botones, etiquetas, badges,
+   rotulos de formulario y links del pie.
+
+   Los PARRAFOS, los inputs, los precios y las negritas sueltas dentro de
+   una frase siguen en --text-font: la fuente es solo mayusculas y de peso
+   unico, y un texto largo asi se lee peor, no mejor.
+
+   El prefijo `:root :is(...)` sube la especificidad a (0,2,0) para ganarle
+   a las reglas de cada componente (una sola clase) sin depender del orden:
+   Vite junta el CSS en un orden que no es el de los @use. */
+:root :is(
+button,
+[role="button"],
+a[class*="btn"],
+label,
+th,
+dt,
+.products__animales-titulo,
+.product-card__badge,
+.product-card__category-texto,
+.products__pagina-texto,
+.about__stat-label,
+.marcas__titulo,
+.about__contacto-btn,
+.footer__arrepentimiento,
+.cinta__link,
+footer a) {
+  font-family: var(--brand-font);
+  letter-spacing: 0.3px;
+}
