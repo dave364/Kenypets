@@ -154,3 +154,23 @@ a[class*="btn"]:active,
     font-size: 16px;
   }
 }
+/* Saltar al contenido: fuera de la vista hasta que el teclado llega a el.
+   Aparece arriba a la izquierda, por encima de la barra. */
+.saltar {
+  position: fixed;
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  left: max(0.75rem, env(safe-area-inset-left, 0px));
+  z-index: 10000;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  background: var(--color-purple);
+  color: var(--color-light);
+  font-family: var(--brand-font);
+  text-decoration: none;
+  translate: 0 -200%;
+
+  &:focus-visible { translate: 0 0; }
+}
+
+/* El <main> recibe el foco del salto: sin anillo, porque no es un control. */
+#contenido:focus { outline: none; }

@@ -123,7 +123,7 @@
   font-weight: 400;
 
   @include puntero-fino {
-    &:hover { background: #25d366; border-color: #25d366; color: #fff; }
+    &:hover { background: var(--color-light); border-color: var(--color-light); color: var(--color-dark); }
   }
 }
 
@@ -582,7 +582,11 @@
      El 2.5rem de abajo es aire: la tarjeta terminaba exactamente en
      el borde del violeta, pegada contra el corte. */
   max-width: var(--ancho-max);
-  margin: -3rem max(2rem, calc((100% - var(--ancho-max)) / 2)) 2.5rem;
+  /* Arriba en 0 y no -3rem: subida sobre la portada, su titulo quedaba
+     rebanado por el borde de la primera pantalla. Ahora la portada ocupa
+     la pantalla entera con sus dos acciones y la tarjeta del 20% aparece
+     entera al bajar. */
+  margin: 0 max(2rem, calc((100% - var(--ancho-max)) / 2)) 2.5rem;
   background: var(--cta-bg);
   color: var(--cta-text);
   border-radius: 25px;
@@ -614,8 +618,11 @@
 }
 
 .promo__btn {
-  background: var(--cta-text);
-  color: var(--cta-bg);
+  /* Violeta, como Registrate en la barra: la accion principal sobre fondo
+     claro. Antes era casi negro, un estilo de boton que no estaba en ningun
+     otro lado. */
+  background: var(--color-purple);
+  color: var(--color-light);
   padding: 0.8rem 2rem;
   border-radius: 40px;
   font-weight: 400;

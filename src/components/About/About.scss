@@ -614,9 +614,13 @@
   }
 }
 
-/* Verde WhatsApp más oscuro: con el #25d366 el texto no se leía (2:1).
-   #0f7a3f quedaba en 4,44 con el crema, apenas debajo de 4,5: #0d6e38 da 5,2. */
-.about__contacto-btn--wsp { background: #0d6e38; }
+/* WhatsApp sigue la regla de botones de la marca, no su verde: el icono ya
+   dice que es WhatsApp, y blanco sobre #25d366 da 2:1 (no se lee). */
+/* Principal sobre violeta = crema lleno, igual que "Ver los productos". */
+.about__contacto-btn--wsp {
+  background: var(--color-light);
+  color: var(--color-dark);
+}
 
 .about__contacto-btn--ig {
   background: none;

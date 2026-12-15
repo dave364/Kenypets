@@ -77,13 +77,13 @@
 }
 
 .mantenimiento__btn--wsp {
-  /* El mismo verde oscuro del boton de Contacto: blanco sobre #25d366
-     daba 2:1 y no se leia. Con #0d6e38 da 6,35. */
-  background: #0d6e38;
-  color: #fff;
+  /* Con la API caida, escribir es la accion principal: violeta lleno,
+     como el resto de las principales sobre fondo claro. */
+  background: var(--color-purple);
+  color: var(--color-light);
 
   @include puntero-fino {
-    &:hover { background: #0a5c2e; }
+    &:hover { background: var(--color-dark); }
   }
 }
 

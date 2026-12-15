@@ -169,6 +169,23 @@ function App() {
           {/* El catalogo envuelve al navbar y a la grilla: los dos
               necesitan las categorias y asi se piden una sola vez. */}
           <CatalogoProvider>
+          {/* SALTAR AL CONTENIDO
+              Primer lugar al que llega el Tab: sin esto, quien navega con
+              teclado recorre toda la barra en cada visita. Es invisible
+              hasta que recibe el foco. Va con onClick y no con un #ancla
+              porque el hash ya lo usa la tienda para moverse por secciones. */}
+          <a
+            className="saltar"
+            href="#contenido"
+            onClick={(e) => {
+              e.preventDefault();
+              const destino = document.getElementById('contenido');
+              destino?.focus();
+              destino?.scrollIntoView();
+            }}
+          >
+            Saltar al contenido
+          </a>
           <Navbar />
           {/* EL <main> NO ES DECORACION
               Un lector de pantalla ofrece saltar directo al contenido
@@ -180,7 +197,7 @@ function App() {
 
               Es un envoltorio sin estilo: no cambia nada de lo que se
               ve. */}
-          <main>
+          <main id="contenido" tabIndex={-1}>
             {ruta.vista === 'producto' ? (
               <ProductoDetalle id={ruta.id} />
             ) : (
