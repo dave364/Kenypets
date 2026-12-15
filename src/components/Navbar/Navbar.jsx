@@ -2,9 +2,11 @@ import React, { useState, useEffect, useRef } from "react";
 import logo from '../../assets/logo/logo.webp';
 import { useAuth } from "../../context/AuthContext";
 import { useFavoritos } from "../../context/FavoritosContext";
-import { Cerrar, Huella, Flecha, iconoDeCategoria } from "../Iconos/Iconos";
+import { Huella, Flecha, iconoDeCategoria } from "../Iconos/Iconos";
+import { IconoMenu } from "../Iconos/IconosMenu";
+import kenyAsoma from "../../assets/Image/keny-asoma.webp";
+import kenyLado from "../../assets/Image/keny-lado.webp";
 import { useCatalogo } from "../../context/CatalogoContext";
-import { urlImagen } from "../../utils/imagen";
 import { useCerrarConEscape } from "../../utils/useCerrarConEscape";
 
 /* ELEGIR UNA CATEGORIA DESDE EL NAVBAR
@@ -20,6 +22,52 @@ export const EVENTO_CATEGORIA = "kenypets:categoria";
 const pedirCategoria = (nombre) => {
   window.dispatchEvent(new CustomEvent(EVENTO_CATEGORIA, { detail: nombre }));
 };
+
+/* EL FILTRO DE ANIMAL, IDA Y VUELTA
+   ==================================
+   Perros / Gatos viven en el catalogo (Products) y ahora tambien en el
+   menu. Para que no se desincronicen cada uno avisa al otro:
+   - el menu pide un animal con EVENTO_ANIMAL ("perro", "gato" o "todos")
+   - Products contesta con EVENTO_VISTA cada vez que su filtro cambia,
+     venga de donde venga, y el menu pinta el chip segun eso.
+   Asi el chip del menu nunca dice una cosa y el catalogo otra. */
+export const EVENTO_ANIMAL = "kenypets:animal";
+export const EVENTO_VISTA = "kenypets:vista";
+
+const pedirAnimal = (valor) => {
+  window.dispatchEvent(new CustomEvent(EVENTO_ANIMAL, { detail: valor }));
+};
+
+const WHATSAPP = "https://wa.me/5491122531821";
+
+/* El mismo icono de WhatsApp que usa About, para no inventar otro. */
+const IconoWsp = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+  </svg>
+);
+
+/* Perros / Gatos: el mismo par en el menu del celular y en el panel de
+   la compu. Tocar el que esta puesto lo apaga, igual que en el catalogo. */
+const ChipsAnimal = ({ animal, clase }) => (
+  <div className={clase} role="group" aria-label="Para qué animal">
+    {[
+      ["perro", "Perros"],
+      ["gato", "Gatos"],
+    ].map(([valor, texto]) => (
+      <button
+        key={valor}
+        type="button"
+        className="navbar__chip"
+        aria-pressed={animal === valor}
+        onClick={() => pedirAnimal(animal === valor ? "todos" : valor)}
+      >
+        {iconoDeCategoria(valor === "gato" ? "Gatos" : "Perros", { tam: 20 })}
+        {texto}
+      </button>
+    ))}
+  </div>
+);
 
 /* CUANTAS COLUMNAS LLEVA EL PANEL
    ===============================
@@ -78,6 +126,17 @@ const Navbar = () => {
   const [seccion, setSeccion] = useState(null);
   const cuentaRef = useRef(null);
   const productosRef = useRef(null);
+  /* EL MARCADOR QUE SE DESLIZA
+     La pastilla malva de atras de la palabra no se prende y se apaga
+     en cada link: es una sola que viaja de uno a otro. Sigue al mouse
+     y al foco del teclado, y cuando se va vuelve a la palabra activa
+     (la seccion que se esta mirando o el panel abierto). Si no hay
+     ninguna activa, se esconde. */
+  const linksRef = useRef(null);
+  const sobreLinks = useRef(false);
+  const [pildora, setPildora] = useState({ x: 0, w: 0, y: 0, h: 0, ver: false });
+  // Que animal tiene puesto el catalogo ("todos", "perro" o "gato").
+  const [animal, setAnimal] = useState("todos");
 
   const { logueado, usuario, tieneDescuento, abrirModal, logout } = useAuth();
   const { abrirPanel, cantidad } = useFavoritos();
@@ -90,6 +149,49 @@ const Navbar = () => {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const apuntar = (el) => {
+    const caja = linksRef.current;
+    if (!el || !caja) return setPildora((p) => ({ ...p, ver: false }));
+    // offsetLeft/Top son relativos al contenedor (position: relative), asi
+    // no dependen del scroll ni del tamaño de la ventana.
+    setPildora({
+      x: el.offsetLeft - 12,
+      w: el.offsetWidth + 24,
+      y: el.offsetTop - 7,
+      h: el.offsetHeight + 12,
+      ver: true,
+    });
+  };
+
+  const volverAlActivo = () => {
+    sobreLinks.current = false;
+    apuntar(
+      linksRef.current?.querySelector('[data-aca], [aria-expanded="true"]') || null
+    );
+  };
+
+  const alApuntar = (e) => {
+    const el = e.target.closest(
+      ".navbar__links > a, .navbar__links > button, .navbar__productos > a, .navbar__productos > button"
+    );
+    if (!el) return;
+    sobreLinks.current = true;
+    apuntar(el);
+  };
+
+  // Cuando cambia la seccion o el panel y nadie esta encima, la pastilla
+  // se va a donde corresponde.
+  useEffect(() => {
+    if (!sobreLinks.current) volverAlActivo();
+  }, [seccion, menuProductos, logueado, categorias.length]);
+
+  // El catalogo avisa cuando cambia su filtro de animal (ver EVENTO_VISTA).
+  useEffect(() => {
+    const alCambiar = (e) => setAnimal(e.detail?.animal || "todos");
+    window.addEventListener(EVENTO_VISTA, alCambiar);
+    return () => window.removeEventListener(EVENTO_VISTA, alCambiar);
   }, []);
 
   // Cierra el menu de la cuenta al hacer clic afuera
@@ -198,15 +300,21 @@ const Navbar = () => {
     <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""} ${menuOpen ? "navbar--menu-open" : ""}`}>
 
 
-      {/* ☰ Hamburguesa izquierda */}
-      <div
+      {/* Hamburguesa: un boton de verdad (antes era un div, y no se
+          llegaba con el teclado ni la anunciaba un lector de pantalla).
+          Las tres rayas se vuelven una X cuando el menu esta abierto. */}
+      <button
+        type="button"
         className={`navbar__toggle ${menuOpen ? "open" : ""}`}
-        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? "Cerrar el menú" : "Abrir el menú"}
+        aria-expanded={menuOpen}
+        aria-controls="menu-celular"
+        onClick={() => setMenuOpen((v) => !v)}
       >
         <span></span>
         <span></span>
         <span></span>
-      </div>
+      </button>
 
       {/* 🐾 Logo derecha */}
       <a href="#home"  className="navbar__logo">
@@ -221,7 +329,24 @@ const Navbar = () => {
 
           Lo que gana el lugar es el panel de categorias: la barra pasa
           de nombrar secciones a mostrar lo que se vende. */}
-      <div className="navbar__links">
+      <div
+        className="navbar__links"
+        ref={linksRef}
+        onMouseOver={alApuntar}
+        onFocus={alApuntar}
+        onMouseLeave={volverAlActivo}
+        onBlur={volverAlActivo}
+      >
+        <span
+          className="navbar__pildora"
+          aria-hidden="true"
+          style={{
+            width: pildora.w,
+            height: pildora.h,
+            transform: `translate(${pildora.x}px, ${pildora.y}px)`,
+            opacity: pildora.ver ? 1 : 0,
+          }}
+        />
         <div className="navbar__productos" ref={productosRef}>
           {/* Sin categorias --la API todavia no contesto, o se cayo--
               "Productos" es un enlace comun que baja al catalogo. Si
@@ -248,6 +373,23 @@ const Navbar = () => {
 
           {menuProductos && categorias.length > 0 && (
             <div className="navbar__menu" id="menu-categorias">
+              {/* Keny se asoma por el costado, de atras del panel. El
+                  panel es lo ultimo que se pinta, asi que lo tapa. */}
+              <img
+                className="navbar__menu-keny"
+                src={kenyLado}
+                alt=""
+                width="107"
+                height="134"
+                aria-hidden="true"
+              />
+
+              <div className="navbar__menu-caja">
+              <div className="navbar__menu-cabeza">
+                <p className="navbar__menu-titulo">¿Qué buscás para tu mascota?</p>
+                <ChipsAnimal animal={animal} clase="navbar__chips navbar__chips--chico" />
+              </div>
+
               <div
                 className="navbar__menu-grilla"
                 style={{ "--columnas": columnas(categorias.length) }}
@@ -259,13 +401,7 @@ const Navbar = () => {
                     href="#products"
                     onClick={() => elegirCategoria(c.nombre)}
                   >
-                    <img
-                      src={urlImagen(c.foto.imagen, 400)}
-                      alt=""
-                      width="282"
-                      height="212"
-                      loading="lazy"
-                    />
+                    <span className="navbar__tarjeta-icono"><IconoMenu nombre={c.nombre} tam={44} /></span>
                     <span className="navbar__tarjeta-nombre">{c.nombre}</span>
                   </a>
                 ))}
@@ -278,6 +414,7 @@ const Navbar = () => {
               >
                 Ver el catálogo completo <span aria-hidden="true">→</span>
               </a>
+              </div>
             </div>
           )}
         </div>
@@ -319,6 +456,7 @@ const Navbar = () => {
               onClick={() => abrirModal("registro")}
             >
               Registrate
+              <em className="navbar__sticker" aria-hidden="true">20% OFF</em>
             </button>
           </>
         ) : (
@@ -355,114 +493,107 @@ const Navbar = () => {
         )}
       </div>
 
-      {/* Sidebar */}
-    
+      {/* EL MENU DEL CELULAR
+          Un panel violeta que se abre en circulo desde la hamburguesa y
+          mete sus cosas de a una. Arriba lo que la persona vino a hacer
+          (elegir para quien y que), abajo lo que la lleva a registrarse.
+          Cerrado esta inert: no se llega con el teclado ni lo lee un
+          lector de pantalla, aunque siga en el DOM para poder animarlo. */}
       <div
-        className={`navbar__sidebar ${menuOpen ? "open" : ""}`}
-        onClick={() => setMenuOpen(false)}
+        className={`navbar__panel ${menuOpen ? "open" : ""}`}
+        id="menu-celular"
+        inert={!menuOpen}
       >
-      {/* ❌ BOTON CERRAR */}
-          <button
-    className="navbar__close"
-    /* El boton es solo la cruz dibujada, sin texto adentro, asi que un
-       lector de pantalla anunciaba "boton" y nada mas. */
-    aria-label="Cerrar menú"
-    onClick={(e) => {
-      e.stopPropagation();
-      setMenuOpen(false);
-    }}
-  >
-    <Cerrar tam={18} />
-  </button>
-        <div
-          className="navbar__sidebar-content"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="sidebar__logo">
-            <img src={logo} alt="Kenypets Logo" />
-          </div>
+        <div className="navbar__panel-scroll">
+          <p className="navbar__saludo" style={{ "--i": 0 }}>
+            ¿Qué buscás para tu mascota?
+            <small>Elegí para quién es y qué necesita.</small>
+          </p>
 
-          {/* "Inicio" no esta: el logo de arriba ya vuelve al inicio,
-              aca y en la barra de escritorio.
+          <ChipsAnimal animal={animal} clase="navbar__chips" />
 
-              "Politicas de devolucion" si se queda, aunque la saque de
-              la barra de escritorio. Ahi el problema era el ancho --se
-              comia el lugar de las otras dos palabras juntas-- y aca
-              no hay ancho que repartir: la lista crece para abajo. */}
-          <a onClick={() => setMenuOpen(false)} href="#products">Productos</a>
-
-          {/* Las categorias, abiertas en el lugar. No se esconden
-              detras de otro toque: en una lista vertical no estorban y
-              son lo que la persona vino a buscar. */}
           {categorias.length > 0 && (
-            <div className="sidebar__categorias">
-              {categorias.map((c) => (
-                <a
-                  key={c.nombre}
-                  href="#products"
-                  onClick={() => elegirCategoria(c.nombre)}
-                >
-                  {/* 20 y no 16: la fila mide 44px y el icono tenia
-                      lugar de sobra. A 16 se veia chico y suelto. */}
-                  {iconoDeCategoria(c.nombre, { tam: 20 })}
-                  {c.nombre}
-                </a>
-              ))}
-            </div>
+            <>
+              <p className="navbar__rotulo" style={{ "--i": 2 }}>Categorías</p>
+              <div className="navbar__panel-grilla">
+                {categorias.map((c, k) => (
+                  <a
+                    key={c.nombre}
+                    className="navbar__panel-cat"
+                    style={{ "--i": 3 + Math.floor(k / 2) }}
+                    href="#products"
+                    onClick={() => elegirCategoria(c.nombre)}
+                  >
+                    <span className="navbar__panel-cat-icono"><IconoMenu nombre={c.nombre} tam={30} /></span>
+                    <span>{c.nombre}</span>
+                  </a>
+                ))}
+              </div>
+            </>
           )}
 
-          <a onClick={() => setMenuOpen(false)} href="#about">Quiénes Somos</a>
+          <ul className="navbar__panel-lista" style={{ "--i": 8 }}>
+            <li><a onClick={() => setMenuOpen(false)} href="#about"><Huella tam={16} />Quiénes somos</a></li>
+            {!logueado ? (
+              <li><a onClick={() => setMenuOpen(false)} href="#contact"><Huella tam={16} />Contacto</a></li>
+            ) : (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    abrirPanel();
+                  }}
+                >
+                  <Huella tam={16} />
+                  Favoritos {cantidad > 0 && <span>({cantidad})</span>}
+                </button>
+              </li>
+            )}
+            <li><a onClick={() => setMenuOpen(false)} href="#politic"><Huella tam={16} />Políticas de devolución</a></li>
+            {!logueado && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    abrirModal("login");
+                  }}
+                >
+                  <Huella tam={16} />
+                  Iniciar sesión
+                </button>
+              </li>
+            )}
+          </ul>
+        </div>
+
+        {/* El pie queda fijo abajo: lo que lleva a registrarse no se
+            esconde detras del scroll. Keny se asoma por arriba del
+            boton. */}
+        <div className="navbar__panel-pie" style={{ "--i": 9 }}>
+          <img className="navbar__panel-keny" src={kenyAsoma} alt="" width="118" height="111" aria-hidden="true" />
           {!logueado ? (
-            <a onClick={() => setMenuOpen(false)} href="#contact">Contacto</a>
-          ) : (
             <button
-              className="navbar__sesion"
+              type="button"
+              className="navbar__panel-reg"
               onClick={() => {
                 setMenuOpen(false);
-                abrirPanel();
+                abrirModal("registro");
               }}
             >
-              Favoritos {cantidad > 0 && <span>({cantidad})</span>}
+              Registrate
+              <em className="navbar__sticker" aria-hidden="true">20% OFF</em>
             </button>
-          )}
-          <a onClick={() => setMenuOpen(false)} href="#politic">Políticas de devolución</a>
-
-          {/* Accesos a la cuenta: en mobil el navbar no tiene lugar,
-              asi que viven aca adentro. */}
-          {!logueado ? (
-            <>
-              <button
-                className="navbar__sesion navbar__sesion--destacado"
-                onClick={() => {
-                  setMenuOpen(false);
-                  abrirModal("registro");
-                }}
-              >
-                Registrate <Huella tam={14} />
-              </button>
-              <button
-                className="navbar__sesion"
-                onClick={() => {
-                  setMenuOpen(false);
-                  abrirModal("login");
-                }}
-              >
-                Iniciar sesión
-              </button>
-            </>
           ) : (
-            <>
-              <p className="navbar__sidebar-cuenta">
+            <div className="navbar__panel-cuenta">
+              <p>
                 <strong>{primerNombre}</strong>
-                {usuario?.email}
-                {tieneDescuento && (
-                  <span className="navbar__sidebar-badge">
-                    20% en tu primer pedido
-                  </span>
-                )}
+                {tieneDescuento && <span>20% en tu primer pedido</span>}
               </p>
               <button
-                className="navbar__sesion"
+                type="button"
+                className="navbar__panel-reg"
                 onClick={() => {
                   setMenuOpen(false);
                   logout();
@@ -470,8 +601,17 @@ const Navbar = () => {
               >
                 Cerrar sesión
               </button>
-            </>
+            </div>
           )}
+          <a
+            className="navbar__panel-wsp"
+            href={WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Escribinos por WhatsApp"
+          >
+            <IconoWsp />
+          </a>
         </div>
       </div>
 

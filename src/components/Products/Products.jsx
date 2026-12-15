@@ -5,7 +5,7 @@ import { urlImagen } from "../../utils/imagen";
 import { urlProducto, urlProductoAbsoluta, alClickLink } from "../../utils/rutas";
 import { iconoDeCategoria, Corazon, Lupa, Cerrar, Flecha } from "../Iconos/Iconos";
 import { useCatalogo } from "../../context/CatalogoContext";
-import { EVENTO_CATEGORIA } from "../Navbar/Navbar";
+import { EVENTO_CATEGORIA, EVENTO_ANIMAL, EVENTO_VISTA } from "../Navbar/Navbar";
 import "./Products.scss";
 
 const WHATSAPP_NUMBER = "5491122531821";
@@ -151,6 +151,24 @@ const Products = () => {
     window.addEventListener(EVENTO_CATEGORIA, alPedir);
     return () => window.removeEventListener(EVENTO_CATEGORIA, alPedir);
   }, []);
+
+  // El menu tambien puede pedir un animal (los chips Perros / Gatos de
+  // adentro del menu), y avisa de vuelta cada vez que cambia el filtro
+  // para que el chip del menu y el del catalogo digan lo mismo.
+  useEffect(() => {
+    const alPedir = (e) => {
+      const valor = e.detail;
+      if (!["todos", "perro", "gato"].includes(valor)) return;
+      setAnimal(valor);
+      setPagina(1);
+    };
+    window.addEventListener(EVENTO_ANIMAL, alPedir);
+    return () => window.removeEventListener(EVENTO_ANIMAL, alPedir);
+  }, []);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(EVENTO_VISTA, { detail: { animal } }));
+  }, [animal]);
 
   // Las categorias salen de los productos que llegaron, no de una lista fija:
   // si mañana agregas "Alimentos" en la base, el filtro aparece solo.
