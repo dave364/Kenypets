@@ -6,6 +6,12 @@
   --color-pink: #854F6C;
   --color-beige: #DFB6B2;
   --color-light: #FBE4D8;
+  /* El crema casi blanco: la superficie de lo que no lleva foto detras
+     (ventanas, tarjetas, campos). El blanco puro queda solo detras de
+     fotos y logos que ya vienen con fondo blanco. */
+  --color-paper: #FFF8F3;
+  /* Sombras: el violeta oscuro de la paleta, no negro. */
+  --sombra-color: 25, 0, 25;
 
   /* 🧠 Variables semánticas (uso real) */
   --brand-primary: var(--color-purple);

@@ -236,7 +236,7 @@
     transition: right 0.4s ease, top 0.3s ease, height 0.3s ease;
     z-index: 999;
   .navbar {
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    box-shadow: 0 2px 10px rgba(var(--sombra-color), 0.06);
 }
 
   }
@@ -291,17 +291,17 @@
     justify-content: space-between;
     align-items: center;
 
-    border-bottom: 1px solid rgba(0,0,0,0.15);
+    border-bottom: 1px solid rgba(var(--sombra-color), 0.15);
   }
 
   .navbar__sidebar-content a:first-child {
-    border-top: 1px solid rgba(0,0,0,0.15);
+    border-top: 1px solid rgba(var(--sombra-color), 0.15);
   }
 
   @include puntero-fino {
     .navbar__sidebar-content a:hover {
     color: var(--brand-secondary);
-    background: rgba(0,0,0,0.03);
+    background: rgba(var(--sombra-color), 0.03);
     }
   }
 
@@ -365,8 +365,8 @@
   padding: 0 5px;
   border-radius: 999px;
   background: var(--brand-secondary);
-  color: #fff;
-  font-family: sans-serif;
+  color: var(--color-light);
+  font-family: var(--text-font);
   font-size: 0.68rem;
   font-weight: 800;
 }

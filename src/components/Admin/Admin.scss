@@ -8,7 +8,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--color-light);
-  font-family: sans-serif;
+  font-family: var(--text-font);
   color: var(--color-dark);
   padding-bottom: 3rem;
 }
@@ -22,7 +22,7 @@
 }
 
 .admin__login-card {
-  background: #fff;
+  background: var(--color-paper);
   border-radius: 20px;
   padding: 2.5rem 2rem;
   width: 100%;
@@ -156,7 +156,7 @@
   border: 2px solid var(--color-purple);
   background: transparent;
   color: var(--color-purple);
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 600;
   font-size: 0.88rem;
   cursor: pointer;
@@ -217,7 +217,7 @@
 
 /* --- TABLA --- */
 .admin__tabla-wrap {
-  background: #fff;
+  background: var(--color-paper);
   border-radius: 16px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -255,7 +255,7 @@
   display: inline-block;
   margin-left: 0.5rem;
   background: var(--brand-secondary);
-  color: #fff;
+  color: var(--color-light);
   font-size: 0.65rem;
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
@@ -287,7 +287,7 @@
 }
 
 .admin__modal {
-  background: #fff;
+  background: var(--color-paper);
   border-radius: 20px;
   padding: 2rem;
   width: 100%;
@@ -453,7 +453,7 @@
     height: 26px;
     border-radius: 50%;
     border: 1.5px solid var(--color-beige);
-    background: #fff;
+    background: var(--color-paper);
     color: var(--color-purple);
     font-size: 0.65rem;
     cursor: pointer;
@@ -520,10 +520,10 @@
   padding: 0.6rem 0.8rem;
   border: 1.5px solid var(--color-beige);
   border-radius: 10px;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-size: 0.95rem;
   color: var(--color-darkest);
-  background: #fff;
+  background: var(--color-paper);
   box-sizing: border-box;
 
   &:focus {
@@ -564,7 +564,7 @@
 }
 
 .admin__pedido {
-  background: #fff;
+  background: var(--color-paper);
   border-radius: 14px;
   box-shadow: 0 4px 20px rgba(82, 43, 91, 0.08);
   overflow: hidden;
@@ -739,7 +739,7 @@
 }
 
 .resumen__tarjeta {
-  background: #fff;
+  background: var(--color-paper);
   border-radius: 16px;
   padding: 1rem;
   box-shadow: 0 4px 20px rgba(82, 43, 91, 0.08);
@@ -786,7 +786,7 @@
 }
 
 .resumen__estado {
-  background: #fff;
+  background: var(--color-paper);
   border-radius: 12px;
   padding: 0.6rem 0.75rem;
   display: grid;
@@ -805,7 +805,7 @@
 }
 
 .resumen__bloque {
-  background: #fff;
+  background: var(--color-paper);
   border-radius: 16px;
   padding: 1rem 1rem 1.1rem;
   box-shadow: 0 4px 20px rgba(82, 43, 91, 0.08);

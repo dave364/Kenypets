@@ -110,7 +110,7 @@
   box-shadow: 0 8px 20px rgba(25, 0, 25, 0.28);
 
   @include puntero-fino {
-    &:hover { background: #fff; }
+    &:hover { background: var(--color-paper); }
   }
 }
 
@@ -588,7 +588,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1.2rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 10px 25px rgba(var(--sombra-color), 0.15);
 }
 
 .promo__text {

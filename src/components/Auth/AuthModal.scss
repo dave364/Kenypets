@@ -24,7 +24,7 @@
   padding: 2rem 1.5rem 1.5rem;
   width: 100%;
   max-width: 400px;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   color: var(--color-dark);
   box-shadow: 0 14px 50px rgba(82, 43, 91, 0.3);
   animation: auth-aparecer 0.22s ease;
@@ -58,7 +58,7 @@
 }
 
 .auth-modal__promo {
-  background: #fff;
+  background: var(--color-paper);
   border: 1.5px dashed var(--brand-secondary);
   border-radius: 14px;
   padding: 0.7rem 0.9rem;
@@ -87,9 +87,9 @@
     border-radius: 12px;
     /* 16px evita que iOS haga zoom al enfocar el campo */
     font-size: 16px;
-    font-family: sans-serif;
+    font-family: var(--text-font);
     color: var(--color-darkest);
-    background: #fff;
+    background: var(--color-paper);
     box-sizing: border-box;
 
     &:focus { outline: none; border-color: var(--color-purple); }
@@ -141,7 +141,7 @@
   border: 2px solid var(--color-purple);
   background: transparent;
   color: var(--color-purple);
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
@@ -232,7 +232,7 @@
   border: 2px solid var(--color-purple);
   background: transparent;
   color: var(--color-purple);
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
@@ -249,7 +249,7 @@
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 0;
-  background: #fff;
+  background: var(--color-paper);
   border-radius: 14px;
   box-shadow: 0 8px 30px rgba(82, 43, 91, 0.2);
   padding: 0.5rem;
@@ -272,7 +272,7 @@
     border: none;
     background: transparent;
     padding: 0.6rem 0.75rem;
-    font-family: sans-serif;
+    font-family: var(--text-font);
     font-size: 0.85rem;
     color: var(--color-dark);
     cursor: pointer;
@@ -316,7 +316,7 @@
     color: var(--text-dark);
     background: transparent;
     border: none;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(var(--sombra-color), 0.15);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -325,7 +325,7 @@
     @include puntero-fino {
       &:hover {
       color: var(--brand-secondary);
-      background: rgba(0, 0, 0, 0.03);
+      background: rgba(var(--sombra-color), 0.03);
       }
     }
   }
@@ -339,7 +339,7 @@
   .navbar__sidebar-cuenta {
     padding: 1.1rem 1.5rem 0.4rem;
     margin: 0;
-    font-family: sans-serif;
+    font-family: var(--text-font);
     font-size: 0.8rem;
     color: var(--color-purple);
     word-break: break-word;

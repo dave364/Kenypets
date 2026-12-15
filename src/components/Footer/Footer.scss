@@ -9,7 +9,7 @@
 .footer {
   background: var(--color-darkest);
   color: var(--color-light);
-  font-family: sans-serif;
+  font-family: var(--text-font);
   padding-block: 2.5rem 0;
   padding-inline: max(2rem, calc((100% - var(--ancho-max)) / 2));
   overflow: hidden;

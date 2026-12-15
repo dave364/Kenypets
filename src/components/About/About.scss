@@ -66,7 +66,7 @@
   transition: transform 0.3s ease;
 
   span {
-    font-family: sans-serif;
+    font-family: var(--text-font);
     font-size: 0.82rem;
     font-weight: 700;
     color: var(--color-dark);
@@ -137,7 +137,7 @@
     font-size: 0.75rem;
     letter-spacing: 3px;
     color: var(--brand-secondary);
-    font-family: sans-serif;
+    font-family: var(--text-font);
     font-weight: 700;
     text-transform: uppercase;
   }
@@ -157,7 +157,7 @@
 
   p {
     font-size: 0.95rem;
-    font-family: sans-serif;
+    font-family: var(--text-font);
     color: var(--color-purple);
     line-height: 1.75;
     margin: 0 0 1rem;
@@ -179,7 +179,7 @@
   border-radius: 999px;
   background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
   color: #fff;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 700;
   font-size: 0.88rem;
   text-decoration: none;
@@ -250,7 +250,7 @@
 
 .about__stat-label {
   font-size: 0.78rem;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 600;
   color: var(--brand-secondary);
   text-transform: uppercase;
@@ -465,7 +465,7 @@
 
   small {
     display: block;
-    font-family: sans-serif;
+    font-family: var(--text-font);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 3px;
@@ -602,11 +602,11 @@
   gap: 0.6rem;
   padding: 0.85rem 1.6rem;
   border-radius: 999px;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 700;
   font-size: 0.95rem;
   text-decoration: none;
-  color: #fff;
+  color: var(--color-light);
   transition: transform 0.2s ease, opacity 0.2s ease;
 
   @include puntero-fino {

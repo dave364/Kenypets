@@ -28,7 +28,7 @@
     font-size: 0.75rem;
     letter-spacing: 3px;
     color: var(--brand-secondary);
-    font-family: sans-serif;
+    font-family: var(--text-font);
     font-weight: 700;
     text-transform: uppercase;
   }
@@ -48,7 +48,7 @@
     font-size: 1rem;
     line-height: 1.55;
     color: var(--color-purple);
-    font-family: sans-serif;
+    font-family: var(--text-font);
     margin: 0;
     max-width: 56ch;
   }
@@ -70,8 +70,8 @@
     padding: 0.8rem 2.75rem 0.8rem 2.6rem;
     border-radius: 999px;
     border: 2px solid var(--color-beige);
-    background: #fff;
-    font-family: sans-serif;
+    background: var(--color-paper);
+    font-family: var(--text-font);
     font-size: 1rem; // 16px: evita que el iPhone haga zoom al tocar
     color: var(--color-dark);
     -webkit-appearance: none;
@@ -146,7 +146,7 @@
 }
 
 .products__animales-titulo {
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -185,7 +185,7 @@
   border: 2px solid var(--color-purple);
   background: transparent;
   color: var(--color-purple);
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
@@ -271,10 +271,10 @@
   top: 1rem;
   right: 1rem;
   background: var(--brand-secondary);
-  color: #fff;
+  color: var(--color-light);
   font-size: 0.7rem;
   font-weight: 700;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
   letter-spacing: 0.5px;
@@ -319,7 +319,7 @@
 
 .product-card__category {
   font-size: 0.72rem;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -353,7 +353,7 @@ a.product-card__image-wrap {
 
 .product-card__desc {
   font-size: 0.85rem;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   color: var(--color-purple);
   line-height: 1.5;
   margin: 0;
@@ -375,7 +375,7 @@ a.product-card__image-wrap {
   border: none;
   background: transparent;
   padding: 0.2rem 0 0;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--color-purple);
@@ -388,6 +388,10 @@ a.product-card__image-wrap {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
+  /* Si el precio y los botones no entran en una fila (tres tarjetas por
+     fila en tablet, con la tipografia ancha del sistema), los botones
+     bajan en vez de salirse de la tarjeta. */
+  flex-wrap: wrap;
   padding-top: 0.75rem;
   border-top: 1px solid var(--color-beige);
 }
@@ -395,7 +399,7 @@ a.product-card__image-wrap {
 .product-card__price {
   font-size: 1.2rem;
   font-weight: 800;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   color: var(--color-dark);
 }
 
@@ -409,7 +413,7 @@ a.product-card__image-wrap {
   padding: 0.55rem 1rem;
   border-radius: 999px;
   font-size: 0.85rem;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
@@ -424,6 +428,7 @@ a.product-card__image-wrap {
      pasar el mouse por encima. Si lo medis con el cursor encima vas a
      ver un salto que no existe.) */
   min-width: 7.6em;
+  max-width: 100%;
 
   @include puntero-fino {
     &:hover {
@@ -441,7 +446,7 @@ a.product-card__image-wrap {
 .products__estado {
   text-align: center;
   padding: 3rem 1rem;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   color: var(--color-purple);
 
   p {
@@ -597,6 +602,10 @@ a.product-card__image-wrap {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  /* Sin esto, el contenido (el boton, que no parte su texto) empuja a
+     la tarjeta mas ancha que su columna cuando la tipografia del
+     sistema es ancha: pasaba 5px en tablet. */
+  min-width: 0;
 }
 
 .product-card__btn-wsp {
@@ -678,7 +687,7 @@ a.product-card__image-wrap {
   transition: transform 0.18s ease, background 0.18s ease;
 
   @include puntero-fino {
-    &:hover { transform: scale(1.12); background: #fff; }
+    &:hover { transform: scale(1.12); background: var(--color-paper); }
   }
   /* Icono chico: necesita achicarse mas que un boton para que se note.
      El :not(:disabled) esta para igualar la especificidad de la regla
@@ -739,7 +748,7 @@ a.product-card__image-wrap {
 
 .products__paginador-info {
   margin: 0;
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-size: 0.85rem;
   color: var(--color-purple);
 }
@@ -758,9 +767,9 @@ a.product-card__image-wrap {
   padding: 0 0.6rem;
   border-radius: 999px;
   border: 2px solid var(--color-beige);
-  background: #fff;
+  background: var(--color-paper);
   color: var(--color-purple);
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
@@ -802,7 +811,7 @@ a.product-card__image-wrap {
   min-width: 20px;
   text-align: center;
   color: var(--color-purple);
-  font-family: sans-serif;
+  font-family: var(--text-font);
   font-weight: 700;
 }
 
@@ -836,7 +845,7 @@ a.product-card__image-wrap {
     padding: 0.7rem 1rem;
     border-radius: 999px;
     border: 2px solid var(--color-purple);
-    background: #fff;
+    background: var(--color-paper);
     color: var(--color-purple);
     font-family: var(--brand-font);
     font-weight: 800;
