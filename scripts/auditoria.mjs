@@ -217,8 +217,8 @@ async function principal() {
     p.errores.forEach((e) => mal(`ficha: error en la pagina: ${e}`));
     await p.close();
 
-    console.log("\nPrivacidad y terminos");
-    for (const [ruta, titulo] of [["/privacidad", "Política de privacidad"], ["/terminos", "Términos y condiciones"]]) {
+    console.log("\nPaginas sueltas");
+    for (const [ruta, titulo] of [["/hecha-por", "Cómo está hecha esta tienda"], ["/privacidad", "Política de privacidad"], ["/terminos", "Términos y condiciones"]]) {
       for (const [nombre, ancho, alto] of [ANCHOS[0], ANCHOS[2]]) {
         const pl = await nuevaPagina(navegador, ancho, alto, ruta);
         await pl.goto(base + ruta, { waitUntil: "networkidle" });

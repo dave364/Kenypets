@@ -51,16 +51,31 @@ const LO_QUE_HACE = [
 ];
 
 const CON_QUE = [
-  ["La tienda", "React y Vite, con los estilos escritos a mano en SCSS. Sin framework de CSS ni biblioteca de componentes: cada pieza es de esta marca y de ninguna otra. En la versión publicada, ese mismo código corre sobre Preact: el JavaScript pesa un 60% menos y en un celular con 4G la página se dibuja un tercio de segundo antes."],
+  ["La tienda", "React y Vite, con los estilos escritos a mano en SCSS. Sin framework de CSS ni biblioteca de componentes: cada pieza es de esta marca y de ninguna otra. En la versión publicada, ese mismo código corre sobre Preact, que hace lo mismo con mucho menos peso."],
   ["La API", "Node con Express. Todo lo que entra se valida con Zod antes de tocar la base, las sesiones van con JWT y las contraseñas se guardan con bcrypt."],
-  ["La base", "PostgreSQL en Neon. Todas las consultas son parametrizadas: no hay forma de inyectar SQL."],
+  ["La base", "PostgreSQL en Neon, con la conexión cifrada y el certificado verificado. Todas las consultas son parametrizadas: no hay forma de inyectar SQL."],
   ["Las imágenes", "Cloudinary, con la firma de subida generada en el servidor para que nadie pueda subir desde afuera."],
   ["Dónde vive", "La tienda en Cloudflare, la API en Render y los mails por Brevo."],
 ];
 
+/* Lo que se puede medir. Cada renglon sale de una medicion o de una
+   revision que se puede repetir, no de una promesa:
+   - Velocidad: mediana de 11 cargas con un celular de gama media
+     simulado (CPU 4x mas lenta, 4G con 150 ms y 1,6 Mbps), el 14/12.
+     Ver claude/velocidad-kenypets.md en el proyecto.
+   - Accesibilidad y la auditoria: npm run auditoria.
+   - Privacidad: no hay ni una cookie en los dos repositorios.
+   Si alguno deja de ser cierto, se corrige aca. */
+const MEDIDO = [
+  ["Velocidad", <>En un celular de gama media con 4G flojo, la página se dibuja en 0,86 segundos y los productos aparecen en 1,16. Todo el JavaScript pesa 35 KB.</>],
+  ["Accesibilidad", <>Cero problemas en la revisión automática de accesibilidad, en celular, tablet y escritorio. Se recorre entera con el teclado: Escape cierra cualquier ventana y el foco vuelve a donde estaba.</>],
+  ["Privacidad", <>Sin cookies, sin estadísticas y sin publicidad. La <a href={`${BASE}privacidad`}>política de privacidad</a> y los <a href={`${BASE}terminos`}>términos</a> están escritos a partir de lo que la tienda guarda de verdad.</>],
+  ["Antes de cada cambio", <>Una auditoría automática construye la tienda, la recorre en un navegador y revisa que se dibuje, que se pueda comprar, la accesibilidad y que nada se salga de la pantalla.</>],
+];
+
 const EL_DETALLE = [
   "El logo está redibujado en SVG y se arma solo al cargar: el aro, el techo, la chimenea, las paredes, el gato y el corazón, en ese orden.",
-  "Los iconos están dibujados para esta tienda. No hay un solo emoji: los emojis los dibuja Apple o Google y se ven distinto en cada teléfono.",
+  "Los íconos son de Phosphor, una colección de licencia abierta, en dos pesos: rellenos para lo que ilustra y de trazo para los botones. La huella es propia. No hay un solo emoji: los emojis los dibuja Apple o Google y se ven distinto en cada teléfono.",
   "Si el visitante pidió menos movimiento en su sistema, no se mueve nada y no queda un solo texto escondido esperando una animación.",
   "Todo lo que se toca mide 44 píxeles, que es lo que mide un dedo.",
   "Verificado a 320, 390, 768, 1024 y 1440 de ancho: sin desbordes y con el botón principal siempre en la primera pantalla.",
@@ -120,6 +135,18 @@ const HechaPor = () => {
             <li key={d}>{d}</li>
           ))}
         </ul>
+      </section>
+
+      <section className="hecha__bloque hecha__bloque--oscuro">
+        <h2>Lo que se puede medir</h2>
+        <dl className="hecha__stack">
+          {MEDIDO.map(([que, como]) => (
+            <div key={que}>
+              <dt>{que}</dt>
+              <dd>{como}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="hecha__cierre">

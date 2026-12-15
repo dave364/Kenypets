@@ -3,11 +3,13 @@ import { useAuth } from "../../context/AuthContext";
 import { normalizarTelefono, telefonoParece, digitosLocales } from "../../utils/telefono";
 import "./AuthModal.scss";
 import { Cerrar, Huella, Ojo } from "../Iconos/Iconos";
+import { useCerrarConEscape } from "../../utils/useCerrarConEscape";
 
 const API_URL = import.meta.env.VITE_API_URL || "https://kenypets-api.onrender.com";
 
 const AuthModal = () => {
   const { modal, cerrarModal, abrirModal, login, registro } = useAuth();
+  useCerrarConEscape(Boolean(modal), cerrarModal);
 
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");

@@ -5,6 +5,7 @@ import { normalizarTelefono, telefonoParece } from "../../utils/telefono";
 import { urlImagen } from "../../utils/imagen";
 import "./Cart.scss";
 import { Cerrar, Huella, Listo } from "../Iconos/Iconos";
+import { useCerrarConEscape } from "../../utils/useCerrarConEscape";
 
 const API_URL = import.meta.env.VITE_API_URL || "https://kenypets-api.onrender.com";
 const WHATSAPP_NUMBER = "5491122531821";
@@ -61,6 +62,7 @@ const Cart = () => {
       setTelefono(usuario?.telefono || "");
     }
   };
+  useCerrarConEscape(abierto, cerrar);
 
 
   const confirmar = async () => {

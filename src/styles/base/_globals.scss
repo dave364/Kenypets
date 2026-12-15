@@ -45,6 +45,17 @@ body {
   padding-bottom: calc(var(--cinta-alto) + env(safe-area-inset-bottom, 0px));
 }
 
+/* Pero la cinta no esta en todas las paginas: /hecha-por, /privacidad,
+   /terminos, el panel y "no existe" no la llevan, y ahi ese alto quedaba
+   como una franja vacia debajo del ultimo bloque. Donde no hay cinta se
+   devuelve el espacio. Escrito al reves (":not(:has())") a proposito: un
+   navegador que no entiende :has() ignora esta regla y se queda con la de
+   arriba, que es como estaba antes. Nunca puede quedar la cinta tapando
+   algo. */
+body:not(:has(.cinta)) {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 /* `manipulation` saca los ~300 ms que el navegador espera para ver si venía
    un doble toque para hacer zoom: el botón responde apenas lo tocás.
    `user-select` evita que al dejar el dedo apoyado se seleccione el texto

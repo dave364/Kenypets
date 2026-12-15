@@ -5,6 +5,7 @@ import { useFavoritos } from "../../context/FavoritosContext";
 import { Cerrar, Huella, Flecha, iconoDeCategoria } from "../Iconos/Iconos";
 import { useCatalogo } from "../../context/CatalogoContext";
 import { urlImagen } from "../../utils/imagen";
+import { useCerrarConEscape } from "../../utils/useCerrarConEscape";
 
 /* ELEGIR UNA CATEGORIA DESDE EL NAVBAR
    ====================================
@@ -66,6 +67,8 @@ const SECCIONES = ["products", "about", "contact"];
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  // El menu del celular tambien se cierra con Escape (ver useCerrarConEscape).
+  useCerrarConEscape(menuOpen, () => setMenuOpen(false));
   const [scrolled, setScrolled] = useState(false);
   const [menuCuenta, setMenuCuenta] = useState(false);
   // El panel de categorias que cuelga de "Productos".

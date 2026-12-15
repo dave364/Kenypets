@@ -4,6 +4,7 @@ import { useCart } from "../../context/CartContext";
 import { urlImagen } from "../../utils/imagen";
 import "./FavoritosModal.scss";
 import { Cerrar, Corazon } from "../Iconos/Iconos";
+import { useCerrarConEscape } from "../../utils/useCerrarConEscape";
 
 const WHATSAPP_NUMBER = "5491122531821";
 
@@ -13,6 +14,7 @@ const FavoritosModal = () => {
   const { panelAbierto, cerrarPanel, productos, cargando, alternar } =
     useFavoritos();
   const { agregar } = useCart();
+  useCerrarConEscape(panelAbierto, cerrarPanel);
 
   /* Antes esto agregaba, cerraba favoritos y abria el carrito: tres
      cosas por un click, y la persona terminaba en una pantalla
