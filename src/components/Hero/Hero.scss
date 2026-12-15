@@ -45,11 +45,13 @@
 
 /* --- Texto --- */
 .portada__texto h1 {
-  /* Entra en dos renglones en la columna de texto. Con 4rem se partia
-     en tres y el segundo quedaba de una sola palabra. */
+  /* Con Kenypets Display (solo mayusculas, mas ancha que la Sniglet) cada
+     frase ya no entra en un renglon de la columna: se parte en dos. El
+     `text-wrap: balance` de abajo reparte las palabras en partes parejas
+     para que no quede una suelta ("SNACKS", "GATO"). */
   font-size: clamp(2.1rem, 3.7vw, 3.35rem);
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  line-height: 1.04;
+  letter-spacing: 0;
   margin: 0 0 1.3rem;
 
   /* Cada renglon es una ventanita que recorta. El padding de abajo le
@@ -58,6 +60,7 @@
      renglones no se separen. */
   .linea {
     display: block;
+    text-wrap: balance;
     overflow: hidden;
     padding-bottom: 0.14em;
     margin-bottom: -0.14em;

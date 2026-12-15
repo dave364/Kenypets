@@ -39,3 +39,24 @@
   font-display: swap;
   src: url("/fonts/sniglet-800.woff2") format("woff2");
 }
+
+/* KENYPETS DISPLAY: LA LETRA DEL LOGOTIPO, COMPLETA
+   =================================================
+   Las letras K E N Y P T S salen del logotipo; el resto (A-Z, numeros,
+   signos y acentos) esta dibujado con sus proporciones. Es solo de
+   MAYUSCULAS: lo que se escribe en minusculas se ve en mayusculas. Por eso
+   se usa en titulos, botones, etiquetas y nombres, y no en parrafos (para
+   eso esta --text-font).
+
+   Tiene UN solo peso, y el sitio le pide 400 y 800 en muchos lugares: el
+   rango "100 900" hace que el navegador use este mismo archivo para todos
+   y NO fabrique una negrita falsa encima (que ensucia las formas).
+   Pesa 14 KB. La Sniglet queda como respaldo, por si falta un signo (#, <,
+   euro...), y solo se descarga en ese caso. */
+@font-face {
+  font-family: "Kenypets Display";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/kenypets-display.woff2") format("woff2");
+}

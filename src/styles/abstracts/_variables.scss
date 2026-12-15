@@ -52,10 +52,10 @@
   --presion: 0.97;
   --presion-icono: 0.92;
 
-  /* Tipografia: la misma letra del logo (Sniglet).
-     Gruesa (800) para titulos, fina (400) para menu y botones,
-     y la letra comun para los textos largos. */
-  --brand-font: 'Sniglet', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  /* Tipografia: Kenypets Display, la letra del logo completa (solo mayusculas).
+     Un solo peso: titulos, menu, botones y etiquetas. Sniglet queda de respaldo
+     y la letra comun (--text-font) para los textos largos. */
+  --brand-font: 'Kenypets Display', 'Sniglet', 'Arial Rounded MT Bold', system-ui, sans-serif;
   --text-font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
