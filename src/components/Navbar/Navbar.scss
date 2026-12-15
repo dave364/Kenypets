@@ -91,8 +91,8 @@
   display: flex;
   /* Compacto: al limitar el contenido a --ancho-max el menu tiene menos
      lugar, y asi no se acerca al logo centrado. */
-  gap: 1.5rem;
-  font-size: 0.92rem;
+  gap: 1.6rem;
+  font-size: 0.94rem;
 }
 
 /* La pastilla que se desliza de una palabra a otra (ver Navbar.jsx). Va
@@ -119,9 +119,12 @@
 .navbar__links a,
 .navbar__links .navbar__link-btn {
   text-decoration: none;
-  color: var(--text-dark);
+  color: var(--color-purple);
   font-family: var(--brand-font);
-  font-weight: 400;
+  /* 800 y no 400: el 400 es muy fino al lado del logo y del boton
+     Registrate, que son pesados. Es el mismo peso de los titulos. */
+  font-weight: 800;
+  letter-spacing: 0.2px;
   white-space: nowrap;
 }
 
@@ -619,9 +622,10 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--text-dark);
+  color: var(--color-purple);
   font-family: var(--brand-font);
-  font-weight: 400;
+  font-weight: 800; /* igual que los otros links de la barra */
+  letter-spacing: 0.2px;
   font-size: inherit;
   cursor: pointer;
   white-space: nowrap;
