@@ -445,7 +445,7 @@
 .product-card__name {
   font-size: 1.1rem;
   font-family: var(--brand-font);
-  /* En tamano chico la gruesa se empasta: va la fina */
+  /* Un solo peso: Kenypets Display no tiene fina ni gruesa */
   font-weight: 400;
   line-height: 1.25;
   color: var(--color-dark);
@@ -780,8 +780,10 @@
   .product-card__badge {
     top: 7px;
     left: 7px;
-    font-size: 0.58rem;
-    padding: 0.2rem 0.5rem;
+    font-size: 0.56rem;
+    padding: 0.2rem 0.45rem;
+    /* Con la letra nueva (mas ancha) a 320 px rozaba el corazon */
+    letter-spacing: 0;
   }
 
   .product-card__fav {
@@ -812,16 +814,28 @@
     padding: 0.12rem 0.5rem 0.12rem 0.2rem;
 
     &:has(.product-card__ic:empty) { padding-left: 0.5rem; }
+
+    /* Si el nombre de la categoria no entra, baja a otro renglon en vez de
+       cortarse con "..." ("Comederos y bebed..."). */
+    border-radius: 14px;
+    line-height: 1.2;
+  }
+
+  .product-card__category-texto {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 
   .product-card__ic svg { width: 18px; height: 18px; }
 
   .product-card__name {
-    font-size: 0.95rem;
-    /* Nombres largos: hasta 2 renglones */
+    font-size: 0.88rem;
+    /* Nombres largos: hasta 3 renglones. Con Kenypets Display (mas ancha y
+       toda en mayusculas) "Collar ajustable premium" no entraba en dos. */
     display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
