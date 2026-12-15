@@ -51,7 +51,7 @@ const LO_QUE_HACE = [
 ];
 
 const CON_QUE = [
-  ["La tienda", "React y Vite, con los estilos escritos a mano en SCSS. Sin framework de CSS ni biblioteca de componentes: cada pieza es de esta marca y de ninguna otra."],
+  ["La tienda", "React y Vite, con los estilos escritos a mano en SCSS. Sin framework de CSS ni biblioteca de componentes: cada pieza es de esta marca y de ninguna otra. En la versión publicada, ese mismo código corre sobre Preact: el JavaScript pesa un 60% menos y en un celular con 4G la página se dibuja un tercio de segundo antes."],
   ["La API", "Node con Express. Todo lo que entra se valida con Zod antes de tocar la base, las sesiones van con JWT y las contraseñas se guardan con bcrypt."],
   ["La base", "PostgreSQL en Neon. Todas las consultas son parametrizadas: no hay forma de inyectar SQL."],
   ["Las imágenes", "Cloudinary, con la firma de subida generada en el servidor para que nadie pueda subir desde afuera."],

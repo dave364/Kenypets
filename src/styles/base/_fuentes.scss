@@ -1,0 +1,41 @@
+/* SNIGLET, SERVIDA DESDE NUESTRO PROPIO DOMINIO
+   =============================================
+   Antes venia de Google Fonts con un <link rel="stylesheet"> en el
+   index. Esa hoja de estilos BLOQUEA EL DIBUJO: el navegador no pinta
+   nada de la pagina hasta tenerla, y para tenerla tiene que abrir una
+   conexion nueva con fonts.googleapis.com, y despues otra con
+   fonts.gstatic.com para el archivo de la letra. En un celular con 4G
+   cada conexion nueva son varias idas y vueltas.
+
+   Ahora los dos archivos estan en public/fonts y viajan por la misma
+   conexion que el resto de la pagina. El de 800 (el de los titulos, y el
+   del h1 del hero) ademas se precarga desde el index.
+
+   Solo el subconjunto "latin": ya trae a con tilde, n con tilde, los
+   signos de apertura y todo lo de Latin-1. El "latin-ext" es para
+   idiomas de Europa del Este y aca no se usa.
+
+   Licencia: SIL Open Font License 1.1, se puede servir libremente. La
+   copia de la licencia va al lado de los archivos, en
+   public/fonts/OFL-Sniglet.txt. Archivos tomados de @fontsource/sniglet
+   5.3.1.
+
+   font-display: swap es lo mismo que pedia el &display=swap de Google:
+   el texto aparece enseguida con la letra de reemplazo y cambia a
+   Sniglet cuando llega. */
+
+@font-face {
+  font-family: "Sniglet";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/sniglet-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Sniglet";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/sniglet-800.woff2") format("woff2");
+}

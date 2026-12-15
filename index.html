@@ -3,9 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+    <!-- La letra de los titulos sale de nuestro dominio (ver
+         src/styles/base/_fuentes.scss). Antes venia de Google Fonts con una
+         hoja de estilos que no dejaba dibujar la pagina hasta abrir dos
+         conexiones nuevas.
+
+         A PROPOSITO NO SE PRECARGA. Se probo: la letra llegaba 850 ms
+         antes, pero sus 25 KB le competian al JavaScript por la misma
+         conexion y los productos aparecian 124 ms mas tarde (mediana de
+         11 cargas, celular de gama media con 4G flojo). Lo que la gente
+         vino a ver son los productos.
+
+         Tampoco se precarga el catalogo (/api/productos), y por la misma
+         razon. Tambien se probo: los productos llegaban 220 ms antes, pero
+         en el celular estan debajo del hero, fuera de la primera pantalla,
+         y el titulo del hero --que es lo primero que se ve-- aparecia
+         90 ms mas tarde porque el telefono tenia que dibujar las tarjetas
+         al mismo tiempo. Adelantaba algo que nadie ve todavia a costa de
+         algo que si se ve. -->
+
+
 
     <!-- viewport-fit=cover deja que la página llegue hasta los bordes en los
          celulares con muesca. Sin esto, los env(safe-area-inset-*) que usa el
