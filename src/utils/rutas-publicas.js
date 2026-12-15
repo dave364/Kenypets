@@ -1,9 +1,11 @@
 /* LAS DIRECCIONES QUE EXISTEN DE VERDAD
    =====================================
-   La tienda tiene tres formas de direccion y nada mas:
+   La tienda tiene estas direcciones y nada mas:
 
      /            la tienda
      /hecha-por   la ficha de quien la hizo
+     /privacidad  la politica de privacidad
+     /terminos    los terminos y condiciones
      /p/9-nombre  un producto
 
    El panel de administracion y la pantalla de contrasena nueva no
@@ -27,7 +29,7 @@
    conviene que el 404 dependa de eso: si algun dia esa redireccion
    cambia, la portada empezaria a contestar 404 desde una direccion que
    funciona. */
-export const RUTAS_FIJAS = ["/", "/index.html", "/hecha-por"];
+export const RUTAS_FIJAS = ["/", "/index.html", "/hecha-por", "/privacidad", "/terminos"];
 
 export function esRutaDeLaTienda(pathname = "/", base = "/") {
   let resto = pathname;

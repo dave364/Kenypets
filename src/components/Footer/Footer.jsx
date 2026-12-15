@@ -91,6 +91,10 @@ const Footer = () => (
 
     <div className="footer__pie">
       <p>© {new Date().getFullYear()} Kenypets. Todos los derechos reservados.</p>
+      <nav className="footer__legales" aria-label="Legales">
+        <a href={`${BASE}privacidad`}>Privacidad</a>
+        <a href={`${BASE}terminos`}>Términos</a>
+      </nav>
       {/* Esto llego a ser un bloque grande que decia "Esta tienda la
           hizo Pixelmate" con un segundo renglon para ver como esta
           hecha. Volvio a ser una linea: la cinta fija del pie ya dice

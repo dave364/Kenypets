@@ -477,3 +477,17 @@
     padding: 0;
   }
 }
+
+/* El aviso de privacidad en el paso de confirmar. */
+.cart-legal {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-dark);
+
+  a {
+    color: var(--color-purple);
+    font-weight: 700;
+    text-underline-offset: 2px;
+  }
+}

@@ -27,6 +27,7 @@ const Reset = lazy(() => import('./components/Reset/Reset'));
 // Lo mismo: nadie que entre bien a la tienda se lo baja.
 const NoExiste = lazy(() => import('./components/NoExiste/NoExiste'));
 const HechaPor = lazy(() => import('./components/HechaPor/HechaPor'));
+const Legales = lazy(() => import('./components/Legales/Legales'));
 
 // Lo que se ve el segundo que tarda en llegar ese pedazo.
 const Cargando = () => (
@@ -50,6 +51,8 @@ const Cargando = () => (
 //   /p/9-nombre   -> pagina de un producto (es una ruta de verdad, no un
 //                    hash, para que el link compartido tenga su vista previa)
 //   /hecha-por    -> quien hizo esta tienda y con que
+//   /privacidad   -> politica de privacidad
+//   /terminos     -> terminos y condiciones
 function leerRuta() {
   /* Primero que nada: si la direccion no es ninguna de las que la
      tienda tiene de verdad, no hay nada que mirar. El servidor ya
@@ -70,6 +73,9 @@ function leerRuta() {
   if (window.location.pathname.replace(/\/+$/, '').endsWith('/hecha-por')) {
     return { vista: 'hechaPor' };
   }
+  const pagina = window.location.pathname.replace(/\/+$/, '');
+  if (pagina.endsWith('/privacidad')) return { vista: 'legales', tipo: 'privacidad' };
+  if (pagina.endsWith('/terminos')) return { vista: 'legales', tipo: 'terminos' };
   if (hash.startsWith('#reset=')) {
     return { vista: 'reset', token: hash.slice('#reset='.length) };
   }
@@ -141,6 +147,14 @@ function App() {
     );
   // No lleva navbar ni carrito: no es parte de la tienda, es la ficha
   // tecnica de la tienda. Vuelve con su propio enlace.
+  // Igual que /hecha-por: sin navbar, carrito ni cinta. Son paginas para
+  // leer, con su propio enlace para volver.
+  if (ruta.vista === 'legales')
+    return (
+      <Suspense fallback={<Cargando />}>
+        <Legales tipo={ruta.tipo} />
+      </Suspense>
+    );
   if (ruta.vista === 'hechaPor')
     return (
       <Suspense fallback={<Cargando />}>

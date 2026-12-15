@@ -334,6 +334,15 @@ const Cart = () => {
                   </div>
 
                   {error && <p className="cart-error">{error}</p>}
+
+                  {/* Ley 25.326, art. 6: este paso pide nombre y telefono
+                      aunque no haya cuenta, asi que se avisa aca. */}
+                  <p className="cart-legal">
+                    Tu nombre y tu teléfono se usan solo para coordinar este pedido.{" "}
+                    <a href={`${import.meta.env.BASE_URL}privacidad`} target="_blank" rel="noopener noreferrer">
+                      Política de privacidad
+                    </a>
+                  </p>
                 </div>
 
                 <footer className="cart-panel__pie">

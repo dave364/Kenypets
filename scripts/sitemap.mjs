@@ -50,6 +50,8 @@ const urls = [
   // sitio que puede traerle trabajo a alguien, asi que va en el sitemap
   // aunque no se llegue a ella desde el menu.
   { loc: `${SITIO}/hecha-por`, prioridad: "0.9", frecuencia: "monthly" },
+  { loc: `${SITIO}/privacidad`, prioridad: "0.3", frecuencia: "yearly" },
+  { loc: `${SITIO}/terminos`, prioridad: "0.3", frecuencia: "yearly" },
   ...productos.map((p) => ({
     loc: `${SITIO}/p/${p.id}-${slug(p.nombre)}`,
     prioridad: "0.8",

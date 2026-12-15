@@ -360,3 +360,18 @@
     color: #1b6b3a;
   }
 }
+
+/* El aviso de terminos y privacidad debajo de "Crear mi cuenta". */
+.auth-modal__legal {
+  margin: 0.8rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--color-dark);
+
+  a {
+    color: var(--color-purple);
+    font-weight: 700;
+    text-underline-offset: 2px;
+  }
+}

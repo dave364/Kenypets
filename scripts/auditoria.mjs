@@ -11,7 +11,8 @@
       producto estuvo en blanco casi doce horas por un hook mal ubicado, y
       nada lo aviso.
    2. Accesibilidad con axe (la misma revision del 14/12 que dejo la
-      pagina en cero), en celular, tablet y escritorio.
+      pagina en cero), en celular, tablet y escritorio, mas las paginas
+      de privacidad y terminos.
    3. Que nada se salga de la pantalla para el costado.
    4. La regla de hooks de React (ningun return antes del ultimo hook).
 
@@ -215,6 +216,21 @@ async function principal() {
     await revisarAxe(p, "ficha");
     p.errores.forEach((e) => mal(`ficha: error en la pagina: ${e}`));
     await p.close();
+
+    console.log("\nPrivacidad y terminos");
+    for (const [ruta, titulo] of [["/privacidad", "Política de privacidad"], ["/terminos", "Términos y condiciones"]]) {
+      for (const [nombre, ancho, alto] of [ANCHOS[0], ANCHOS[2]]) {
+        const pl = await nuevaPagina(navegador, ancho, alto, ruta);
+        await pl.goto(base + ruta, { waitUntil: "networkidle" });
+        const h1 = await pl.locator("h1").first().innerText({ timeout: 10000 }).catch(() => null);
+        if (h1 && h1.trim() === titulo) ok(`${ruta} en ${nombre}: se dibuja`);
+        else mal(`${ruta} en ${nombre}: no se dibuja (titulo: ${h1})`);
+        await revisarAxe(pl, `${ruta} ${nombre}`);
+        await revisarDesborde(pl, `${ruta} ${nombre}`);
+        pl.errores.forEach((e) => mal(`${ruta}: error en la pagina: ${e}`));
+        await pl.close();
+      }
+    }
   } finally {
     await navegador.close();
     servidor.close();

@@ -121,6 +121,26 @@
   }
 }
 
+/* Privacidad y terminos: chicos, al lado del copyright, como en
+   cualquier tienda. Con 44px de alto igual, para el dedo. */
+.footer__legales {
+  display: flex;
+  gap: 1.2rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    opacity: 0.8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover { opacity: 1; }
+  }
+}
+
 .footer__pixelmate {
   display: inline-flex;
   align-items: center;

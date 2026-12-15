@@ -220,6 +220,17 @@ const AuthModal = () => {
             : "Entrar"}
         </button>
 
+        {/* Ley 25.326, art. 6: se avisa al momento de pedir los datos,
+            no solo en una pagina aparte. */}
+        {esRegistro && (
+          <p className="auth-modal__legal">
+            Al crear la cuenta aceptás los{" "}
+            <a href={`${import.meta.env.BASE_URL}terminos`} target="_blank" rel="noopener noreferrer">términos</a>{" "}
+            y la{" "}
+            <a href={`${import.meta.env.BASE_URL}privacidad`} target="_blank" rel="noopener noreferrer">política de privacidad</a>.
+          </p>
+        )}
+
         <p className="auth-modal__cambiar">
           {esRecuperar ? (
             <button onClick={() => abrirModal("login")}>Volver a entrar</button>
