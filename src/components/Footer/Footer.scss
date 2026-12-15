@@ -175,8 +175,10 @@
   display: block;
   font-family: var(--brand-font);
   font-weight: 800;
-  /* Apoyado contra el borde de abajo: se cortan solo las colas de la
-     "y" y la "p", lo justo para que se lea como firma y no como titulo. */
+  /* Apoyada contra el borde de abajo. Con Sniglet se cortaban las colas de
+     la "y" y la "p"; Kenypets Display es solo mayusculas y no tiene colas,
+     asi que el corte se comia la base redonda de TODAS las letras y las
+     dejaba planas. Ahora entra entera, con un respiro chico abajo. */
   font-size: clamp(3.5rem, 15vw, 11rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
@@ -190,7 +192,7 @@
      contra el borde. Era el color al que la firma ya iba al pasar el
      mouse, asi que el hover sube un escalon mas, al beige. */
   color: var(--color-pink);
-  margin: 0.5rem 0 -0.06em;
+  margin: 0.5rem 0 0.05em;
   user-select: none;
   transition: color 0.25s ease;
 

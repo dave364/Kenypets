@@ -77,11 +77,13 @@
 }
 
 .mantenimiento__btn--wsp {
-  background: #25d366;
+  /* El mismo verde oscuro del boton de Contacto: blanco sobre #25d366
+     daba 2:1 y no se leia. Con #0d6e38 da 6,35. */
+  background: #0d6e38;
   color: #fff;
 
   @include puntero-fino {
-    &:hover { background: #1ebe5a; }
+    &:hover { background: #0a5c2e; }
   }
 }
 
@@ -103,6 +105,9 @@
   font-size: 0.85rem;
   text-decoration: underline;
   cursor: pointer;
+  /* Medía 17 px de alto: en el celular hace falta 44 para acertarle */
+  min-height: 44px;
+  padding: 0 1rem;
 
   &:disabled { opacity: 0.6; cursor: wait; }
 }

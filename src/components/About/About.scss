@@ -614,8 +614,9 @@
   }
 }
 
-/* Verde WhatsApp más oscuro: con el #25d366 el texto blanco no se leía bien (contraste 2:1) */
-.about__contacto-btn--wsp { background: #0f7a3f; }
+/* Verde WhatsApp más oscuro: con el #25d366 el texto no se leía (2:1).
+   #0f7a3f quedaba en 4,44 con el crema, apenas debajo de 4,5: #0d6e38 da 5,2. */
+.about__contacto-btn--wsp { background: #0d6e38; }
 
 .about__contacto-btn--ig {
   background: none;
