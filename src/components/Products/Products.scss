@@ -12,6 +12,9 @@
      navegador entre el violeta del hero y el crema del catalogo. El
      aire lo da el padding de la seccion, que si es crema. */
   margin-top: 0;
+  /* Las huellas de la marca, como en las otras bandas: el catalogo era
+     la unica seccion grande de la pagina con el crema liso. */
+  @include huellitas("522B5B", 0.04, 320px);
 }
 
 /* --- HEADER --- */
