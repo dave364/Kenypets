@@ -349,7 +349,7 @@
 
   .navbar__panel-grilla {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
@@ -358,19 +358,23 @@
     align-items: center;
     gap: 8px;
     min-height: 62px;
-    padding: 9px 8px 9px 9px;
+    padding: 7px 8px 7px 7px;
     border-radius: 22px;
-    background: var(--color-light);
-    color: var(--color-dark);
+    background: var(--bg);
+    border: 2px solid var(--brd);
+    color: var(--fg);
     text-decoration: none;
     font-family: var(--brand-font);
     font-weight: 800;
     font-size: 0.8rem;
     line-height: 1.15;
 
-    span:last-child { min-width: 0; }
-
     &:active { scale: 0.97; }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-light);
+      outline-offset: 2px;
+    }
   }
 
   .navbar__panel-cat-icono {
@@ -380,10 +384,25 @@
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--color-beige);
-    --ic-a: var(--color-purple);
-    --ic-b: var(--color-pink);
-    --ic-c: var(--color-light);
+    background: var(--disc);
+  }
+
+  .navbar__panel-cat-nombre { color: var(--fg); overflow-wrap: anywhere; }
+
+  .navbar__panel-cat-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .navbar__panel-cat-cant {
+    font-family: var(--text-font);
+    font-weight: 400;
+    font-size: 0.68rem;
+    letter-spacing: 0.2px;
+    color: var(--fg);
+    opacity: 0.86;
   }
 
   .navbar__panel-lista {
@@ -713,29 +732,25 @@
 }
 
 .navbar__tarjeta {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  padding: 1rem 0.5rem 0.85rem;
-  border-radius: 22px;
-  background: var(--color-light);
+  gap: 0.45rem;
+  padding: 1.1rem 0.5rem 0.8rem;
+  border-radius: 24px;
+  background: var(--bg);
+  border: 2px solid var(--brd);
   text-decoration: none;
-  color: var(--color-dark);
-  transition: translate 200ms var(--salida), background 200ms;
+  color: var(--fg);
+  transition: translate 250ms var(--salida), box-shadow 250ms;
 
   @include puntero-fino {
     &:hover {
       translate: 0 -3px;
-      background: var(--color-beige);
-      .navbar__tarjeta-icono {
-        rotate: -8deg;
-        scale: 1.06;
-        background: var(--color-purple);
-        --ic-a: var(--color-light);
-        --ic-b: var(--color-beige);
-        --ic-c: var(--color-purple);
-      }
+      box-shadow: 0 10px 22px rgba(25, 0, 25, 0.28);
+
+      .navbar__tarjeta-foto { rotate: 0deg; scale: 1.1; }
     }
   }
 
@@ -751,11 +766,36 @@
   width: 74px;
   height: 74px;
   border-radius: 50%;
-  background: var(--color-beige);
-  --ic-a: var(--color-purple);
-  --ic-b: var(--color-pink);
-  --ic-c: var(--color-light);
-  transition: rotate 300ms var(--salida), scale 300ms var(--salida), background 200ms;
+  background: var(--disc);
+}
+
+/* La foto, pegada en la esquina como el sticker del precio en las tarjetas
+   de producto: borde crema, torcida, y se endereza al pasar el mouse. */
+.navbar__tarjeta-foto {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid var(--color-paper);
+  background: var(--color-paper);
+  object-fit: cover;
+  rotate: var(--giro, 9deg);
+  box-shadow: 0 2px 7px rgba(25, 0, 25, 0.3);
+  transition: rotate 300ms var(--salida), scale 300ms var(--salida);
+}
+
+.navbar__tarjeta:nth-child(even) { --giro: -9deg; }
+
+.navbar__tarjeta-cant {
+  font-family: var(--text-font);
+  font-weight: 400;
+  font-size: 0.74rem;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  color: var(--fg);
+  opacity: 0.86;
 }
 
 .navbar__tarjeta-nombre {
@@ -763,7 +803,7 @@
   font-weight: 800;
   font-size: 0.9rem;
   text-align: center;
-  color: var(--color-dark);
+  color: var(--fg);
 
   /* NO HEREDAR EL nowrap DE LA BARRA
      ================================
@@ -990,3 +1030,140 @@
 }
 
 .navbar__links .navbar__menu-todo { font-weight: 800; }
+
+
+/* =====================================================================
+   COLOR Y GESTO DE CADA CATEGORIA
+   =====================================================================
+   Los cuatro temas salen de la paleta. Cada uno define el fondo de la
+   tarjeta, el del circulo del icono y los tres colores del icono
+   (--ic-a cuerpo, --ic-b acento, --ic-c detalle claro).
+
+   El tema lo elige Navbar.jsx por posicion (data-t) y el gesto por
+   categoria (data-k). Es el mismo codigo para el panel de la compu y el
+   del celular, por eso vive fuera de los media queries. */
+.navbar__tarjeta,
+.navbar__panel-cat {
+  --bg: var(--color-light);
+  --disc: var(--color-beige);
+  --fg: var(--color-dark);
+  --brd: var(--color-beige);
+  --ic-a: var(--color-purple);
+  --ic-b: var(--brand-secondary);
+  --ic-c: var(--color-light);
+
+  &[data-t="r"] {
+    --bg: #f2d2cb;
+    --disc: var(--color-paper);
+    --ic-a: var(--brand-secondary);
+    --ic-b: var(--color-purple);
+    --ic-c: var(--color-paper);
+  }
+
+  &[data-t="v"] {
+    --bg: var(--color-purple);
+    --disc: var(--brand-secondary);
+    --fg: var(--color-light);
+    --brd: var(--brand-secondary);
+    --ic-a: var(--color-light);
+    --ic-b: var(--color-beige);
+    --ic-c: var(--brand-secondary);
+  }
+
+  &[data-t="m"] {
+    --bg: var(--brand-secondary);
+    --disc: var(--color-purple);
+    --fg: var(--color-paper);
+    --brd: var(--color-purple);
+    --ic-a: var(--color-light);
+    --ic-b: var(--color-beige);
+    --ic-c: var(--color-purple);
+  }
+}
+
+.navbar__tarjeta-icono svg *,
+.navbar__panel-cat-icono svg * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes cat-bote {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  30%      { transform: translateY(-14%) scale(0.96, 1.05); }
+  55%      { transform: translateY(0) scale(1.08, 0.9); }
+  75%      { transform: translateY(-5%); }
+}
+@keyframes cat-mece {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-9deg); }
+  60%      { transform: rotate(7deg); }
+  80%      { transform: rotate(-3deg); }
+}
+@keyframes cat-columpio {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(11deg); }
+  60%      { transform: rotate(-8deg); }
+  80%      { transform: rotate(3deg); }
+}
+@keyframes cat-gira {
+  from { transform: rotate(0); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes cat-sube {
+  0%   { transform: translate(0, 0); opacity: 1; }
+  45%  { transform: translate(8%, -22%); opacity: 0.15; }
+  46%  { transform: translate(-8%, 8%); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+@keyframes cat-onda {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  40%      { transform: translateY(-14%) scaleY(1.12); opacity: 0.55; }
+  70%      { transform: translateY(-4%); opacity: 0.9; }
+}
+@keyframes cat-brilla {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  40%      { transform: scale(1.7); opacity: 0.5; }
+  70%      { transform: scale(0.8); }
+}
+@keyframes cat-flota {
+  0%, 100% { transform: translateY(0); }
+  45%      { transform: translateY(-34%); }
+}
+@keyframes cat-brinca {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-22%); }
+}
+
+/* Cada icono hace lo suyo, una vez. Lo que se mueve son partes del
+   dibujo (las croquetas, las burbujas, las "zzz"): se las elige por su
+   lugar en el SVG de IconosMenu.jsx, asi que si se redibuja un icono hay
+   que revisar este bloque. Solo transform y opacity. */
+@mixin gestos($cuando) {
+  #{$cuando}[data-k="Alimento"] svg > circle:nth-last-child(1) { animation: cat-brinca 500ms var(--salida) 1; }
+  #{$cuando}[data-k="Alimento"] svg > circle:nth-last-child(2) { animation: cat-brinca 500ms var(--salida) 90ms 1 backwards; }
+  #{$cuando}[data-k="Alimento"] svg > circle:nth-last-child(3) { animation: cat-brinca 500ms var(--salida) 180ms 1 backwards; }
+  #{$cuando}[data-k="Juguetes"] svg > circle:first-child { animation: cat-bote 800ms var(--salida) 1; }
+  #{$cuando}[data-k="Juguetes"] svg > circle:nth-last-child(-n + 2) { animation: cat-brilla 700ms ease-out 150ms 1; }
+  #{$cuando}[data-k="Higiene"] svg > circle:nth-child(4) { animation: cat-flota 900ms var(--salida) 1; }
+  #{$cuando}[data-k="Higiene"] svg > circle:nth-child(5) { animation: cat-flota 900ms var(--salida) 120ms 1 backwards; }
+  #{$cuando}[data-k="Higiene"] svg > circle:nth-child(6) { animation: cat-flota 900ms var(--salida) 240ms 1 backwards; }
+  #{$cuando}[data-k="Ropa"] svg { animation: cat-mece 700ms var(--salida) 1; }
+  #{$cuando}[data-k="Snacks"] svg { animation: cat-gira 900ms var(--salida) 1; }
+  #{$cuando}[data-k="Paseo"] svg { transform-origin: 50% 12%; animation: cat-columpio 900ms var(--salida) 1; }
+  #{$cuando}[data-k="Camas"] svg > path:last-child { animation: cat-sube 1100ms ease-out 1; }
+  #{$cuando}[data-k="Comederos"] svg > path:last-child { animation: cat-onda 1000ms ease-in-out 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @include puntero-fino {
+    @include gestos(".navbar__tarjeta:hover");
+    @include gestos(".navbar__tarjeta:focus-visible");
+  }
+  /* En el celular no hay mouse: el gesto es el del dedo apoyado. */
+  @include gestos(".navbar__panel-cat:active");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__tarjeta:hover { translate: none; }
+  .navbar__tarjeta:hover .navbar__tarjeta-foto { scale: 1; }
+}

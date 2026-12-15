@@ -4,6 +4,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useFavoritos } from "../../context/FavoritosContext";
 import { Huella, Flecha, iconoDeCategoria } from "../Iconos/Iconos";
 import { IconoMenu } from "../Iconos/IconosMenu";
+import { urlImagen } from "../../utils/imagen";
 import kenyAsoma from "../../assets/Image/keny-asoma.webp";
 import kenyLado from "../../assets/Image/keny-lado.webp";
 import { useCatalogo } from "../../context/CatalogoContext";
@@ -68,6 +69,24 @@ const ChipsAnimal = ({ animal, clase }) => (
     ))}
   </div>
 );
+
+/* CADA CATEGORIA, SU TARJETA
+   ==========================
+   Cuatro colores de la paleta que se alternan, para que el panel no sea
+   ocho cajas iguales. El color sale de la POSICION y no del nombre: si
+   manana entra o sale una categoria, los colores se reparten solos y
+   nunca quedan dos del mismo tono pegadas (la secuencia esta pensada para
+   cuatro columnas: v c r m / r v c m).
+
+   La clave es la primera palabra del nombre, igual que en IconosMenu:
+   con ella el CSS elige que gesto hace el icono. */
+const TEMAS = ["v", "c", "r", "m", "r", "v", "c", "m"];
+const temaDe = (k) => TEMAS[k % TEMAS.length];
+const claveDe = (nombre = "") => {
+  const palabra = nombre.trim().split(" ")[0];
+  return palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase();
+};
+const textoCantidad = (n) => `${n} ${n === 1 ? "producto" : "productos"}`;
 
 /* CUANTAS COLUMNAS LLEVA EL PANEL
    ===============================
@@ -394,15 +413,30 @@ const Navbar = () => {
                 className="navbar__menu-grilla"
                 style={{ "--columnas": columnas(categorias.length) }}
               >
-                {categorias.map((c) => (
+                {categorias.map((c, k) => (
                   <a
                     key={c.nombre}
                     className="navbar__tarjeta"
+                    data-k={claveDe(c.nombre)}
+                    data-t={temaDe(k)}
                     href="#products"
                     onClick={() => elegirCategoria(c.nombre)}
                   >
                     <span className="navbar__tarjeta-icono"><IconoMenu nombre={c.nombre} tam={44} /></span>
                     <span className="navbar__tarjeta-nombre">{c.nombre}</span>
+                    <span className="navbar__tarjeta-cant">{textoCantidad(c.cantidad)}</span>
+                    {/* Una foto de verdad de esa categoria, pegada como sticker */}
+                    {c.foto?.imagen && (
+                      <img
+                        className="navbar__tarjeta-foto"
+                        src={urlImagen(c.foto.imagen, 100)}
+                        alt=""
+                        width="46"
+                        height="46"
+                        loading="lazy"
+                        aria-hidden="true"
+                      />
+                    )}
                   </a>
                 ))}
               </div>
@@ -520,12 +554,17 @@ const Navbar = () => {
                   <a
                     key={c.nombre}
                     className="navbar__panel-cat"
+                    data-k={claveDe(c.nombre)}
+                    data-t={temaDe(k)}
                     style={{ "--i": 3 + Math.floor(k / 2) }}
                     href="#products"
                     onClick={() => elegirCategoria(c.nombre)}
                   >
                     <span className="navbar__panel-cat-icono"><IconoMenu nombre={c.nombre} tam={30} /></span>
-                    <span>{c.nombre}</span>
+                    <span className="navbar__panel-cat-texto">
+                      <span className="navbar__panel-cat-nombre">{c.nombre}</span>
+                      <span className="navbar__panel-cat-cant">{textoCantidad(c.cantidad)}</span>
+                    </span>
                   </a>
                 ))}
               </div>
