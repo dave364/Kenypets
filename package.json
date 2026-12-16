@@ -11,7 +11,8 @@
     "auditoria": "node scripts/auditoria.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "tarjeta": "node scripts/tarjeta-compartir.mjs"
   },
   "dependencies": {
     "preact": "10.29.8",
