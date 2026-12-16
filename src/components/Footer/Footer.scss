@@ -156,6 +156,14 @@
   }
 }
 
+/* La firma de Pixelmate va en la letra de siempre y no en la de Kenypets:
+   es el credito de quien hizo la web, no parte de la marca de la tienda.
+   `:root .footer` le gana a la regla de textos cortos de _etiquetas.scss. */
+:root .footer .footer__pixelmate {
+  font-family: var(--text-font);
+  letter-spacing: normal;
+}
+
 /* --- CIERRE: LEMA Y NOMBRE GRANDE --- */
 .footer__cierre {
   text-align: center;
