@@ -68,11 +68,42 @@ const Comederos = (p) => (
   </Svg>
 );
 
+/* LOS CUATRO DEL CATALOGO (16/12)
+   Todos, Favoritos, Perros y Gatos eran los ultimos chips con iconos de
+   libreria. Mismo idioma que los de arriba: la huella con el corazon del
+   plato, el corazon con brillo de los snacks, y dos caras redondas. */
+const Todos = (p) => (
+  <Svg {...p}>
+    <g fill="var(--ic-a, currentColor)"><ellipse cx="13" cy="27" rx="6.5" ry="8.5" transform="rotate(-18 13 27)"/><ellipse cx="24" cy="14" rx="6.5" ry="8.5" transform="rotate(-6 24 14)"/><ellipse cx="40" cy="14" rx="6.5" ry="8.5" transform="rotate(6 40 14)"/><ellipse cx="51" cy="27" rx="6.5" ry="8.5" transform="rotate(18 51 27)"/><path d="M32 30c11 0 20 9 20 18 0 7-6 10-12 9-3-.4-5-2-8-2s-5 1.6-8 2c-6 1-12-2-12-9 0-9 9-18 20-18z"/></g><path d="M32 50c-4-2.6-6.6-4.8-6.6-7.4a3.5 3.5 0 0 1 6.6-1.6 3.5 3.5 0 0 1 6.6 1.6c0 2.6-2.6 4.8-6.6 7.4z" fill="var(--ic-c, transparent)"/>
+  </Svg>
+);
+
+const Favoritos = (p) => (
+  <Svg {...p}>
+    <path d="M32 56C17 46 7 37 7 25A12.5 12.5 0 0 1 32 18a12.5 12.5 0 0 1 25 7c0 12-10 21-25 31z" fill="var(--ic-a, currentColor)"/><path d="M16 23a6.5 6.5 0 0 1 6-5.5" stroke="var(--ic-c, transparent)" strokeWidth="3.6" strokeLinecap="round" fill="none"/><path d="M52 3l1.8 4 4 1.8-4 1.8L52 15l-1.8-4.4-4-1.8 4-1.8z" fill="var(--ic-b, currentColor)"/><circle cx="59" cy="19" r="2" fill="var(--ic-b, currentColor)"/>
+  </Svg>
+);
+
+const Perros = (p) => (
+  <Svg {...p}>
+    <path d="M14 14c-6 0-9 8-8 18 1 7 4 10 8 9l4-1V18c0-2-2-4-4-4zM50 14c6 0 9 8 8 18-1 7-4 10-8 9l-4-1V18c0-2 2-4 4-4z" fill="var(--ic-b, currentColor)"/><path d="M32 12c12 0 19 8 19 20 0 13-8 22-19 22S13 45 13 32c0-12 7-20 19-20z" fill="var(--ic-a, currentColor)"/><circle cx="24.5" cy="31" r="3.2" fill="var(--ic-c, transparent)"/><circle cx="39.5" cy="31" r="3.2" fill="var(--ic-c, transparent)"/><ellipse cx="32" cy="41" rx="5" ry="3.6" fill="var(--ic-c, transparent)"/><path d="M29.5 47.5c0 3.5 1.2 5.5 2.5 5.5s2.5-2 2.5-5.5z" fill="var(--ic-b, currentColor)"/>
+  </Svg>
+);
+
+const Gatos = (p) => (
+  <Svg {...p}>
+    <path d="M12 30L10 8l15 9M52 30l2-22-15 9" fill="var(--ic-a, currentColor)" stroke="var(--ic-a, currentColor)" strokeWidth="4" strokeLinejoin="round"/><path d="M15 20l-1-6 6 4zM49 20l1-6-6 4z" fill="var(--ic-b, currentColor)"/><ellipse cx="32" cy="36" rx="21" ry="19" fill="var(--ic-a, currentColor)"/><ellipse cx="24" cy="34" rx="3" ry="3.8" fill="var(--ic-c, transparent)"/><ellipse cx="40" cy="34" rx="3" ry="3.8" fill="var(--ic-c, transparent)"/><path d="M29.5 41.5h5L32 44.5z" fill="var(--ic-b, currentColor)" stroke="var(--ic-b, currentColor)" strokeWidth="1.6" strokeLinejoin="round"/><path d="M14 39.5l8 .5M15 46l7-1.6M50 39.5l-8 .5M49 46l-7-1.6" stroke="var(--ic-c, transparent)" strokeWidth="2.2" strokeLinecap="round"/>
+  </Svg>
+);
+
 /* Se busca por la primera palabra del nombre y no por el nombre
    entero: "Higiene y Cuidado" y "Higiene y cuidado" son la misma
    categoria para quien la mira, y la base puede escribirla de las dos
    maneras. Una categoria nueva que no este aca cae en la huella. */
-const POR_PALABRA = { Alimento, Juguetes, Higiene, Ropa, Snacks, Paseo, Camas, Comederos };
+const POR_PALABRA = {
+  Alimento, Juguetes, Higiene, Ropa, Snacks, Paseo, Camas, Comederos,
+  Todos, Favoritos, Perros, Gatos,
+};
 
 export const IconoMenu = ({ nombre, tam = 28, alternativo = null }) => {
   const clave = (nombre || "").trim().split(" ")[0];

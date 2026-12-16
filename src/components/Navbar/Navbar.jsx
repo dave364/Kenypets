@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import logo from '../../assets/logo/logo.webp';
 import { useAuth } from "../../context/AuthContext";
 import { useFavoritos } from "../../context/FavoritosContext";
-import { Huella, Flecha, iconoDeCategoria } from "../Iconos/Iconos";
+import { Huella, Flecha } from "../Iconos/Iconos";
 import { IconoMenu } from "../Iconos/IconosMenu";
 import { urlImagen } from "../../utils/imagen";
 import kenyAsoma from "../../assets/Image/keny-asoma.webp";
@@ -63,7 +63,7 @@ const ChipsAnimal = ({ animal, clase }) => (
         aria-pressed={animal === valor}
         onClick={() => pedirAnimal(animal === valor ? "todos" : valor)}
       >
-        {iconoDeCategoria(valor === "gato" ? "Gatos" : "Perros", { tam: 20 })}
+        <IconoMenu nombre={valor === "gato" ? "Gatos" : "Perros"} tam={22} />
         {texto}
       </button>
     ))}

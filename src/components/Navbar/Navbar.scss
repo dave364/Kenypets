@@ -850,10 +850,19 @@
   &:active { scale: 0.97; }
   &:focus-visible { outline: 3px solid var(--color-beige); outline-offset: 3px; }
 
+  /* Colores del icono propio (cara del perro y del gato): sin estas
+     variables los ojos y la nariz quedan del mismo color que la cara. */
+  --ic-a: var(--color-light);
+  --ic-b: var(--color-beige);
+  --ic-c: var(--color-purple);
+
   &[aria-pressed="true"] {
     background: var(--color-light);
     border-color: var(--color-light);
     color: var(--color-dark);
+    --ic-a: var(--color-purple);
+    --ic-b: var(--brand-secondary);
+    --ic-c: var(--color-light);
   }
 }
 
@@ -867,11 +876,17 @@
     font-size: 0.9rem;
     border-color: var(--color-beige);
     color: var(--color-purple);
+    --ic-a: var(--color-purple);
+    --ic-b: var(--brand-secondary);
+    --ic-c: var(--color-light);
 
     &[aria-pressed="true"] {
       background: var(--color-purple);
       border-color: var(--color-purple);
       color: var(--color-light);
+      --ic-a: var(--color-light);
+      --ic-b: var(--color-beige);
+      --ic-c: var(--color-purple);
     }
   }
 }
