@@ -780,10 +780,19 @@
   .product-card__badge {
     top: 7px;
     left: 7px;
-    font-size: 0.56rem;
+    font-size: 0.66rem;
     padding: 0.2rem 0.45rem;
     /* Con la letra nueva (mas ancha) a 320 px rozaba el corazon */
     letter-spacing: 0;
+  }
+
+  /* En 320-400 px la etiqueta no entra al lado del corazon: baja a dos
+     renglones ("MAS / VENDIDO") en vez de achicar la letra. */
+  .product-card__badge {
+    max-width: calc(100% - 58px);
+    line-height: 1.15;
+    border-radius: 12px;
+    text-align: center;
   }
 
   .product-card__fav {
@@ -791,6 +800,14 @@
     right: 7px;
     width: 34px;
     height: 34px;
+
+    /* El dibujo sigue de 34 px; la zona que responde al dedo llega a 44. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+    }
   }
 
   .product-card__price {
@@ -808,7 +825,7 @@
   .product-card__info { gap: 0.3rem; padding: 0 0.2rem; }
 
   .product-card__category {
-    font-size: 0.56rem;
+    font-size: 0.68rem;
     letter-spacing: 0.5px;
     gap: 0.25rem;
     padding: 0.12rem 0.5rem 0.12rem 0.2rem;
@@ -847,13 +864,13 @@
   .product-card__footer { gap: 0.4rem; padding: 0 0 0.1rem; }
 
   .product-card__btn-wsp {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
 
   .product-card__btn {
     min-width: 0;
-    height: 38px;
+    height: 44px;
     padding: 0 0.5rem;
     font-size: 0.8rem;
   }

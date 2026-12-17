@@ -947,3 +947,22 @@ html[data-moneda]:not([data-aterrizo]) {
 @keyframes aparece-por-las-dudas {
   to { opacity: 1; }
 }
+
+/* Celular acostado: texto y casa lado a lado, y los botones a la vista
+   arriba de la cinta. En una sola columna la casa empujaba todo abajo. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1000px) {
+  .portada {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    min-height: calc(100svh - var(--navbar-height, 64px) - var(--cinta-alto));
+    padding-block: 1rem 1.5rem;
+    padding-inline: max(1.5rem, env(safe-area-inset-left, 0px)) max(1.5rem, env(safe-area-inset-right, 0px));
+    text-align: left;
+  }
+
+  .portada__texto h1 { font-size: clamp(1.4rem, 3.6vw, 1.9rem); margin-bottom: 0.5rem; }
+  .portada__texto p { font-size: 0.85rem; margin: 0 0 0.8rem; }
+  .portada__botones { flex-direction: row; justify-content: flex-start; gap: 0.5rem; }
+  .portada__botones .btn { width: auto; padding-block: 0.55rem; }
+  .casa__marco { width: min(210px, 36vw); }
+}

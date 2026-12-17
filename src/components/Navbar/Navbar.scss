@@ -1169,3 +1169,27 @@
   .navbar__tarjeta:hover { translate: none; }
   .navbar__tarjeta:hover .navbar__tarjeta-foto { scale: 1; }
 }
+
+/* ============================================================
+   CELULAR ACOSTADO
+   ============================================================
+   Con 390 px de alto, la barra de 110 px y el logo de 100 se comian un
+   quinto de la pantalla. Aca la barra baja a 64 px. Va al final y repite
+   la linea de .navbar--scrolled para que ahi tampoco crezca. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --barra-alto: 64px; }
+
+  .navbar,
+  .navbar--scrolled {
+    --barra-alto: 64px;
+    --navbar-height: calc(64px + env(safe-area-inset-top, 0px));
+  }
+
+  .navbar {
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    padding-bottom: 8px;
+  }
+
+  .navbar__logo img,
+  .navbar--scrolled .navbar__logo img { height: 48px; }
+}
